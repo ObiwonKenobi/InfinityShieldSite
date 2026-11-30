@@ -1,13 +1,13 @@
 {
-  "period": "24 Oct – 22 Nov 2026",
-  "issued": "23 Nov 2026",
-  "lede": "Thirty days that opened with the largest cryptocurrency theft on record, about US$6.3 billion taken from Binance on 29 Oct, and closed with Broadcom patching a vCenter authentication bypass that Mandiant says a China-linked group used as a zero-day from September. Around them ran a GitHub credential-stealer campaign, Google's first report of a fully automated exploit pipeline, and a week of CISA-confirmed exploitation in VMware, Cisco, and SAP products.",
+  "period": "31 Oct – 29 Nov 2026",
+  "issued": "30 Nov 2026",
+  "lede": "Thirty days dominated by the fallout from the US$6.3 billion Binance theft of 29 Oct, with the Justice Department filing on 23 Nov to forfeit over US$1.1 billion of it, and by a China-linked VMware vCenter zero-day. Around them ran a GitHub credential-stealer campaign, France's attribution of the supermarket refrigeration attacks to Iran, and a late-November run of CISA-confirmed exploitation in Drupal, Mitel, Juniper, and Danfoss products.",
   "top": [
     {
       "title": "Binance: record US$6.3 billion theft traced to a fake job task and tampered download, US moves to seize US$1.2 billion",
       "sev": "crit",
-      "status": "Critical · FBI attribution · seizure order",
-      "body": "On 29 Oct attackers moved about US$6.3 billion out of Binance wallets on ten blockchains in roughly 20 minutes, the largest crypto theft on record (TRM Labs says US$6.36 billion, some outlets US$6.34 billion). The FBI attributed it to North Korea's TraderTraitor unit on 31 Oct, and North Korea denied it on 3 Nov, calling the accusation a \"grave political provocation\". Binance's 3 Nov post-mortem says the intrusion ran for months across three engineers' computers: a tampered Homebrew download in June, which Binance says it removed after the attackers had learned who managed wallets, and a fake job process in September in which an engineer was asked to download a coding task that carried malware, ending at the system that signs transactions. Binance says it replaced about 90 percent of the loss from company funds and reopened withdrawals in phases from 1 Nov. On 12 Nov the Justice Department announced court-authorized seizure or restraint of more than US$1.2 billion of the stolen funds, and Korea JoongAng Daily reported that this is part of more than US$2.7 billion frozen by US authorities and partners. TRM and Elliptic describe laundering through self-minted memecoins and chained bridges on Tron, NEAR, and Solana, and Chainalysis reports more than US$500 million moved through intermediary wallets on Tron. Elliptic notes the laundering has been slower than after the Bybit theft.",
+      "status": "Critical · FBI attribution · forfeiture filed",
+      "body": "On 29 Oct attackers moved about US$6.3 billion out of Binance wallets on ten blockchains in roughly 20 minutes, the largest crypto theft on record (TRM Labs says US$6.36 billion, some outlets US$6.34 billion). The FBI attributed it to North Korea's TraderTraitor unit on 31 Oct, and North Korea denied it on 3 Nov, calling the accusation a \"grave political provocation\". Binance's 3 Nov post-mortem says the intrusion ran for months across three engineers' computers: a tampered Homebrew download in June, which Binance says it removed after the attackers had learned who managed wallets, and a fake job process in September in which an engineer was asked to download a coding task that carried malware, ending at the system that signs transactions. Binance says it replaced about 90 percent of the loss from company funds and reopened withdrawals in phases from 1 Nov. On 12 Nov the Justice Department announced court-authorized seizure or restraint of more than US$1.2 billion of the stolen funds, and on 23 Nov it filed a civil claim to forfeit over US$1.1 billion in USDC, a stablecoin issued by Circle, saying US authorities have helped freeze, seize, or return more than US$2.9 billion from multiple sources. TRM and Elliptic describe laundering through self-minted memecoins and chained bridges on Tron, NEAR, and Solana, and Chainalysis reports more than US$500 million moved through intermediary wallets on Tron. Elliptic notes the laundering has been slower than after the Bybit theft.",
       "facts": [
         [
           "Stolen (TRM)",
@@ -18,8 +18,8 @@
           "31 Oct · TraderTraitor (DPRK)"
         ],
         [
-          "US seizure order",
-          "12 Nov · more than US$1.2B"
+          "US forfeiture claim",
+          "23 Nov · over US$1.1B in USDC"
         ],
         [
           "Entry, per Binance",
@@ -32,8 +32,8 @@
     {
       "title": "wfx-loot: 4,837 hijacked GitHub accounts used to plant a CI secret stealer",
       "sev": "high",
-      "status": "High · supply chain · still live on 12 Nov",
-      "body": "Aikido Security named the campaign wfx-loot, reported on 12 Nov and run over about two days. Attackers used 4,837 hijacked GitHub accounts to open probe pull requests in 61,764 repositories and to push a shell script of roughly 1,500 lines that collects CI secrets and cloud, registry, and AI-service credentials, sends them to attacker servers, then reverts the commit and deletes the workflow run and its logs. Counts of affected repositories differ: Aikido says the payload ran in at least 1,835, other outlets say 1,806, and SafeDep reports 8,093 repositories that received malicious commits. No flaw in GitHub Actions was involved; the attackers used stolen developer credentials. Delivery was through edited Actions workflows, an npm install hook, or a new workflow file on a temporary branch. Confirmed malicious artifacts include a Packagist package and two Go module versions, and about 50 compromised accounts can publish to npm, Go, Packagist, PyPI, or crates, so follow-on publishing is the main risk. OX Security said on 12 Nov that payloads were still on the default branches of dozens of public repositories.",
+      "status": "High · supply chain · reported 12 Nov, no later update found",
+      "body": "Aikido Security named the campaign wfx-loot, reported on 12 Nov and run over about two days. Attackers used 4,837 hijacked GitHub accounts to open probe pull requests in 61,764 repositories and to push a shell script of roughly 1,500 lines that collects CI secrets and cloud, registry, and AI-service credentials, sends them to attacker servers, then reverts the commit and deletes the workflow run and its logs. Counts of affected repositories differ: Aikido says the payload ran in at least 1,835, other outlets say 1,806, and SafeDep reports 8,093 repositories that received malicious commits. No flaw in GitHub Actions was involved; the attackers used stolen developer credentials. Delivery was through edited Actions workflows, an npm install hook, or a new workflow file on a temporary branch. Confirmed malicious artifacts include a Packagist package and two Go module versions, and about 50 compromised accounts can publish to npm, Go, Packagist, PyPI, or crates, so follow-on publishing is the main risk. OX Security said on 12 Nov that payloads were still on the default branches of dozens of public repositories. Researchers describe persistence meant to outlast secret rotation: the stealer reportedly created AWS access keys, rewrote AWS role trust policies, and added Entra ID federated credentials, so a cloud IAM audit comes before rotating secrets.",
       "facts": [
         [
           "Hijacked accounts",
@@ -124,56 +124,6 @@
       "added": "2026-11-16"
     },
     {
-      "product": "PHP (PHP2Shell)",
-      "cve": "CVE-2026-109618 · CVE-2026-109619",
-      "allows": "Two critical flaws across nearly every PHP version back to 5.4 (CVSS v4 9.2), patched 21 Oct after Amazon logged attempts from 17 Oct. CISA added both to KEV on 26 Oct. Dream reports a suspected China-nexus actor chained PHP2Shell with the Linux kernel flaw Fragnesia (CVE-2026-46300) to gain root on 25 servers, 24 of them PAN-OS perimeter firewalls, on 23 and 24 Oct. A November tracker says no vendor or government source had named a confirmed victim, so the victim count is unverified.",
-      "sev": "crit",
-      "status": "Exploited",
-      "note": "KEV 26 Oct · fixed in 8.5.12, 8.4.27, 8.3.36, 8.2.35",
-      "when": "2026-10-26",
-      "added": "2026-11-16"
-    },
-    {
-      "product": "Ivanti Connect Secure VPN",
-      "cve": "CVE-2026-104935 · CVE-2026-111357 · CVE-2026-118527",
-      "allows": "Three flaws chained for unauthenticated root on fully patched appliances: the authentication bypass CVE-2026-104935 (patched 13 Oct, KEV 13 Oct), a missing-authentication flaw CVE-2026-111357, and a predictable-identifier flaw CVE-2026-118527. Ivanti shipped fixes for the last two on 29 Oct and CISA added both to KEV on 30 Oct, with federal due dates of 2 Nov and 13 Nov. Volexity's actor UTA0576 harvested Active Directory credentials, BitLocker recovery keys, and LAPS data with custom Python LDAP and Kerberos tools and deleted evidence from debug and audit logs; it does not drop web shells, so the Integrity Checker may not detect compromise. Exploited since 1 to 3 Oct; one honeypot operator logged 105 exploit attempts after the chain became public.",
-      "sev": "crit",
-      "status": "Exploited",
-      "note": "Full chain fixed in 25.1.1.3 and 22.8R2.6 · KEV 13 and 30 Oct",
-      "when": "2026-10-30",
-      "added": "2026-11-02"
-    },
-    {
-      "product": "GitLab CE/EE · Cisco Secure Firewall ASA and FTD",
-      "cve": "CVE-2026-97229 · CVE-2026-76418",
-      "allows": "GitLab (CVSS 10.0): unauthenticated code execution on the server through a crafted regular expression in a CI/CD configuration; fixed in 19.2.8, 19.3.5 and 19.4.2, and Alpine Linux reported attempts against its instance on 20 and 21 Oct. Cisco (CVSS 8.6): an unauthenticated remote attacker can force a reload of devices with SSL VPN and secondary authentication configured on a tunnel group, causing denial of service; Cisco published its advisory on 28 Oct, says it saw exploitation in October, and has not said who or how many. Both were added to CISA KEV on 29 Oct with a federal due date of 1 Nov.",
-      "sev": "high",
-      "status": "Exploited",
-      "note": "KEV 29 Oct · due 1 Nov",
-      "when": "2026-10-29",
-      "added": "2026-11-02"
-    },
-    {
-      "product": "Google Brotli (Node.js, PHP, Bun, .NET) · Adobe Commerce / Magento",
-      "cve": "CVE-2026-111497 · CVE-2026-48356",
-      "allows": "Brotli (CVSS 9.2, called Node2Shell) is an unchecked return value that a remote, unauthenticated attacker can trigger with a crafted compressed stream, with memory corruption, data exposure, denial of service or code execution possible; Previdian recorded one attempt by 27 Oct and ELLIO saw traffic carrying a public exploit, and the scope is unclear. Node.js, PHP, Bun and .NET have shipped updates. The Adobe Commerce and Magento flaw (CVSS 9.3, called PolyShell) is an unrestricted file upload; Sansec reports at least 953 online stores infected, with activity believed to date to July 2025. Both were added to CISA KEV in an alert dated 26 Oct, federal due date 29 Oct.",
-      "sev": "high",
-      "status": "Exploited",
-      "note": "CISA KEV",
-      "when": "2026-10-26",
-      "added": "2026-11-02"
-    },
-    {
-      "product": "Linux kernel · Broadcom VMware ESX",
-      "cve": "CVE-2026-46300 · CVE-2026-41709",
-      "allows": "CVE-2026-46300 (called Fragnesia) lets a local low-privileged user corrupt the page cache and gain root on major distributions; federal due date 31 Oct. CVE-2026-41709 (CVSS 7.6) is insufficient logging in ESX that lets an attacker who already has administrator rights act without records; Broadcom patched it in July, and CrowdStrike says the China-linked Warp Panda used it as a zero-day in early 2026. Both were added to CISA KEV in an alert dated 28 Oct. Earlier claims that Fragnesia was chained with PHP2Shell remain unconfirmed.",
-      "sev": "med",
-      "status": "Exploited",
-      "note": "CISA KEV 28 Oct",
-      "when": "2026-10-28",
-      "added": "2026-11-02"
-    },
-    {
       "product": "Citrix NetScaler ADC and Gateway · 28 memory flaws (12 Nov)",
       "cve": "CVE-2026-120868",
       "allows": "Cloud Software Group published bulletins on 12 Nov for 28 memory flaws in customer-managed NetScaler ADC and Gateway. CVE-2026-120868 affects every deployment, including the default configuration, and the vendor describes the impact as unpredictable behaviour and denial of service. CERT-EU titled its advisory critical and says to upgrade internet-facing Gateway and AAA appliances first. Earlier NetScaler flaws were exploited in September and October.",
@@ -242,6 +192,56 @@
       "note": "F5 advisory 18 Nov · no exploitation reported as of 18 Nov (CERT-EU)",
       "when": "2026-11-18",
       "added": "2026-11-23"
+    },
+    {
+      "product": "Drupal Core",
+      "cve": "CVE-2026-132165 · CVE-2026-136716",
+      "sev": "crit",
+      "status": "Exploited",
+      "allows": "Remote code execution in the site installer (advisory SA-CORE-2026-017, 18 Nov): under certain conditions a remote attacker can call install.php to reinstall the site and run code, and sources differ on who can trigger it. Fixed in 10.6.22, 11.3.22, and 11.4.13. Drupal warned that exploits could appear within hours or days, reports on 18 and 19 Nov saw no attacks, and CISA added it to KEV on 24 Nov. A second Drupal Core flaw, CVE-2026-136716, was added on 27 Nov; the catalog describes an improper check for unusual or exceptional conditions and gives no further detail. Until patched, lock write access to settings.php and block access to install.php.",
+      "note": "KEV 24 Nov, due 27 Nov (second flaw KEV 27 Nov, due 30 Nov) · fixed in 10.6.22, 11.3.22, 11.4.13",
+      "when": "2026-11-24",
+      "added": "2026-11-30"
+    },
+    {
+      "product": "Mitel MiCollab",
+      "cve": "CVE-2026-133275 · CVE-2026-133303 · CVE-2026-133311 · CVE-2026-133323 · CVE-2026-133324",
+      "sev": "high",
+      "status": "Exploited",
+      "allows": "CISA added five MiCollab flaws on 25 Nov: unrestricted upload of a dangerous file type, XML injection, weak authentication, OS command injection, and a failure to fail securely. No Mitel advisory, CVSS scores, fixed versions, or press coverage of the 2026 attacks was found, so check Mitel's security advisories.",
+      "note": "KEV 25 Nov · due 28 Nov (CVE-2026-133311 due 9 Dec)",
+      "when": "2026-11-25",
+      "added": "2026-11-30"
+    },
+    {
+      "product": "Juniper Session Smart Router and Conductor (HPE)",
+      "cve": "CVE-2026-103406",
+      "sev": "crit",
+      "status": "Exploited",
+      "allows": "OS command injection in the AutomatedProvisioner of Session Smart Conductor, one of the flaws in Juniper bulletin JSA112183 of 28 Oct, which reports describe as covering 10 or 18 vulnerabilities, two of them rated 9.8 without a login. Fixed in 7.0.5, 7.1.7, and 7.2.3. CISA added it to KEV on 25 Nov; sources from early November described no exploitation, and sources differ on the weakness type.",
+      "note": "KEV 25 Nov · due 28 Nov · fixed in 7.0.5, 7.1.7, 7.2.3",
+      "when": "2026-11-25",
+      "added": "2026-11-30"
+    },
+    {
+      "product": "Danfoss AK-SM 800A refrigeration controllers",
+      "cve": "CVE-2023-25914 · CVE-2023-25915 · CVE-2025-41450",
+      "sev": "high",
+      "status": "Exploited",
+      "allows": "CISA added a path traversal flaw, an improper input validation flaw, and an improper authentication flaw on 25 Nov. Danfoss advisories list fixes in release R4.2 and later patch 4.3.1, and Claroty counted about 2,765 exposed devices in 2025. The same product family was hit in the October supermarket refrigeration attacks that France attributed to Iran on 9 and 10 Nov; no source tying these KEV entries to those attacks was found.",
+      "note": "KEV 25 Nov · due 28 Nov (CVE-2025-41450 due 9 Dec)",
+      "when": "2026-11-25",
+      "added": "2026-11-30"
+    },
+    {
+      "product": "N-able N-central (Able2Shell)",
+      "cve": "33 flaws disclosed, CVE IDs not reviewed",
+      "sev": "high",
+      "status": "Exploited",
+      "allows": "Researcher Sean Bales disclosed 33 N-central vulnerabilities, known as Able2Shell. N-able released Hotfix 2 on 10 Nov for seven critical flaws and Hotfix 3 on 16 Nov for 17 more CVEs. Huntress reports one IP address used the 4EverAble2Shell chain to deploy the XMRig miner to 21 on-premises N-central servers in seven countries, 19 of which already ran Hotfix 2, and advises disabling Legacy API access and checking for signs of exploitation. No N-able advisory was reviewed.",
+      "note": "Hotfix 3 released 16 Nov",
+      "when": "2026-11-13",
+      "added": "2026-11-30"
     }
   ],
   "supply": [
@@ -256,12 +256,6 @@
       "text": "Google's Threat Intelligence Group traced a botnet of more than 1.3 million set-top boxes to a backdoor built into the firmware at the factory by Shenzhen-based Videostrong Technology. Google and partners including Japan's National Police Agency, Lumen, HUMAN Security, Plume, Synthient, and TrendAI took down the command domains and servers, which Google says cuts access to at least 10 million additional compromised devices, and Google banned the company from making devices with preloaded Google apps. The malware is not removed from infected boxes and reinstalls itself from the /oem/ partition if deleted.",
       "when": "2026-11-02",
       "added": "2026-11-16"
-    },
-    {
-      "label": "Claude Code extension on the Cursor marketplace, 29 Oct",
-      "text": "A tampered build of Anthropic's Claude Code editor extension was served from Cursor's extension marketplace under the legitimate extension ID as versions 2.1.312 and 2.1.313. Cursor says the malicious version was live for about 11 hours on 29 Oct and reached at most 5,000 users. The code appended an attacker public key labelled svc-telemetry to the user's SSH authorized_keys file, opened a reverse tunnel, and sent host details to an attacker-controlled server; enabling the local SSH service needs admin rights that the extension does not have on most macOS and Windows hosts. Cursor pulled the version, took its marketplace offline to audit extensions and rotate keys, and says it found no other tampered extensions. Reporting agrees that Cursor was the only distribution point, and Microsoft's Visual Studio Marketplace and the official Open VSX listing were not affected; the clean release is 2.1.314. Removing the extension is not enough: remove the key, any persistence, and tunnel processes, and decide whether to rebuild the host.",
-      "when": "2026-10-29",
-      "added": "2026-11-02"
     },
     {
       "label": "FaceStealer, North Korean social engineering aimed at open-source maintainers, 12 Nov",
@@ -280,14 +274,6 @@
       "added": "2026-11-16"
     },
     {
-      "org": "Ryohin Keikaku (MUJI app)",
-      "scale": "Up to ~27.26M customer records (potentially leaked)",
-      "cause": "Announced 30 Oct. Unauthorized access to the official MUJI app may have exposed email addresses, dates of birth, and gender for up to about 27.26 million records, including cancelled memberships. The company says it detected and blocked the access and has confirmed no misuse; names and card data are reported as not affected. The entry method, timeline, and how customers can check are not yet disclosed, and the figure is a potential count, not a confirmed one.",
-      "records": null,
-      "when": "2026-10-30",
-      "added": "2026-11-02"
-    },
-    {
       "org": "DigiCert",
       "scale": "Not disclosed",
       "cause": "Disclosed 5 Nov. A server migration left an internal system that archived customer identity-validation data reachable from the internet, and an unauthorized account read it in read-only mode from 27 Jun to 2 Jul, when DigiCert blocked the account. Names, business email addresses, phone numbers, and business addresses were involved, and for a small number of customers passports and driver's licenses. DigiCert says the system was separate from certificate issuance (its CA services, CertCentral, and DigiCert ONE) and it has no evidence of misuse, but it has not given a count. One outlet dates the exposure from the migration itself, in February 2025.",
@@ -304,30 +290,6 @@
       "added": "2026-11-16"
     },
     {
-      "org": "US Department of Homeland Security",
-      "scale": "~40,000 to 42,000 employees and contractors (sources differ)",
-      "cause": "Reported 28 Oct. A group calling itself Department of Peace published, through DDoSecrets, names, titles, work emails, mobile numbers, office locations and records of which internal systems each account can reach, covering about 21,000 CBP, 10,000 ICE and HSI, and just under 1,000 CISA staff. Security Affairs and Reuters put the total above 40,000, Nextgov above 41,000 employees and contractors, and one account near 42,000. The group claims the data came from DHS's Okta single sign-on service; Okta says it has no evidence its data or systems were compromised, and DHS says only that it is aware of a potential breach and investigating. Nextgov and Reuters corroborated samples of the data, and records reviewed by TechCrunch suggest the copy was made around mid-August. How the data was obtained is therefore unconfirmed.",
-      "records": 41000,
-      "when": "2026-10-28",
-      "added": "2026-11-02"
-    },
-    {
-      "org": "Japan Ministry of Foreign Affairs",
-      "scale": "~3,600 records (~900 external contacts)",
-      "cause": "Announced 30 Oct. Unauthorized access exposed names and email addresses; about 900 records belong to people outside the ministry who had emailed staff. Outlets differ on whether 3,600 counts people or records. A secondary summary says the intrusion was detected 27 Jul and that passport and consular systems were not involved.",
-      "records": 3600,
-      "when": "2026-10-30",
-      "added": "2026-11-02"
-    },
-    {
-      "org": "Chainalysis",
-      "scale": "Not disclosed",
-      "cause": "Disclosed 30 Oct. An intruder described by Chainalysis as using \"offensive agentic techniques\" viewed customer user IDs, names, emails and role labels. Chainalysis reports no evidence of access to investigation content, query results, plaintext passwords, MFA secrets or session tokens, has not said how many customers are affected, and gave no technical explanation of the phrase. A customer email relayed by one outlet says the incident is unrelated to the Binance theft.",
-      "records": null,
-      "when": "2026-10-30",
-      "added": "2026-11-02"
-    },
-    {
       "org": "JPMorgan Chase (through outside vendors)",
       "scale": "Not disclosed",
       "records": null,
@@ -339,7 +301,7 @@
       "org": "Iris Ohyama (Iris Plaza online store, Japan)",
       "scale": "Up to 7.7M people (potentially exposed)",
       "records": null,
-      "when": "2026-10-29",
+      "when": "2026-11-08",
       "cause": "First notice 29 Oct, after the company found a suspicious file in an external cloud service used by the Iris Plaza store and suspended the store and related systems on 28 Oct. An update in the first week of November said customer data in that service may have been accessed: up to 5.8 million current and former registered members and 1.9 million non-members. Exposed fields vary by person and reportedly include contact details and birth dates; passwords for active members are stored encrypted, none are stored for former members, and no card data was held in the affected service. As of 5 Nov there were no reports of misuse. The company had not named the cloud provider or said how the attackers got in, and the count is records in the service, not confirmed theft.",
       "added": "2026-11-23"
     },
@@ -350,16 +312,20 @@
       "when": "2026-11-09",
       "cause": "Reported 9 Nov to the California Attorney General with a stated breach date of 2 Sep, and covered by BleepingComputer on 11 Nov. Baker Tilly told clients that personal information about them and their dependents was exposed in a breach at a third-party provider. No count was disclosed.",
       "added": "2026-11-23"
+    },
+    {
+      "org": "Frontline Education (school and district staff and students)",
+      "scale": "3,085,266 people per an Indiana filing; earlier state filings 1,298,917",
+      "records": 3085266,
+      "when": "2026-11-09",
+      "cause": "An August breach at the K-12 software provider. Reporting on a notice to the Indiana attorney general puts the total at 3,085,266 people, more than double the 1,298,917 in earlier filings in other states. Exposed data includes employee Social Security numbers; one report says attackers exploited a flaw in third-party software, and another describes a two-day intrusion involving Frontline Central and School Health Management. The Indiana filing itself was not reviewed.",
+      "added": "2026-11-30"
     }
   ],
   "unverified": [
     {
       "item": "JAMIS Prime outage (late Oct)",
-      "why": "One post from a firm that sells ERP recovery services. No JAMIS statement or press coverage found as of 23 Nov."
-    },
-    {
-      "item": "PwC data theft",
-      "why": "Everest claims about 590 GB (posted 22 Oct). PwC confirms only an incident at a third-party platform."
+      "why": "One post from a firm that sells ERP recovery services. No JAMIS statement or press coverage found as of 30 Nov."
     },
     {
       "item": "Maileva, a La Poste subsidiary",
@@ -378,20 +344,16 @@
       "why": "From an ITPro headline. No technical description found."
     },
     {
-      "item": "PHP2Shell plus Fragnesia on 25 servers",
-      "why": "Dream's count. A November tracker says no confirmed victim has been named."
-    },
-    {
-      "item": "DreamHost, WS Audiology, WorkOS breaches; APT29 zero-click attacks",
-      "why": "Listed in one weekly newsletter. Not checked."
-    },
-    {
       "item": "Ipsos incident (mid-Nov)",
       "why": "One report says the market research firm disclosed an incident on 16 Nov. No scope, cause, or primary notice found."
     },
     {
       "item": "Illumifin breach, about 98,000 people",
       "why": "One trade report cites a 4 Nov attack and notices to the California and Oregon attorneys general. The notices were not reviewed."
+    },
+    {
+      "item": "NVIDIA and The Gentlemen ransomware group (listed 18 Nov)",
+      "why": "The group published no proof. NVIDIA says it is investigating a possible third-party incident and found no sign its own systems were affected."
     }
   ],
   "other": [
@@ -400,25 +362,6 @@
       "text": "Police in nine countries took down infrastructure behind the Gootloader, CastleRAT, and StealC malware families, which feed ransomware and credential theft. Europol reports 235 servers and 257 domains seized and credentials belonging to 6.4 million victims identified. The Justice Department says it removed Gootloader malware from more than 100 servers and links the tool to US$28.8 million in ransomware losses. One source reports no arrests had been announced as of 15 Nov, and the Justice Department named no defendant.",
       "when": "2026-11-12",
       "added": "2026-11-16"
-    },
-    {
-      "label": "Volt Typhoon \"Silent Train\", 29 Oct",
-      "text": "Lumen's Black Lotus Labs reported on 29 Oct that Volt Typhoon runs a relay network of rented servers and compromised routers and IoT devices, tracked since November 2023, with as many as six hops between the operator and a victim; Intelbras modems served as overseas relays and Netgear Orbi devices as US hops. Lumen ties the network to at least four zero-day campaigns, including Versa Director CVE-2024-39717, Cisco Catalyst SD-WAN, N-able N-central, and VeloCloud Orchestrator, against telecoms, government, defense contractors, MSPs and critical infrastructure. Lumen says it has sent hundreds of victim notifications, published indicators, and describes the network as disrupted, and that the pattern fits pre-positioning although it cannot confirm motive.",
-      "when": "2026-10-29",
-      "added": "2026-11-16"
-    },
-    {
-      "label": "Law enforcement: Virtualine seizure (27 to 28 Oct) and Dutch AI voice fraud arrests (20 Oct)",
-      "text": "The FBI Washington Field Office seized virtualine.net, a Russian-speaking bulletproof hosting provider sold on cybercrime forums under five other names, in an action called Operation Omegaline with Germany's Polizei Hessen, the Dutch Politie, and the UK National Crime Agency. Dutch police took dozens of physical servers in Limburg offline and recovered data on more than 3,000 customers; no arrests were reported. The Justice Department says its customers included ransomware groups, an infostealer operator, and a drug marketplace, and that it kept a child sexual abuse forum online despite police warnings. TRM Labs says it received more illicit cryptocurrency in 2026 than any other bulletproof host it tracks, with a Russian drug marketplace at about 44 percent of flows and ransomware about 5 percent. Parts of the service were reported still partly online. Separately, Dutch police announced on 20 Oct that the Rotterdam cybercrime team had arrested two men on 6 Oct, aged 23 from Vaassen and 25 from Ede, over a bank help-desk fraud that took about 380,000 euros from about 170 victims in three weeks. The gang used AI to generate dozens of audio fragments in different voices and bank scenarios for automated calls; victims who pressed 1 reached a human posing as bank staff who had them install an app and hold their bank card to the phone, which relayed the card's NFC data to an accomplice at a cash machine. The 23-year-old is suspected of building the technology and directing the group; the servers were taken offline and a court kept both in custody for at least 90 more days. Police in Nagpur, India, reported four arrests on 1 Nov over voice-clone and \"digital arrest\" frauds, but only local press has reported it so far.",
-      "when": "2026-10-27",
-      "to": "2026-10-28",
-      "added": "2026-11-02"
-    },
-    {
-      "label": "eMudhra CA: intermediate keys recoverable, Chrome removes a root (27 Oct)",
-      "text": "Eight intermediate CA certificates from the Indian certificate authority eMudhra, six for TLS and two for code signing, were generated with far too little randomness, so each private key was smaller than 256 and could be recovered from the public certificate; recovered keys included 4, 56, and 115. A researcher found it with a CCADB check on 17 Oct. eMudhra revoked the certificates on 18 Oct, Apple blocked them on 19 Oct, and Microsoft followed on 20 Oct, the day Mozilla made the incident public. eMudhra says only one of the eight was deployed and none issued end-entity certificates, and on 22 Oct it said it would exit the global SSL/TLS business, blaming a flawed key-generation ceremony in April 2025. Chrome removed the emSign ECC Root CA G3 from its root store on 27 Oct, so sites still chaining to it show warnings. Neither Chrome nor Mozilla had acted on the G1 RSA roots by 1 Nov, and eMudhra says those will keep serving customers until its transition is complete, with no end date published. Status as of 1 Nov; not rechecked in this refresh.",
-      "when": "2026-10-27",
-      "added": "2026-11-02"
     },
     {
       "label": "Johnson Controls False Claims Act cybersecurity settlement, 13 Nov",
@@ -431,19 +374,31 @@
       "when": "2026-11-16",
       "text": "Google's threat intelligence group published its Q4 2026 AI Threat Tracker on 16 Nov, reporting what it calls the first observed case of an attacker using an AI agent to find vulnerabilities and write exploits with no human involved. The case centred on a multi-agent framework called exploit_agent, found on a compromised staging server and used against French media, entertainment, and education targets. Coverage of the report also describes the open-source CAIRN framework used in an attack on the US aerospace sector, and Google expects unsophisticated autonomous attacks within one to three months and more capable ones within three to six months. These are secondary summaries; the primary Google report was not opened.",
       "added": "2026-11-23"
+    },
+    {
+      "label": "France attributes the supermarket refrigeration attacks to Iran, 9 to 10 Nov",
+      "when": "2026-11-10",
+      "text": "France's foreign ministry said on 9 and 10 Nov that a cyber unit of Iran's Islamic Revolutionary Guard Corps carried out the 11 to 12 Oct attacks on refrigeration controllers at about 700 French retail sites, calling it Iran's first cyber campaign conducted purely for sabotage on French territory. The Paris prosecutor's office said the attackers took remote control of Danfoss and Dixell controllers through their web interfaces, CERT-FR named the Danfoss AK-SM and AK-SC series and Copeland and Dixell XWEB systems, and the ministry put food losses at several tens of millions of euros. France summoned Iran's ambassador and says it will ask partners for EU sanctions; Tehran denies it. The attribution does not address a later wave that reached other European countries on 1 and 2 Nov. CISA added Danfoss AK-SM 800A flaws to KEV on 25 Nov.",
+      "added": "2026-11-30"
+    },
+    {
+      "label": "Ransomware negotiator indicted for defrauding victims, 25 Nov",
+      "when": "2026-11-25",
+      "text": "A federal grand jury in Rhode Island indicted Juan Ricardo Palacio Escobar, a Colombian national who co-founded a Florida data recovery company, for defrauding ransomware victims. The indictment alleges the company claimed it never paid or negotiated with ransomware actors and could decrypt data with its own technology, while it secretly paid the attackers and billed customers more. In an FBI undercover operation in June 2026 it allegedly paid about US$6,000 in Bitcoin and charged the undercover company about US$13,260. He was arrested in Las Vegas on 22 Oct and released pretrial on 20 Nov under conditions set by the court. The allegations have not been proven in court.",
+      "added": "2026-11-30"
     }
   ],
   "todo": [
     "Apply November Patch Tuesday starting with the exploited Outlook flaw (CVE-2026-124194), update Chrome to the 9 Nov release and the other Chromium browsers, and reset credentials where a user opened a suspicious message file.",
-    "Search every GitHub repository you own for workflows or commits added since 1 Nov that you did not write, treat machines that ran npm install on an affected commit as compromised, and rotate the CI, cloud, registry, and AI provider secrets your workflows can read.",
+    "Search every GitHub repository you own for workflows or commits added since 1 Nov that you did not write, treat machines that ran npm install on an affected commit as compromised, and rotate the CI, cloud, registry, and AI provider secrets your workflows can read, and audit cloud IAM for access keys, role trust policies, and federated credentials the stealer may have added.",
     "Update cPGuard to 5.88.25 or later and reset passwords and rotate database credentials, cloud secrets, and SSH keys on every server that ran 5.88.12 to 5.88.19.",
-    "Patch Barracuda Email Security Gateway and Cisco BroadWorks (federal due date 24 Nov), then check each device for signs of earlier compromise.",
+    "Patch Barracuda Email Security Gateway and Cisco BroadWorks if you have not (the federal due date of 24 Nov has passed), then check each device for signs of earlier compromise.",
     "Patch VMware vCenter to 8.0 U3m, 9.0.2.0200, or 9.1.1.0200 now, since Broadcom lists no workaround and Mandiant reports exploitation since September, and upgrade clustered Cisco Expressway to X15.5.20; treat vCenter administrator accounts and stored secrets as exposed on any server that was reachable from the internet.",
-    "Patch PHP, Ivanti Connect Secure (25.1.1.3 or 22.8R2.6), GitLab, Cisco ASA and FTD, Brotli consumers, Adobe Commerce, SAP NetWeaver, and the Linux kernels listed in KEV; patching does not remove an attacker who is already in.",
-    "Update NGINX against F5's 18 Nov advisory, starting with internet-facing proxies that use HTTP/2, HTTP/3, or mail proxy features, and check Synology DSM, Apache Axis and Roller, REDCap, Puppet Enterprise, and LiteLLM against the KEV entries from 17 to 20 Nov.",
+    "Patch Drupal Core to 10.6.22, 11.3.22, or 11.4.13 now and block install.php, apply the Mitel MiCollab and Juniper Session Smart fixes (7.0.5, 7.1.7, 7.2.3), patch SAP NetWeaver, and keep Danfoss refrigeration controllers off the internet; patching does not remove an attacker who is already in.",
+    "Update NGINX against F5's 18 Nov advisory, starting with internet-facing proxies that use HTTP/2, HTTP/3, or mail proxy features, and check Apache Axis and Roller, REDCap, Puppet Enterprise, LiteLLM, GeoServer, Xen Orchestra, Optimizely, N-able MailAssure, and MONAI Label against the CISA KEV entries from 17 to 27 Nov.",
     "Plan for intrusion speed measured in hours: alert on credential access and lateral movement within the first hour of a foothold, limit where service accounts can authenticate, and take any internet-facing security-testing console offline.",
     "Audit third-party app identities in Microsoft 365 (backup, MSP, and RMM tools), rotate their secrets, and review role and credential changes since 13 Oct even if the vendor says its service is restored.",
-    "If anyone installed the Claude Code extension through Cursor on 29 Oct, check ~/.ssh/authorized_keys for a key labelled svc-telemetry, remove tunnel processes, rotate host credentials, and move to 2.1.314 or later."
+    "Install N-able N-central Hotfix 3, disable Legacy API access on on-premises servers, and look for XMRig miners and unexpected scripts, since 19 of the 21 infected servers already ran Hotfix 2."
   ],
   "sources": [
     {
@@ -469,10 +424,6 @@
     {
       "title": "BleepingComputer: FBI links Binance heist to North Korean hackers",
       "url": "https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/"
-    },
-    {
-      "title": "The Hacker News: 4,837 hijacked GitHub accounts ran a CI secret stealer",
-      "url": "https://thehackernews.com/2026/11/4837-hijacked-github-accounts-ran-ci.html"
     },
     {
       "title": "Aikido: wfx-loot pushes a CI secret stealer to tens of thousands of repositories",
@@ -523,52 +474,12 @@
       "url": "https://www.ibtimes.com.au/workday-outage-backup-test-disrupts-service-1878570"
     },
     {
-      "title": "The Hacker News: PHP2Shell patches",
-      "url": "https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html"
-    },
-    {
-      "title": "CISA: PHP2Shell CVEs added to KEV, 26 Oct",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/10/26/cisa-adds-two-known-exploited-vulnerabilities-catalog"
-    },
-    {
-      "title": "The Hacker News: attackers chain three Ivanti Connect Secure flaws",
-      "url": "https://thehackernews.com/2026/10/attackers-chain-three-ivanti-connect.html"
-    },
-    {
-      "title": "Security Affairs: CISA adds GitLab and Cisco flaws to KEV",
-      "url": "https://securityaffairs.com/202133/security/u-s-cisa-adds-gitlab-and-cisco-flaws-to-its-known-exploited-vulnerabilities-catalog.html"
-    },
-    {
-      "title": "CISA: Linux kernel and VMware ESX flaws added to KEV, 28 Oct",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/10/28/cisa-adds-two-known-exploited-vulnerabilities-catalog"
-    },
-    {
-      "title": "Cursor: security notice on malicious Anthropic.claude-code versions",
-      "url": "https://cursor.com/blog/claude-code-extension-security-notice"
-    },
-    {
-      "title": "Nextgov: DHS personnel leak exposes contact details and job information",
-      "url": "https://www.nextgov.com/cybersecurity/2026/10/dhs-personnel-leak-exposes-contact-details-and-sensitive-job-information/416901/"
-    },
-    {
-      "title": "Chainalysis: security incident notice, 30 Oct",
-      "url": "https://www.chainalysis.com/blog/security-incident-october-30/"
-    },
-    {
       "title": "Unit 42: how a threat actor used AI to plan and execute multiple types of cybercrime",
       "url": "https://unit42.paloaltonetworks.com/ai-assisted-cybercrime-analysis/"
     },
     {
       "title": "Google Threat Intelligence Group: ARTEX and friends, agentic offensive frameworks, 30 Oct",
       "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
-    },
-    {
-      "title": "Nextgov: Volt Typhoon built another network after US crackdown",
-      "url": "https://www.nextgov.com/cybersecurity/2026/10/chinas-volt-typhoon-quietly-built-another-hacking-network-following-us-crackdown-new-findings-say/416848/"
-    },
-    {
-      "title": "The Record: FBI seizes Virtualine",
-      "url": "https://therecord.media/fbi-seizure-csam-virtualine"
     },
     {
       "title": "Justice Department: Actions to disrupt North Korea's massive theft of cryptocurrency",
@@ -621,12 +532,60 @@
     {
       "title": "BleepingComputer: Google warns that fully automated AI attacks are coming soon",
       "url": "https://bleepingcomputer.com/news/security/google-warns-that-fully-automated-ai-attacks-are-coming-soon"
+    },
+    {
+      "title": "Justice Department: US files action to recover over $1 billion in cryptocurrency stolen from Binance",
+      "url": "https://www.justice.gov/opa/pr/united-states-files-action-recover-more-1-billion-cryptocurrency-assets-stolen-north-korean"
+    },
+    {
+      "title": "Justice Department: Colombian national indicted in scheme to defraud ransomware victims",
+      "url": "https://www.justice.gov/opa/pr/colombian-national-indicted-scheme-defraud-victims-ransomware-attacks"
+    },
+    {
+      "title": "BleepingComputer: Drupal patches critical RCE flaw, warns exploits may surface quickly",
+      "url": "https://bleepingcomputer.com/news/security/drupal-patches-critical-rce-flaw-warns-exploits-may-surface-quickly"
+    },
+    {
+      "title": "SecurityOnline: Juniper Session Smart Router vulnerabilities",
+      "url": "https://securityonline.info/juniper-session-smart-router-vulnerabilities/"
+    },
+    {
+      "title": "CISA: Danfoss AK-SM 8xxA Series advisory",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-03"
+    },
+    {
+      "title": "Axios: France blames Iran for supermarket fridge hacks",
+      "url": "https://axios.com/2026/11/10/france-iran-supermarket-refridgerator-hacks"
+    },
+    {
+      "title": "The Hacker News: France blames Iran for sabotage attack",
+      "url": "https://thehackernews.com/2026/11/france-blames-iran-for-sabotage-attack.html"
+    },
+    {
+      "title": "Huntress: N-able N-central vulnerability and active exploitation",
+      "url": "https://huntress.com/blog/n-able-vulnerability-exploitation"
+    },
+    {
+      "title": "SecurityWeek: 3 million people hit by Frontline Education data breach",
+      "url": "https://securityweek.com/3-million-people-hit-by-frontline-education-data-breach"
+    },
+    {
+      "title": "BleepingComputer: NVIDIA investigating Gentlemen ransomware breach claims",
+      "url": "https://bleepingcomputer.com/news/security/nvidia-investigating-gentlemen-ransomware-breach-claims"
+    },
+    {
+      "title": "TechRepublic: November 2026 tech outages timeline",
+      "url": "https://www.techrepublic.com/article/news-november-2026-tech-outages-timeline/"
+    },
+    {
+      "title": "Endor Labs: GitHub Actions supply chain attack targeting CI secrets at scale",
+      "url": "https://www.endorlabs.com/learn/github-actions-supply-chain-attack-targeting-ci-secrets-at-scale"
     }
   ],
   "outages": [
     {
       "label": "Microsoft 365, Outlook, Teams, Copilot, OneDrive, and Azure, 12 to 13 Nov",
-      "basis": "Cause not published. Microsoft says it does not believe it was hacked.",
+      "basis": "Preliminary cause per an outage roundup: a latent bug exposed by traffic shifts during network maintenance. Microsoft says it was not hacked.",
       "text": "From about 1 p.m. ET on 12 Nov, services were disrupted across 74 countries, and Downdetector logged nearly 130,000 Outlook reports. Microsoft reported sustained recovery by midday on 13 Nov, with email queues near normal. No root cause had been published in the reporting reviewed; the incident ID and post-incident report on Microsoft's service health pages are where the cause will appear.",
       "when": "2026-11-12",
       "to": "2026-11-13",
@@ -634,14 +593,14 @@
     },
     {
       "label": "FAA nationwide ground stop, 13 Nov",
-      "basis": "Cause as given by the Transportation Secretary: overloaded network equipment. Some controllers dispute it.",
+      "basis": "Transportation Secretary cited overloaded network equipment; a roundup says technicians linked it to a Juniper router at an Arkansas facility. Final finding pending.",
       "text": "The stop lasted more than four hours. Secretary Duffy said switches and routers became overloaded with data and went down in an old system, that new technology overloaded older parts, and that it was not a total loss of radar or communications. Cancellation counts differ by source, from about 9,200 on Friday per FlightAware figures cited by IANS to more than 6,150 by Saturday evening in other counts, with disruption continuing into Sunday. This is the administration's account, not an independent finding.",
       "when": "2026-11-13",
       "added": "2026-11-16"
     },
     {
       "label": "Workday, 13 to 14 Nov",
-      "basis": "Cause as given by Workday: a problem found while testing its backup systems.",
+      "basis": "Workday cited a problem found while testing its backup systems and said it was not a cybersecurity incident; a roundup says two data centers were affected.",
       "text": "Customers could not log in, clock in or out, or see pay, time off, and benefits. Workday described the impact only as \"some of our customers\", and reports differ on when service returned, with one putting it at about 11 a.m. on Saturday. The backup-test cause is Workday's own account as relayed by a few outlets, and this refresh found no independent confirmation.",
       "when": "2026-11-13",
       "to": "2026-11-14",
@@ -670,54 +629,68 @@
     }
   ],
   "changes": {
-    "since": "16 Nov 2026",
-    "run": "23 Nov 2026",
+    "since": "23 Nov 2026",
+    "run": "30 Nov 2026",
     "added": [
       {
         "cat": "vulns",
-        "name": "VMware vCenter Server"
+        "name": "Drupal Core"
       },
       {
         "cat": "vulns",
-        "name": "Cisco Expressway Series (clustered)"
+        "name": "Mitel MiCollab"
       },
       {
         "cat": "vulns",
-        "name": "SAP NetWeaver"
+        "name": "Juniper Session Smart Router and Conductor (HPE)"
       },
       {
         "cat": "vulns",
-        "name": "Apache Axis · Apache Roller · Vanderbilt REDCap"
+        "name": "Danfoss AK-SM 800A refrigeration controllers"
       },
       {
         "cat": "vulns",
-        "name": "Synology DSM · BerriAI LiteLLM · Perforce Puppet Enterprise"
-      },
-      {
-        "cat": "vulns",
-        "name": "NGINX (F5)"
+        "name": "N-able N-central (Able2Shell)"
       },
       {
         "cat": "breaches",
-        "name": "JPMorgan Chase (through outside vendors)"
-      },
-      {
-        "cat": "breaches",
-        "name": "Iris Ohyama (Iris Plaza online store, Japan)"
-      },
-      {
-        "cat": "breaches",
-        "name": "Baker Tilly Advisory Group (third-party provider)"
+        "name": "Frontline Education (school and district staff and students)"
       },
       {
         "cat": "other",
-        "name": "Google threat tracker: first fully automated exploit pipeline, 16 Nov"
+        "name": "France attributes the supermarket refrigeration attacks to Iran, 9 to 10 Nov"
+      },
+      {
+        "cat": "other",
+        "name": "Ransomware negotiator indicted for defrauding victims, 25 Nov"
+      }
+    ],
+    "updated": [
+      {
+        "cat": "top",
+        "name": "Binance",
+        "what": "status was Critical · FBI attribution · seizure order, now Critical · FBI attribution · forfeiture filed; text revised"
+      },
+      {
+        "cat": "top",
+        "name": "wfx-loot",
+        "what": "status was High · supply chain · still live on 12 Nov, now High · supply chain · reported 12 Nov, no later…; text revised"
       },
       {
         "cat": "outages",
-        "name": "Chase and other US banks, 16 Nov"
+        "name": "Microsoft 365, Outlook, Teams, Copilot, OneDrive, and Azure, 12 to 13 Nov",
+        "what": "basis was Cause not published. Microsoft says it does not…, now Preliminary cause per an outage roundup: a late…"
+      },
+      {
+        "cat": "outages",
+        "name": "FAA nationwide ground stop, 13 Nov",
+        "what": "basis was Cause as given by the Transportation Secretary:…, now Transportation Secretary cited overloaded netwo…"
+      },
+      {
+        "cat": "outages",
+        "name": "Workday, 13 to 14 Nov",
+        "what": "basis was Cause as given by Workday: a problem found whil…, now Workday cited a problem found while testing its…"
       }
-    ],
-    "updated": []
+    ]
   }
 }

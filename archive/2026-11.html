@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Cybersecurity brief for 1 – 30 Nov 2026. November 2026 was led by active exploitation of N-able N-central within hours of a public proof of concept, a poisoned update channel at cPGuard that reached about 2,950 Linux servers, and a 37.62 million record exposure at Japanese retailer Nitori. Patch Tuesday fixed an exploited Outlook NTLM flaw, CISA added four exploited bugs including an OpenSSH authentication bypass on musl systems, and Europol announced a dark web arrest sweep and a malware takedown.">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}</style><title>November 2026 Threat Brief | Infinity Shield</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/brief.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-nav-inner">
+    <a href="/" class="site-brand"><img src="/logo-transparent.png" alt="">Infinity Shield</a>
+    <ul class="site-links">
+      <li><a href="/">Current Brief</a></li>
+      <li><a href="/archive/" aria-current="page">Archive</a></li>
+      <li><a href="/info/">Infinity Shield</a></li>
+      <li><a href="/about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+<main id="main" class="wrap">
+  <header>
+    <div class="marking"><span class="tlp">TLP:CLEAR</span><span>Period 1 – 30 Nov 2026</span><span>Issued 1 Dec 2026</span></div>
+    <h1>November 2026 <span>Threat Brief</span></h1>
+    <p class="lede">November 2026 was led by active exploitation of N-able N-central within hours of a public proof of concept, a poisoned update channel at cPGuard that reached about 2,950 Linux servers, and a 37.62 million record exposure at Japanese retailer Nitori. Patch Tuesday fixed an exploited Outlook NTLM flaw, CISA added four exploited bugs including an OpenSSH authentication bypass on musl systems, and Europol announced a dark web arrest sweep and a malware takedown.</p>
+  </header>
+
+  <section class="lead" aria-labelledby="top">
+    <h2 id="top">Top items</h2>
+
+    <article class="item">
+      <div class="item-head"><h3>N-able N-central: new unauthenticated root chain exploited within hours of public proofs of concept</h3><span class="sev crit">Critical · exploited</span></div>
+      <p class="body">On 12 Nov a researcher, Sean Bales, published proofs of concept for "4EverAble2Shell", a chain that gives unauthenticated root on N-able N-central, a remote monitoring platform used by managed service providers. BleepingComputer reports the chain uses CVE-2026-90436 (Apache Axis) plus a separate privilege escalation tracked by Previdian as VULN-2026-0009, and that it requires the Legacy API to be enabled. Previdian and Huntback saw probing from about 08:30 UTC and full chain attempts from 09:16 UTC that day, and Huntback counted 21 servers running a cryptocurrency miner by 12:50 UTC, 19 of them on 2026.4.1.26 (Hotfix 2, released 10 Nov). The Hacker News recap of 16 Nov repeats the 21-server count across seven countries and says patches were expected that day. The two accounts differ on one point: N-able said it had seen no sign of compromise from the new flaws, while the researchers reported production servers already hit. The payload seen so far is XMRig, but the access is root on a tool that holds credentials for downstream customers.</p>
+      <dl class="facts">
+        <div><dt>Chain</dt><dd class="mono">CVE-2026-90436 + VULN-2026-0009 (Previdian ID)</dd></div>
+        <div><dt>Precondition</dt><dd class="mono">Legacy API enabled</dd></div>
+        <div><dt>Observed</dt><dd class="mono">21 servers with miners, 12 Nov 12:50 UTC (Huntback)</dd></div>
+        <div><dt>Payload</dt><dd class="mono">XMRig; IOCs /tmp/.xvd, xvd.service</dd></div>
+      </dl>
+      <p class="action"><b>Action:</b> Disable the Legacy API on every N-central server now, install the vendor patch as soon as it is published, and treat any server that ran on 12 Nov as suspect: check for xvd.service and /tmp/.xvd, and rotate the credentials N-central stores for customer endpoints.</p>
+    </article>
+
+    <article class="item">
+      <div class="item-head"><h3>cPGuard update channel hijacked to push a root backdoor to about 2,950 servers</h3><span class="sev crit">Critical · rebuild advised</span></div>
+      <p class="body">On 2 Nov an attacker used the update system of OPSSHIELD, the vendor of the cPGuard Linux server security suite, to push malicious releases 5.88.12 through 5.88.19. The vendor says distribution began at 02:06 UTC and was stopped within 12 hours; eSecurityPlanet puts the window at 02:08 to 03:20 UTC. The vendor spokesperson gave 2,946 affected servers and eSecurityPlanet says about 2,950. The payload collected Linux password hashes, root SSH keys, shell history and database configuration, uploaded them to OPSSHIELD's licensing infrastructure, and installed a hidden root shell at /var/tmp/.cpg91511_sh. The two outlets disagree on how the attacker got in: BleepingComputer says compromised credentials reached the update CDN and their origin is unknown, while eSecurityPlanet says crafted requests to the billing portal gave command execution after a trial account was registered on 1 Nov. OPSSHIELD also confirmed about 7,900 billing account records with personal data and bcrypt password hashes (eSecurityPlanet).</p>
+      <dl class="facts">
+        <div><dt>Affected versions</dt><dd class="mono">5.88.12 to 5.88.19</dd></div>
+        <div><dt>Fixed</dt><dd class="mono">5.88.25 or later</dd></div>
+        <div><dt>Servers</dt><dd class="mono">2,946 (vendor) / ~2,950 (eSecurityPlanet)</dd></div>
+        <div><dt>Backdoor</dt><dd class="mono">/var/tmp/.cpg91511_sh</dd></div>
+      </dl>
+      <p class="action"><b>Action:</b> Update to 5.88.25 or later, rebuild from a backup older than 1 Nov wherever interactive attacker access is confirmed, and rotate root passwords, SSH keys, database credentials and cloud secrets on every server that ran an affected version.</p>
+    </article>
+
+    <article class="item">
+      <div class="item-head"><h3>Nitori: up to 37.62 million customer records possibly leaked</h3><span class="sev high">High · under investigation</span></div>
+      <p class="body">Japanese furniture retailer Nitori said on 9 Nov that it confirmed unauthorized access on 6 Nov, and that up to 37.62 million records may have leaked. BleepingComputer reports the attacker likely had access since mid-October and that the company later said it had not yet determined how many customers are affected. The data covers membership numbers, names, emails, postal addresses, phone numbers, dates of birth, gender and online order information, plus company details for corporate members. Nitori says account passwords and card data were not exposed. It has blocked the access, notified Japan's Personal Information Protection Commission and the police, and is checking whether ransomware was involved. The figure is a ceiling on possible exposure, not a confirmed count of people.</p>
+      <dl class="facts">
+        <div><dt>Possibly leaked</dt><dd class="mono">Up to 37.62M records</dd></div>
+        <div><dt>Confirmed</dt><dd class="mono">6 Nov 2026</dd></div>
+        <div><dt>Not exposed</dt><dd class="mono">Passwords, card data (company statement)</dd></div>
+      </dl>
+      <p class="action"><b>Action:</b> Nitori customers should expect phishing that uses order and membership details and should change the password anywhere it was reused; security teams with Nitori as a vendor or corporate member should watch for contact-detail abuse.</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="vulns">
+    <h2 id="vulns">Exploited vulnerabilities and zero-days</h2>
+    <div class="tbl" tabindex="0" role="region" aria-label="Exploited vulnerabilities, scrollable table"><table>
+      <thead><tr><th>Product</th><th>CVE</th><th>What it allows</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Product">Microsoft Outlook (Microsoft 365 Apps, Office LTSC 2021/2024)</td><td class="mono" data-label="CVE">CVE-2026-124194</td><td data-label="What it allows">A file the user opens makes Outlook connect to an attacker-controlled location without the usual warning, exposing the user's NTLMv2 hash for relay or cracking. The Preview Pane is not a vector, per Microsoft. CVSS 6.5, rated Moderate. Fixed in the Office updates, not the Windows cumulative update. CSO Online says Microsoft credited an Anthropic researcher using Claude; Qualys and eSecurityPlanet do not name the reporter.</td><td data-label="Status"><span class="sev high">Exploited</span><br>Added to CISA KEV; federal due date 24 Nov. Patch Tuesday 10 Nov.</td></tr>
+        <tr><td data-label="Product">Google Chrome</td><td class="mono" data-label="CVE">CVE-2026-125350</td><td data-label="What it allows">Use-after-free in the XML component, CVSS 8.8, exploited in the wild. Fixed in 157.0.8103.50/.51 (Windows, macOS) and 157.0.8103.50 (Linux). Google did not say how it is exploited. Date comes from The Hacker News recap of 16 Nov; the Google release date was not checked.</td><td data-label="Status"><span class="sev high">Exploited</span></td></tr>
+        <tr><td data-label="Product">OpenSSH on musl libc (Alpine and similar)</td><td class="mono" data-label="CVE">CVE-2026-123158</td><td data-label="What it allows">Sign-in to a password-disabled account with an over-long password when sshd runs without PAM and password authentication is on, which includes default Alpine cloud images. Found by Ozgun Kultekin of Wakefield; fix shipped in OpenSSH 10.6p2 on 5 Nov. Debian, Ubuntu and Fedora are not affected. CVSS 8.1 per The Hacker News; eSecurityPlanet lists no score.</td><td data-label="Status"><span class="sev high">Exploit attempts</span><br>20 attempts from 13 IPs as of 9 Nov. KEV added 9 Nov, due 12 Nov.</td></tr>
+        <tr><td data-label="Product">GPUStack</td><td class="mono" data-label="CVE">CVE-2026-102895</td><td data-label="What it allows">Authentication bypass giving admin access on versions before 2.2.0; remote requests are treated as local, including through reverse proxies or a forged X-GPUStack-Real-IP header. Attackers can create admin API keys and run commands on workers. Upgrading does not revoke keys already created.</td><td data-label="Status"><span class="sev crit">Exploited</span><br>KEV added 9 Nov, due 12 Nov.</td></tr>
+        <tr><td data-label="Product">FreeSWITCH</td><td class="mono" data-label="CVE">CVE-2026-116779</td><td data-label="What it allows">Command injection through SIP MESSAGE handling in 1.11.2 and earlier, CVSS 9.8. SignalWire confirms exploitation in the wild. Fixed in 1.11.3.</td><td data-label="Status"><span class="sev crit">Exploited</span><br>KEV added 9 Nov, due 12 Nov.</td></tr>
+        <tr><td data-label="Product">IBM Aspera Faspex</td><td class="mono" data-label="CVE">CVE-2026-123218</td><td data-label="What it allows">Authorization bypass to full admin on versions 5.0.0 through 5.0.19, CVSS 9.8 per IBM. IBM's bulletin describes an authenticated user while the CVSS vector says no privileges are required. Fixed in 5.0.19 PL1; check the faspex-core container image version.</td><td data-label="Status"><span class="sev crit">Exploited</span><br>KEV added 9 Nov, due 12 Nov.</td></tr>
+        <tr><td data-label="Product">N-able N-central</td><td class="mono" data-label="CVE">CVE-2026-90436 + VULN-2026-0009 (Previdian ID)</td><td data-label="What it allows">Unauthenticated root through the Legacy API ("4EverAble2Shell"). Proofs of concept published 12 Nov; cryptominers on 21 servers the same day. See the top item for the conflict over vendor and researcher accounts.</td><td data-label="Status"><span class="sev crit">Exploited</span><br>Patch expected 16 Nov per The Hacker News; confirm with the vendor.</td></tr>
+        <tr><td data-label="Product">Windows Common Log File System ("SignDrop")</td><td class="mono" data-label="CVE">No CVE assigned</td><td data-label="What it allows">Local privilege escalation to SYSTEM that abuses Microsoft's October 2025 CLFS mitigation, released with a public proof of concept by Abdelhamid Naceri (Nightmare Eclipse, also called Chaotic Eclipse). The researcher claims it affects about 80 percent of installs and bypasses antimalware tamper protection; both claims are his and unconfirmed. Microsoft said it was investigating and no patch had shipped as of 12 Nov.</td><td data-label="Status"><span class="sev high">Exploit attempts</span><br>Public PoC on GitHub. Exploitation in the wild was not reported in the sources reviewed.</td></tr>
+        <tr><td data-label="Product">Windows LDAP</td><td class="mono" data-label="CVE">CVE-2026-119958</td><td data-label="What it allows">Remote code execution, CVSS 9.8, among 63 critical fixes in the November Patch Tuesday. Counts differ by tracker (1,093 to 1,235 total CVEs); OPSWAT counts 1,095 Microsoft CVEs excluding republished third-party ones.</td><td data-label="Status"><span class="sev med">Patched</span><br>No exploitation reported for this CVE.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="supply">
+    <h2 id="supply">Supply chain</h2>
+    <ul class="list">
+      <li><span class="label">cPGuard / OPSSHIELD</span><p>A single push through the vendor's update channel on 2 Nov delivered a credential stealer and root backdoor to roughly 2,950 servers running cPGuard 5.88.12 through 5.88.19. See the top item for the attack vector conflict between BleepingComputer and eSecurityPlanet. OPSSHIELD revoked credentials, shipped 5.88.25 and later releases, and is rebuilding its infrastructure.</p></li>
+      <li><span class="label">npm: @ethersphere/bee-js 13.3.0 and Swarm Desktop 0.56.2</span><p>Malicious bee-js 13.3.0 was the npm latest tag from 00:09 to 01:25 UTC on 9 Nov, and Swarm Desktop 0.56.2 appeared on GitHub about 00:36 and was withdrawn about 8.5 hours later. The release moved a script into a postinstall hook that sends the Swarm keystore (swarm.key) and config.yaml, which reportedly holds the password in plain text, to an attacker host, then installs a remote shell on Linux and macOS and a ScreenConnect client on Windows. The Hacker News says the maintainers blame stolen CI credentials; StepSecurity says the cause is not established and that it had not retrieved the Windows MSI, so that file's identity is unverified. Estimated exposure is small, about 10 bee-js downloads and 65 Swarm Desktop downloads by 08:27 UTC, with no theft of funds reported. Swarm Desktop 0.56.3 is clean; pin bee-js to 13.2.0. The Hacker News recap of 16 Nov gives a different push date (13 pushes on 6 Nov), which does not match the 8 to 9 Nov timestamps in the StepSecurity and Hacker News analyses.</p></li>
+      <li><span class="label">Coverage gap</span><p>Searches for November npm and PyPI worm waves returned pages dated August, June and earlier, including the ChainDrop, Hades and Mini Shai-Hulud reports, so none are counted here. No other November-dated registry compromise was verified for this brief.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="breaches">
+    <h2 id="breaches">Data breaches</h2>
+    <div class="tbl" tabindex="0" role="region" aria-label="Data breaches, scrollable table"><table>
+      <thead><tr><th>Organization</th><th>People / records</th><th>Cause and data</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Organization">Nitori (Japan)</td><td data-label="People / records">Up to 37.62 million records possibly leaked</td><td data-label="Cause and data">Unauthorized third-party access to a company system, confirmed 6 Nov and announced 9 Nov; access likely began in mid-October. The company has not yet determined how many customers are affected. Passwords and card data are said not to be exposed.</td></tr>
+        <tr><td data-label="Organization">Wyndham</td><td data-label="People / records">"Millions of entries"; exact count not determined</td><td data-label="Cause and data">A hardcoded credential in the Android customer app gave access to an internal database hosted on Salesforce, found by researcher Robert Wiggins. Names, emails, member numbers, login tokens and company files were reachable. Wyndham revoked the credential after TechCrunch asked, says it has no evidence of unauthorized access, and cites 129 million enrolled rewards members as context, not as the exposed count.</td></tr>
+        <tr><td data-label="Organization">A.P. Moller-Maersk</td><td data-label="People / records">Attacker claims about 30,000 driver records; Maersk gives no count</td><td data-label="Cause and data">A legacy system inherited through the 2022 LF Logistics acquisition. Maersk confirmed the breach and says it is isolated and that no sensitive data has been disclosed. The WhiteArmor group claims about 100 GB, plaintext passwords, 33 super-admin accounts and 27,842 device logs, and demands US$5 million in bitcoin within 30 days. The claims are the attacker's and unverified.</td></tr>
+        <tr><td data-label="Organization">DigiCert</td><td data-label="People / records">Count not disclosed</td><td data-label="Cause and data">A system exposed to the internet after a February 2025 migration allowed self-registration, and an authorization flaw gave read-only access to archived customer records from 27 Jun to 2 Jul 2026. Confirmed 19 Oct and reported 5 Nov. Data includes names, business emails, phones and addresses, and for some people ID documents they supplied. DigiCert says CertCentral and DigiCert ONE were not compromised.</td></tr>
+        <tr><td data-label="Organization">OPSSHIELD (cPGuard vendor)</td><td data-label="People / records">About 7,900 billing account records</td><td data-label="Cause and data">Same incident as the supply-chain entry. eSecurityPlanet reports the vendor's disclosure confirming personal data and bcrypt password hashes in the billing system; this count comes from one outlet citing the vendor.</td></tr>
+        <tr><td data-label="Organization">Gnosis Pay</td><td data-label="People / records">Count not disclosed</td><td data-label="Cause and data">Unauthorized access detected 3 Nov exposed customer information; the company plans to retire the legacy system on 20 Dec 2026 (The Hacker News recap, 9 Nov).</td></tr>
+        <tr><td data-label="Organization">SEGA (via newsletter vendor)</td><td data-label="People / records">2.2 million email addresses plus 92,300 records</td><td data-label="Cause and data">Breach at the vendor that ran the ARARA newsletter. Single source: a Privacy Guides weekly roundup, which does not give a disclosure date; the date shown is the roundup's publication date.</td></tr>
+        <tr><td data-label="Organization">York University (Canada)</td><td data-label="People / records">Count not stated</td><td data-label="Cause and data">A threat actor took personal information submitted through online forms, with data back to 2007. Single source: the same Privacy Guides roundup, no disclosure date shown; the date is the roundup's.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="label">Unverified claims: Vanderbilt University (a ransomware group claims over 1 million Social Security numbers; the university has not confirmed theft); NVIDIA (the Gentlemen ransomware group listed it with no proof, and NVIDIA says it found no indication its systems were affected and is investigating an incident at a third-party partner; the group's deadline was 28 Nov and the outcome was not found); Mr. Cooper (about 14.7 million homeowners per one SecurityWeek page whose publication date and notification date, given as 15 Dec, could not be reconciled); CSCTelecom, Latvia (125 million SMS messages in an exposed database, reported by Cybernews via a roundup, single source); GeoVision camera software exploited to run XMRig at 13 organizations on 8 to 10 Nov, with no CVE and one source (Huntress, via The Hacker News recap); a Microsoft 365 outage on 12 Nov (Exchange Online incident EX1550543) with phishing said to follow, single source.</p>
+  </section>
+
+  <section aria-labelledby="other">
+    <h2 id="other">Law enforcement and research</h2>
+    <ul class="list">
+      <li><span class="label">Operation TorNado</span><p>Europol and national agencies announced 354 arrests of vendors and buyers on the Archetyp, Nemesis, Tor2Door, Bohemia and Kingdom dark web markets, with agencies from 14 countries. BleepingComputer says the operation ran from May 2025 to October 2026 and reports over €60 million in cash and crypto seized in Europe and 4.8 metric tonnes of drugs in the US. The Hacker News recap gives different totals (more than 5.7 tonnes, 209 firearms, over US$234 million), so seizure figures vary by source.</p></li>
+      <li><span class="label">Operation Endgame, Gootloader, CastleRAT, StealC</span><p>Europol announced a takedown of three malware networks, about 15 Nov by the article date. eSecurityPlanet reports 235 servers (its own table sums to 236), 257 domains, 6.4 million stolen credentials from more than 40,000 victims, and 681 remediated Gootloader websites across nine countries. It reports no arrests or indictments. The credential sets went to Have I Been Pwned and other notification services. This is the Operation Endgame round for November 2026; an earlier Endgame round against Rhadamanthys, VenomRAT and Elysium was in November 2025 and is not counted.</p></li>
+      <li><span class="label">Investment scam infrastructure</span><p>Europol and Eurojust reported seven arrests and more than 100 servers seized in an action against a company suspected of supplying fraudulent trading sites to criminal gangs, with potential victims in at least 50 countries. BleepingComputer's article is dated 3 Nov and does not state the action day.</p></li>
+      <li><span class="label">Patch Tuesday, 10 Nov</span><p>Microsoft shipped fixes for 1,093 to 1,235 CVEs depending on the tracker (Tenable and Krebs 1,093, CSO 1,094, OPSWAT 1,095, BleepingComputer and one Qualys figure 1,235), with 63 or 64 rated critical and one exploited zero-day, the Outlook flaw in the vulnerability table. Qualys's own table totals 1,094 against its 1,235 headline. No source states the release date; 10 Nov is the second Tuesday.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="do">
+    <h2 id="do">What to do</h2>
+    <ol class="todo">
+      <li>Disable the N-central Legacy API, apply N-able's patch when it is out, and check every N-central server for xvd.service and /tmp/.xvd.</li>
+      <li>Update cPGuard to 5.88.25 or later, rebuild any server where attacker access is confirmed, and rotate root, SSH, database and cloud credentials.</li>
+      <li>Install the November Office updates for CVE-2026-124194 and block outbound SMB and NTLM to untrusted destinations to limit hash theft.</li>
+      <li>Patch GPUStack to 2.2.0 or later and revoke any admin API keys created before the upgrade, then update FreeSWITCH to 1.11.3 and Aspera Faspex to 5.0.19 PL1.</li>
+      <li>Update OpenSSH to 10.6p2 or the Alpine package, or turn off password authentication, on musl-based hosts and container images.</li>
+      <li>Search lockfiles and CI logs for @ethersphere/bee-js 13.3.0 and Swarm Desktop 0.56.2, and pin bee-js to 13.2.0.</li>
+      <li>Watch for a Microsoft fix for the CLFS SignDrop flaw and alert on unexpected SYSTEM processes spawned from low-privileged sessions until it ships.</li>
+      <li>Review vendor and acquired-company systems for forgotten legacy services and hardcoded credentials in mobile apps, the root cause in the Maersk and Wyndham cases.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="src">
+    <h2 id="src">Sources</h2>
+    <ul class="sources">
+      <li><a href="https://thehackernews.com/2026/11/weekly-recap-sshole-exploited-apt-root.html">The Hacker News: weekly recap, 9 Nov 2026</a></li>
+      <li><a href="https://thehackernews.com/2026/11/weekly-recap-n-able-0-days-windows-0.html">The Hacker News: weekly recap, 16 Nov 2026</a></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/new-n-able-4everable2shell-zero-day-exploited-hours-after-poc-released/">BleepingComputer: N-able 4EverAble2Shell exploited</a></li>
+      <li><a href="https://bleepingcomputer.com/news/security/new-windows-signdrop-zero-day-gives-hackers-system-privileges">BleepingComputer: Windows SignDrop zero-day</a></li>
+      <li><a href="https://www.esecurityplanet.com/news/news-microsoft-november-2026-patch-tuesday-outlook-zero-day/">eSecurityPlanet: November Patch Tuesday and Outlook zero-day</a></li>
+      <li><a href="https://www.opswat.com/blog/microsoft-s-november-2026-patch-tuesday-one-flaw-in-1-095-scored-6-5-and-it-s-under-attack">OPSWAT: November 2026 Patch Tuesday</a></li>
+      <li><a href="https://www.esecurityplanet.com/vulnerabilities/news-cisa-kev-gpustack-freeswitch-openssh-ibm-november-2026/">eSecurityPlanet: CISA KEV additions, 12 Nov deadline</a></li>
+      <li><a href="https://www.csoonline.com/article/4245407/open-ssh-flaw-lets-attackers-access-password-disabled-accounts-on-some-linux-systems.html">CSO Online: OpenSSH musl authentication bypass</a></li>
+      <li><a href="https://www.esecurityplanet.com/news/news-cpguard-supply-chain-attack-servers/">eSecurityPlanet: cPGuard supply chain attack</a></li>
+      <li><a href="https://bleepingcomputer.com/news/security/hackers-hijack-cpguard-autoupdate-to-deploy-backdoor-steal-data">BleepingComputer: cPGuard autoupdate hijack</a></li>
+      <li><a href="https://thehackernews.com/2026/11/hackers-compromise-etherspheres-bee-js.html">The Hacker News: bee-js compromise</a></li>
+      <li><a href="https://www.stepsecurity.io/blog/ethersphere-bee-js-13-3-0-compromise">StepSecurity: bee-js 13.3.0 compromise</a></li>
+      <li><a href="https://bleepingcomputer.com/news/security/japanese-furniture-giant-nitori-says-hackers-stole-376m-customer-records">BleepingComputer: Nitori breach</a></li>
+      <li><a href="https://techcrunch.com/2026/11/09/hotel-giant-wyndham-exposed-customer-data-after-app-security-lapse/">TechCrunch: Wyndham app security lapse</a></li>
+      <li><a href="https://bleepingcomputer.com/news/security/maersk-confirms-data-breach-as-whitearmor-ransomware-demands-5-million">BleepingComputer: Maersk and WhiteArmor</a></li>
+      <li><a href="https://bleepingcomputer.com/news/security/digicert-data-breach-exposes-customer-information-identity-documents">BleepingComputer: DigiCert data breach</a></li>
+      <li><a href="https://bleepingcomputer.com/news/security/police-arrest-354-vendors-buyers-in-global-cybercrime-crackdown">BleepingComputer: Operation TorNado arrests</a></li>
+      <li><a href="https://www.esecurityplanet.com/threats/news-operation-endgame-europol-malware-takedown-2026/">eSecurityPlanet: Operation Endgame takedown</a></li>
+      <li><a href="https://bleepingcomputer.com/news/security/police-seizes-over-100-servers-in-investment-scam-crackdown">BleepingComputer: investment scam servers seized</a></li>
+      <li><a href="https://www.privacyguides.org/news/2026/11/13/data-breach-roundup-nov-6-12-2026/">Privacy Guides: data breach roundup, 6 to 12 Nov 2026</a></li>
+      <li><a href="https://bleepingcomputer.com/news/security/nvidia-investigating-gentlemen-ransomware-breach-claims">BleepingComputer: NVIDIA and Gentlemen claims</a></li>
+    </ul>
+  </section>
+
+  <footer>Compiled from public reporting as of 1 Dec 2026. Figures are as first reported and may be revised. · <a href="/archive/">All months</a> · <a href="/">Current 30 day brief</a> · <a href="/info/">Infinity Shield</a> · <a href="/about.html">About Infinity Shield</a></footer>
+</main>
+
+</body>
+</html>

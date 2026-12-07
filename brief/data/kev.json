@@ -1,73 +1,10 @@
 {
- "catalogVersion": "2026.11.27",
- "dateReleased": "2026-11-27T18:03:12.5733Z",
- "totalCount": 1808,
- "fetched": "2026-11-30",
+ "catalogVersion": "2026.12.04",
+ "dateReleased": "2026-12-04T18:49:17.5459Z",
+ "totalCount": 1814,
+ "fetched": "2026-12-07",
  "keepDays": 180,
  "entries": [
-  {
-   "cveID": "CVE-2026-45247",
-   "vendorProject": "Mirasvit",
-   "product": "Mirasvit Full Page Cache Warmer",
-   "vulnerabilityName": "Mirasvit Full Page Cache Warmer Deserialization of Untrusted Data Vulnerability",
-   "dateAdded": "2026-06-03",
-   "dueDate": "2026-06-06",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
-  {
-   "cveID": "CVE-2026-28318",
-   "vendorProject": "SolarWinds",
-   "product": "Serv-U",
-   "vulnerabilityName": "SolarWinds Serv-U Uncontrolled Resource Consumption Vulnerability",
-   "dateAdded": "2026-06-05",
-   "dueDate": "2026-06-19",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
-  {
-   "cveID": "CVE-2026-42271",
-   "vendorProject": "BerriAI",
-   "product": "LiteLLM",
-   "vulnerabilityName": "BerriAI LiteLLM Command Injection Vulnerability",
-   "dateAdded": "2026-06-08",
-   "dueDate": "2026-06-22",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
-  {
-   "cveID": "CVE-2026-50751",
-   "vendorProject": "Check Point",
-   "product": "Security Gateway",
-   "vulnerabilityName": "Check Point Security Gateway Improper Authentication Vulnerability",
-   "dateAdded": "2026-06-08",
-   "dueDate": "2026-06-11",
-   "knownRansomwareCampaignUse": "Known"
-  },
-  {
-   "cveID": "CVE-2026-11645",
-   "vendorProject": "Google",
-   "product": "Chromium V8",
-   "vulnerabilityName": "Google Chromium V8 Out-of-Bounds Read and Write Vulnerability",
-   "dateAdded": "2026-06-09",
-   "dueDate": "2026-06-23",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
-  {
-   "cveID": "CVE-2026-20245",
-   "vendorProject": "Cisco",
-   "product": "Catalyst SD-WAN Manager",
-   "vulnerabilityName": "Cisco Catalyst SD-WAN Manager Improper Encoding or Escaping of Output Vulnerability",
-   "dateAdded": "2026-06-09",
-   "dueDate": "2026-06-23",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
-  {
-   "cveID": "CVE-2026-7473",
-   "vendorProject": "Arista",
-   "product": "Extensible Operating System",
-   "vulnerabilityName": "Arista Extensible Operating System Incomplete Comparison with Missing Factors Vulnerability",
-   "dateAdded": "2026-06-09",
-   "dueDate": "2026-06-23",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
   {
    "cveID": "CVE-2026-10520",
    "vendorProject": "Ivanti",
@@ -1785,6 +1722,60 @@
    "vulnerabilityName": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
    "dateAdded": "2026-11-27",
    "dueDate": "2026-11-30",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-125160",
+   "vendorProject": "TYPO3",
+   "product": "TYPO3 CMS",
+   "vulnerabilityName": "TYPO3 CMS Information Disclosure Vulnerability",
+   "dateAdded": "2026-11-30",
+   "dueDate": "2026-12-14",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-61500",
+   "vendorProject": "Rejetto",
+   "product": "HTTP File Server (HFS)",
+   "vulnerabilityName": "Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability",
+   "dateAdded": "2026-11-30",
+   "dueDate": "2026-12-03",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-87887",
+   "vendorProject": "Acronis",
+   "product": "Acronis Backup",
+   "vulnerabilityName": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+   "dateAdded": "2026-12-03",
+   "dueDate": "2026-12-17",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-139934",
+   "vendorProject": "Microsoft",
+   "product": "Azure API Management (APIM)",
+   "vulnerabilityName": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+   "dateAdded": "2026-12-04",
+   "dueDate": "2026-12-07",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-80325",
+   "vendorProject": "Ping Identity",
+   "product": "PingIDM",
+   "vulnerabilityName": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+   "dateAdded": "2026-12-04",
+   "dueDate": "2026-12-07",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-80326",
+   "vendorProject": "Ping Identity",
+   "product": "PingIDM",
+   "vulnerabilityName": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+   "dateAdded": "2026-12-04",
+   "dueDate": "2026-12-07",
    "knownRansomwareCampaignUse": "Unknown"
   }
  ]

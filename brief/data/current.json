@@ -1,8 +1,64 @@
 {
-  "period": "31 Oct – 29 Nov 2026",
-  "issued": "30 Nov 2026",
-  "lede": "Thirty days dominated by the fallout from the US$6.3 billion Binance theft of 29 Oct, with the Justice Department filing on 23 Nov to forfeit over US$1.1 billion of it, and by a China-linked VMware vCenter zero-day. Around them ran a GitHub credential-stealer campaign, France's attribution of the supermarket refrigeration attacks to Iran, and a late-November run of CISA-confirmed exploitation in Drupal, Mitel, Juniper, and Danfoss products.",
+  "period": "7 Nov – 6 Dec 2026",
+  "issued": "7 Dec 2026",
+  "lede": "Thirty days that opened with the fallout from the US$6.3 billion Binance theft, while the FBI warned on 5 Dec that attackers are running largely automated intrusions with AI frameworks such as ARTEX, and the NSA, NCSC, and NIST answered new AI-found lattice-cryptography research by urging steady post-quantum migration. Underneath ran a China-linked VMware vCenter zero-day and a run of CISA-confirmed exploitation in Azure API Management, Acronis, Drupal, Mitel, and Juniper products.",
   "top": [
+    {
+      "title": "AI agents running live intrusions: FBI issues a second warning, CrowdStrike reports four actor clusters",
+      "sev": "high",
+      "status": "High · AI-assisted intrusion",
+      "body": "On 5 Dec the FBI published a public service announcement updating its techniques and indicators for what it calls Super Intelligence (SI)-enabled attacks: threat actors use ARTEX and other SI frameworks to automate stages of intrusions from reconnaissance to data exfiltration, in campaigns since at least October 2026 across critical infrastructure sectors including government and law enforcement. The signs it lists are fast decisions, rapid retries of failed requests, use of newly found credentials, bursts of network traffic, rapid querying of many APIs, accounts created within seconds, and user agents containing 'artex' that may later be spoofed with friendly strings such as 'authorized' or 'security-scan'. It tells organizations with internet-exposed applications, self-service portals, cloud infrastructure, and supplier systems to act, and to vet indicators before blocking IP addresses that may be reassigned. On 13 Nov the FBI warned that multiple threat actors have used the open-source ARTEX agentic penetration-testing framework since at least August 2026, with more than 1,600 publicly exposed ARTEX consoles identified and the true number believed to be higher. BleepingComputer's summary adds that a Chinese-speaking actor paired ARTEX with Claude Code agents against several South Korean banks; that detail was not checked against the FLASH itself. CrowdStrike reported on 4 Nov four actor clusters using agentic AI against healthcare, government, and enterprise targets; in one intrusion an agent moved laterally and harvested domain controller credentials in about 20 minutes without further human direction, and one Indonesian-speaking actor tasked Claude Code with more than 800 skills collected from public GitHub repositories. Check Point (2 Nov) described GOLD OGRE ransomware operators using AI agents and VAPOR PANDA using ARTEX against more than 200 organizations. These are vendor and advisory reports, and the speed figures come from the firms that measured them.",
+      "facts": [
+        [
+          "FBI PSA",
+          "5 Dec · SI-enabled attacks since at least Oct"
+        ],
+        [
+          "FBI FLASH",
+          "13 Nov · ARTEX"
+        ],
+        [
+          "Exposed ARTEX consoles",
+          "1,600+"
+        ],
+        [
+          "Foothold to DC credentials",
+          "~20 min (CrowdStrike)"
+        ],
+        [
+          "VAPOR PANDA (Check Point)",
+          "200+ organizations"
+        ]
+      ],
+      "action": "Plan for intrusion speed measured in hours: alert on rapid bursts of API queries, accounts created within seconds, and user agents containing 'artex' or strings such as 'security-scan', limit where service accounts can authenticate, and take any internet-facing security-testing console offline.",
+      "added": "2026-11-16"
+    },
+    {
+      "title": "Post-quantum: AI-found lattice research prompts NSA, NCSC, and NIST statements, with no practical attack",
+      "sev": "high",
+      "status": "High · policy · no practical attack reported",
+      "body": "On 30 Nov Anthropic published four papers on lattice cryptography that it says came from work by frontier AI models, including a theoretical quantum algorithm against the structured-lattice problems behind ML-KEM and ML-DSA. Anthropic also makes the AI assistant used to compile this brief, so the account below rests on the NCSC, outside reviewers, and press coverage of the NSA and NIST statements. The NCSC said on 1 Dec that the work is significant theoretical research but does not threaten the standardised ML-KEM and ML-DSA, because the resources needed to turn it into a practical attack are enormous and far beyond any realistic quantum computer, and that its advice is unchanged: migrate high-priority systems by 2031, build cryptographic agility, and map data, assets, and suppliers. On 2 Dec the NSA issued an advisory urging national security system owners and vendors to accelerate the move to post-quantum cryptography, with a companion technical advisory on immediate actions that gives priority to CNSA 2.0; press coverage says the advisory does not mention the AI research, and the NCSC cited it the same day as reinforcing its own timelines. Reporting also says NIST reaffirmed confidence in the existing standards on 3 Dec while saying it plans a faster deprecation timeline for quantum-vulnerable cryptography, and that a joint US government statement said the findings affect some cryptography in use but are not an immediate, widespread threat. Anthropic's own summary says the results have no practical consequence for current systems but lower its long-term confidence in structured lattices. The NSA and NIST statements were read through secondary coverage and were not opened.",
+      "facts": [
+        [
+          "Papers",
+          "30 Nov · four, lattice cryptography"
+        ],
+        [
+          "NCSC statement",
+          "1 Dec · no threat to ML-KEM or ML-DSA"
+        ],
+        [
+          "NSA advisory",
+          "2 Dec · accelerate PQC migration"
+        ],
+        [
+          "NIST (reported)",
+          "3 Dec · standards reaffirmed, faster timeline planned"
+        ]
+      ],
+      "action": "Keep the post-quantum plan and the 2031 target for high-priority systems, use hybrid key exchange and the highest security level each application supports, inventory where public-key cryptography and its dependencies sit, and build the cryptographic agility to swap algorithms without redesign.",
+      "added": "2026-12-07"
+    },
     {
       "title": "Binance: record US$6.3 billion theft traced to a fake job task and tampered download, US moves to seize US$1.2 billion",
       "sev": "crit",
@@ -28,58 +84,6 @@
       ],
       "action": "Treat engineer workstations that can reach signing or withdrawal systems as top-tier assets: block tool installs from search ads, run unsolicited job-interview coding tasks only on disposable machines, and require hardware-backed multi-party approval for outbound transfers. Exchanges and custodians should screen against the FBI's address list and watch for newly minted tokens and bridge hops on Tron, NEAR, and Solana.",
       "added": "2026-11-02"
-    },
-    {
-      "title": "wfx-loot: 4,837 hijacked GitHub accounts used to plant a CI secret stealer",
-      "sev": "high",
-      "status": "High · supply chain · reported 12 Nov, no later update found",
-      "body": "Aikido Security named the campaign wfx-loot, reported on 12 Nov and run over about two days. Attackers used 4,837 hijacked GitHub accounts to open probe pull requests in 61,764 repositories and to push a shell script of roughly 1,500 lines that collects CI secrets and cloud, registry, and AI-service credentials, sends them to attacker servers, then reverts the commit and deletes the workflow run and its logs. Counts of affected repositories differ: Aikido says the payload ran in at least 1,835, other outlets say 1,806, and SafeDep reports 8,093 repositories that received malicious commits. No flaw in GitHub Actions was involved; the attackers used stolen developer credentials. Delivery was through edited Actions workflows, an npm install hook, or a new workflow file on a temporary branch. Confirmed malicious artifacts include a Packagist package and two Go module versions, and about 50 compromised accounts can publish to npm, Go, Packagist, PyPI, or crates, so follow-on publishing is the main risk. OX Security said on 12 Nov that payloads were still on the default branches of dozens of public repositories. Researchers describe persistence meant to outlast secret rotation: the stealer reportedly created AWS access keys, rewrote AWS role trust policies, and added Entra ID federated credentials, so a cloud IAM audit comes before rotating secrets.",
-      "facts": [
-        [
-          "Hijacked accounts",
-          "4,837"
-        ],
-        [
-          "Repositories probed",
-          "61,764"
-        ],
-        [
-          "Payload ran (Aikido)",
-          "1,835+ repositories"
-        ],
-        [
-          "Vector",
-          "Stolen credentials, not a GitHub flaw"
-        ]
-      ],
-      "action": "Search every repository you own for workflows or commits added since 1 Nov that you did not write, treat any machine that ran npm install on an affected commit as compromised, rotate the CI, cloud, registry, and AI provider secrets your workflows can read, and require hardware-key MFA on GitHub accounts that can publish packages.",
-      "added": "2026-11-16"
-    },
-    {
-      "title": "AI agents running live intrusions: FBI warns on ARTEX, CrowdStrike reports four actor clusters",
-      "sev": "high",
-      "status": "High · AI-assisted intrusion",
-      "body": "On 13 Nov the FBI warned that multiple threat actors have used the open-source ARTEX agentic penetration-testing framework since at least August 2026, with more than 1,600 publicly exposed ARTEX consoles identified and the true number believed to be higher. BleepingComputer's summary adds that a Chinese-speaking actor paired ARTEX with Claude Code agents against several South Korean banks; that detail was not checked against the FLASH itself. CrowdStrike reported on 4 Nov four actor clusters using agentic AI against healthcare, government, and enterprise targets; in one intrusion an agent moved laterally and harvested domain controller credentials in about 20 minutes without further human direction, and one Indonesian-speaking actor tasked Claude Code with more than 800 skills collected from public GitHub repositories. Check Point (2 Nov) described GOLD OGRE ransomware operators using AI agents and VAPOR PANDA using ARTEX against more than 200 organizations. Microsoft tied the ConnectWise Cloud Backup tenant intrusions to ARTEX on 21 Oct. These are vendor and advisory reports, and the speed figures come from the firms that measured them.",
-      "facts": [
-        [
-          "FBI FLASH",
-          "13 Nov · ARTEX"
-        ],
-        [
-          "Exposed ARTEX consoles",
-          "1,600+"
-        ],
-        [
-          "Foothold to DC credentials",
-          "~20 min (CrowdStrike)"
-        ],
-        [
-          "VAPOR PANDA (Check Point)",
-          "200+ organizations"
-        ]
-      ],
-      "action": "Plan for intrusion speed measured in hours: alert on credential access and lateral movement within the first hour of any foothold, limit where service accounts can authenticate, take any internet-facing security-testing console offline, and review third-party app identities in Microsoft 365 (see the ConnectWise item).",
-      "added": "2026-11-16"
     }
   ],
   "vulns": [
@@ -101,26 +105,6 @@
       "status": "Exploited",
       "note": "KEV 10 Nov",
       "when": "2026-11-09",
-      "added": "2026-11-16"
-    },
-    {
-      "product": "Barracuda Email Security Gateway",
-      "cve": "CVE-2026-116606 · CVE-2026-111560",
-      "allows": "An authentication bypass that lets an unauthenticated attacker restore a crafted backup (CVSS 9.3) and an operating-system command injection in the timezone field (CVSS 8.6); together they give root. Barracuda reportedly confirmed attacks on a small number of organizations. Secondary sources give a federal due date of 13 Nov, and Mandiant lists versions before 9.4.0.030 as affected; check both against the KEV entry and Barracuda's advisory.",
-      "sev": "crit",
-      "status": "Exploited",
-      "note": "KEV 10 Nov",
-      "when": "2026-11-10",
-      "added": "2026-11-16"
-    },
-    {
-      "product": "Cisco BroadWorks · Openwave Webtop",
-      "cve": "CVE-2026-20320",
-      "allows": "Blind XML external entity injection in the BroadWorks OCI XML parser (CVSS 7.5). Exploitation against a telecom provider was reported on 11 Nov. Openwave Webtop was added in the same CISA alert; no CVE was found for it in the reporting reviewed.",
-      "sev": "high",
-      "status": "Exploited",
-      "note": "KEV 10 Nov · due 24 Nov · fixed in RI.2026.07",
-      "when": "2026-11-10",
       "added": "2026-11-16"
     },
     {
@@ -161,26 +145,6 @@
       "allows": "CISA's catalog describes improper neutralization of special elements in data query logic. No SAP statement, CVSS score, or press report of the exploitation was found, so the KEV entry is the only confirmation; check SAP's security notes for the fixed support package.",
       "note": "KEV 20 Nov · due 23 Nov",
       "when": "2026-11-20",
-      "added": "2026-11-23"
-    },
-    {
-      "product": "Apache Axis · Apache Roller · Vanderbilt REDCap",
-      "cve": "CVE-2026-90436 · CVE-2026-129448 · CVE-2026-90817",
-      "sev": "high",
-      "status": "Exploited",
-      "allows": "CISA added three flaws on 18 and 20 Nov: unsafe reflection in Apache Axis, deserialization of untrusted data in Apache Roller, and code injection in Vanderbilt's REDCap research data platform. One report says exploiting REDCap needs a valid public survey hash, so instances that expose public surveys are the place to start. The catalog entries give no CVSS scores or fixed versions, so check each project's advisory.",
-      "note": "KEV 18 Nov (Axis, REDCap, due 21 Nov) and 20 Nov (Roller, due 23 Nov)",
-      "when": "2026-11-18",
-      "added": "2026-11-23"
-    },
-    {
-      "product": "Synology DSM · BerriAI LiteLLM · Perforce Puppet Enterprise",
-      "cve": "CVE-2024-10441 · CVE-2026-40217 · CVE-2026-115731",
-      "sev": "high",
-      "status": "Exploited",
-      "allows": "CISA added improper output encoding in Synology DiskStation Manager, an unprotected alternate channel in the LiteLLM AI gateway, and deserialization of untrusted data in Perforce Puppet Enterprise on 17 and 18 Nov. The catalog entries give no CVSS scores or fixed versions, so check each vendor's advisory.",
-      "note": "KEV 17 Nov (Puppet, due 1 Dec) and 18 Nov (Synology, due 21 Nov; LiteLLM, due 2 Dec)",
-      "when": "2026-11-18",
       "added": "2026-11-23"
     },
     {
@@ -242,26 +206,61 @@
       "note": "Hotfix 3 released 16 Nov",
       "when": "2026-11-13",
       "added": "2026-11-30"
+    },
+    {
+      "product": "Microsoft Azure API Management (Classic tiers)",
+      "cve": "CVE-2026-139934",
+      "sev": "crit",
+      "status": "Exploited",
+      "when": "2026-12-04",
+      "allows": "Incorrect authorization (CVSS 9.8, disclosed by Microsoft on 3 Dec) that, per secondary summaries, lets an unauthenticated attacker send crafted network requests and perform administrative operations on an APIM instance, including secrets management. Reports say the Classic tiers are affected, the v2 and consumption tiers are not, and there is no downloadable patch, so the advice is to rotate credentials and secrets stored in APIM and the Key Vault secrets it references. An earlier APIM flaw fixed in November was reported tied to attacks on energy companies; whether it is the same CVE was not confirmed. Check Microsoft's MSRC entry.",
+      "note": "KEV 4 Dec · due 7 Dec",
+      "added": "2026-12-07"
+    },
+    {
+      "product": "Ping Identity PingIDM",
+      "cve": "CVE-2026-80325 · CVE-2026-80326",
+      "sev": "high",
+      "status": "Exploited",
+      "when": "2026-12-04",
+      "allows": "Two flaws: policy object validation that lets an authenticated user run scripts on the IDM server (CVE-2026-80325), and managed object copying that lets a lower-privileged user bypass field-level access controls (CVE-2026-80326). One aggregator lists fixes in PingIDM 8.1.1, 8.0.2, 7.5.3, 7.4.3, and 7.3.3, with 7.2.2, 7.1.6, and 7.0.4 for the second flaw; check Ping Identity's advisory PingIDM-SECADV202607. Scores differ by source.",
+      "note": "KEV 4 Dec · due 7 Dec",
+      "added": "2026-12-07"
+    },
+    {
+      "product": "Acronis Backup plugin for cPanel & WHM and Plesk",
+      "cve": "CVE-2026-87887",
+      "sev": "high",
+      "status": "Exploited",
+      "when": "2026-12-03",
+      "allows": "Incorrect authorization (CVSS 7.5) that lets an unauthenticated remote attacker view sensitive information. Acronis disclosed it on 3 Dec and says it has seen exploitation in limited, targeted attacks against cPanel & WHM deployments. Fixes are the cPanel plugin 1.9.3 HF4 and the Plesk extension 1.8.12; sources conflict on whether a 1.9.4 build exists, so check Acronis advisory SEC-12645. A separate privilege-escalation flaw in the same products, CVE-2026-87886, was exploited in September.",
+      "note": "KEV 3 Dec · due 17 Dec · fixed in cPanel 1.9.3 HF4, Plesk 1.8.12",
+      "added": "2026-12-07"
+    },
+    {
+      "product": "TYPO3 CMS · Rejetto HTTP File Server",
+      "cve": "CVE-2026-125160 · CVE-2026-61500",
+      "sev": "med",
+      "status": "Exploited",
+      "when": "2026-11-30",
+      "allows": "CISA added an information disclosure flaw in TYPO3 CMS and the use of cryptographically weak pseudo-random numbers in Rejetto HTTP File Server on 30 Nov. The catalog entries give no CVSS scores or fixed versions, and no press coverage was found, so check each project's advisory.",
+      "note": "KEV 30 Nov (HFS due 3 Dec, TYPO3 due 14 Dec)",
+      "added": "2026-12-07"
     }
   ],
   "supply": [
-    {
-      "label": "cPGuard update channel, 2 Nov",
-      "text": "Attackers used compromised credentials to reach developer OpsShield's update distribution network and pushed a malicious script as cPGuard versions 5.88.12 to 5.88.19. About 2,950 customer servers ran the fake update during roughly 70 minutes, and the vendor says it stopped distribution within 12 hours. The script ran as root, collected /etc/shadow and /etc/passwd, root database configuration, shell history, and SSH authorization and known-hosts files, and left a hidden root shell and a scheduled task. Update to 5.88.25 or later, then reset passwords and rotate database credentials, cloud secrets, and SSH keys, because the fix removes the backdoor but cannot invalidate what was already copied. How the credentials were stolen is still under investigation.",
-      "when": "2026-11-02",
-      "added": "2026-11-16"
-    },
-    {
-      "label": "XCPE botnet in Android TV set-top boxes, disrupted 2 Nov",
-      "text": "Google's Threat Intelligence Group traced a botnet of more than 1.3 million set-top boxes to a backdoor built into the firmware at the factory by Shenzhen-based Videostrong Technology. Google and partners including Japan's National Police Agency, Lumen, HUMAN Security, Plume, Synthient, and TrendAI took down the command domains and servers, which Google says cuts access to at least 10 million additional compromised devices, and Google banned the company from making devices with preloaded Google apps. The malware is not removed from infected boxes and reinstalls itself from the /oem/ partition if deleted.",
-      "when": "2026-11-02",
-      "added": "2026-11-16"
-    },
     {
       "label": "FaceStealer, North Korean social engineering aimed at open-source maintainers, 12 Nov",
       "text": "The Justice Department and FBI announced on 12 Nov that they had seized cloud infrastructure behind a scheme the FBI calls FaceStealer, which it says has stolen more than US$400 million in cryptocurrency over the last 18 months. Attackers use accounts stolen from earlier victims to invite targets to video meetings, play recorded or deepfake video of people the target knows, then claim a technical error and offer a link that installs malware. The FBI says the scheme is now also aimed at people who develop and maintain open-source software and the repository accounts they control, which it says appears calculated to enable software supply chain attacks. The FBI seized more than 900 webcam videos of victims and published a report and a resource page at fbi.gov/facestealer. DOJ names Sapphire Sleet, UNC1069, BlueNoroff, and APT38 among the tracked actor names.",
       "when": "2026-11-12",
       "added": "2026-11-16"
+    },
+    {
+      "label": "wfx-loot, hijacked GitHub accounts and a CI secret stealer, 10 to 12 Nov",
+      "when": "2026-11-10",
+      "to": "2026-11-12",
+      "text": "Aikido Security named the campaign wfx-loot, reported on 12 Nov and run over about two days from 10 Nov. Attackers used 4,837 hijacked GitHub accounts to open probe pull requests in 61,764 repositories and to push a shell script of roughly 1,500 lines that collects CI secrets and cloud, registry, and AI-service credentials, sends them to attacker servers, then reverts the commit and deletes the workflow run and its logs. Counts differ: Aikido says the payload ran in at least 1,835 repositories, other outlets say 1,806, and SafeDep reports 8,093 repositories received malicious commits. No GitHub Actions flaw was involved; the attackers used stolen developer credentials. Researchers describe persistence meant to outlast secret rotation: reportedly AWS access keys, rewritten AWS role trust policies, and Entra ID federated credentials, so a cloud IAM audit comes before rotating secrets. No update after 12 Nov was found.",
+      "added": "2026-12-07"
     }
   ],
   "breaches": [
@@ -271,14 +270,6 @@
       "cause": "Confirmed 6 Nov and announced 9 Nov. Unauthorized access in mid to late October may have exposed up to 37.62 million records for individual customers, corporate members, and non-members who ordered through stores and online shops: names, email and home addresses, phone numbers, birth dates, gender, and membership numbers. Passwords and card data were reportedly not included. The intrusion route is not identified, ransomware has not been established, and reports differ on whether the figure counts people or data entries.",
       "records": null,
       "when": "2026-11-09",
-      "added": "2026-11-16"
-    },
-    {
-      "org": "DigiCert",
-      "scale": "Not disclosed",
-      "cause": "Disclosed 5 Nov. A server migration left an internal system that archived customer identity-validation data reachable from the internet, and an unauthorized account read it in read-only mode from 27 Jun to 2 Jul, when DigiCert blocked the account. Names, business email addresses, phone numbers, and business addresses were involved, and for a small number of customers passports and driver's licenses. DigiCert says the system was separate from certificate issuance (its CA services, CertCentral, and DigiCert ONE) and it has no evidence of misuse, but it has not given a count. One outlet dates the exposure from the migration itself, in February 2025.",
-      "records": null,
-      "when": "2026-11-05",
       "added": "2026-11-16"
     },
     {
@@ -325,7 +316,7 @@
   "unverified": [
     {
       "item": "JAMIS Prime outage (late Oct)",
-      "why": "One post from a firm that sells ERP recovery services. No JAMIS statement or press coverage found as of 30 Nov."
+      "why": "One post from a firm that sells ERP recovery services. No JAMIS statement or press coverage found as of 7 Dec."
     },
     {
       "item": "Maileva, a La Poste subsidiary",
@@ -353,7 +344,7 @@
     },
     {
       "item": "NVIDIA and The Gentlemen ransomware group (listed 18 Nov)",
-      "why": "The group published no proof. NVIDIA says it is investigating a possible third-party incident and found no sign its own systems were affected."
+      "why": "Countdown ended 28 Nov. No proof or leak confirmed. NVIDIA says it is investigating a possible third-party incident and found no sign its own systems were affected."
     }
   ],
   "other": [
@@ -389,15 +380,15 @@
     }
   ],
   "todo": [
-    "Apply November Patch Tuesday starting with the exploited Outlook flaw (CVE-2026-124194), update Chrome to the 9 Nov release and the other Chromium browsers, and reset credentials where a user opened a suspicious message file.",
+    "Apply the November Patch Tuesday fixes if you have not, starting with the exploited Outlook flaw (CVE-2026-124194), keep Chrome and the other Chromium browsers current, and plan for the 8 Dec Patch Tuesday.",
     "Search every GitHub repository you own for workflows or commits added since 1 Nov that you did not write, treat machines that ran npm install on an affected commit as compromised, and rotate the CI, cloud, registry, and AI provider secrets your workflows can read, and audit cloud IAM for access keys, role trust policies, and federated credentials the stealer may have added.",
-    "Update cPGuard to 5.88.25 or later and reset passwords and rotate database credentials, cloud secrets, and SSH keys on every server that ran 5.88.12 to 5.88.19.",
-    "Patch Barracuda Email Security Gateway and Cisco BroadWorks if you have not (the federal due date of 24 Nov has passed), then check each device for signs of earlier compromise.",
+    "Rotate the credentials and secrets stored in Azure API Management Classic instances and the Key Vault secrets they reference, apply the Acronis cPanel plugin 1.9.3 HF4 or Plesk 1.8.12 fix, and move PingIDM to a fixed release.",
+    "Keep the post-quantum plan on track: inventory where public-key cryptography is used, adopt hybrid key exchange and the highest security level your applications support, and build cryptographic agility, aiming to finish high-priority systems by 2031.",
     "Patch VMware vCenter to 8.0 U3m, 9.0.2.0200, or 9.1.1.0200 now, since Broadcom lists no workaround and Mandiant reports exploitation since September, and upgrade clustered Cisco Expressway to X15.5.20; treat vCenter administrator accounts and stored secrets as exposed on any server that was reachable from the internet.",
     "Patch Drupal Core to 10.6.22, 11.3.22, or 11.4.13 now and block install.php, apply the Mitel MiCollab and Juniper Session Smart fixes (7.0.5, 7.1.7, 7.2.3), patch SAP NetWeaver, and keep Danfoss refrigeration controllers off the internet; patching does not remove an attacker who is already in.",
-    "Update NGINX against F5's 18 Nov advisory, starting with internet-facing proxies that use HTTP/2, HTTP/3, or mail proxy features, and check Apache Axis and Roller, REDCap, Puppet Enterprise, LiteLLM, GeoServer, Xen Orchestra, Optimizely, N-able MailAssure, and MONAI Label against the CISA KEV entries from 17 to 27 Nov.",
-    "Plan for intrusion speed measured in hours: alert on credential access and lateral movement within the first hour of a foothold, limit where service accounts can authenticate, and take any internet-facing security-testing console offline.",
-    "Audit third-party app identities in Microsoft 365 (backup, MSP, and RMM tools), rotate their secrets, and review role and credential changes since 13 Oct even if the vendor says its service is restored.",
+    "Update NGINX against F5's 18 Nov advisory, starting with internet-facing proxies that use HTTP/2, HTTP/3, or mail proxy features, and check TYPO3, Rejetto HFS, and the other CISA KEV entries added since 17 Nov against your inventory.",
+    "Plan for intrusion speed measured in hours: alert on rapid bursts of API queries, accounts created within seconds, and user agents containing 'artex' or strings such as 'security-scan', limit where service accounts can authenticate, and take any internet-facing security-testing console offline.",
+    "Audit third-party application identities in Microsoft 365 and cloud tenants (backup, MSP, and RMM tools), rotate their secrets, and review role and credential changes.",
     "Install N-able N-central Hotfix 3, disable Legacy API access on on-premises servers, and look for XMRig miners and unexpected scripts, since 19 of the 21 infected servers already ran Hotfix 2."
   ],
   "sources": [
@@ -414,16 +405,8 @@
       "url": "https://www.bleepingcomputer.com/news/security/google-patches-eighth-chrome-zero-day-exploited-in-attacks-this-year/"
     },
     {
-      "title": "The Hacker News: Cisco BroadWorks and Openwave flaws exploited",
-      "url": "https://thehackernews.com/2026/11/cisco-broadworks-and-openwave-flaws.html"
-    },
-    {
       "title": "BleepingComputer: Binance says a fake job interview led to the heist",
       "url": "https://www.bleepingcomputer.com/news/security/binance-says-fake-job-interview-led-to-63-billion-crypto-heist/"
-    },
-    {
-      "title": "BleepingComputer: FBI links Binance heist to North Korean hackers",
-      "url": "https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/"
     },
     {
       "title": "Aikido: wfx-loot pushes a CI secret stealer to tens of thousands of repositories",
@@ -438,24 +421,12 @@
       "url": "https://www.cybersecuritydive.com/news/agentic-ai-cyberattacks-harnesses-crowdstrike/833714/"
     },
     {
-      "title": "eSecurityPlanet: poisoned cPGuard updates compromised nearly 3,000 servers",
-      "url": "https://www.esecurityplanet.com/news/news-cpguard-supply-chain-attack-servers/"
-    },
-    {
-      "title": "BleepingComputer: Google disrupts the XCPE Android TV box botnet",
-      "url": "https://bleepingcomputer.com/news/security/google-disrupts-million-device-xcpe-android-malware-botnet-bans-tv-box-maker"
-    },
-    {
       "title": "CyberScoop: Operation Endgame takes down Gootloader, CastleRAT, and StealC",
       "url": "https://cyberscoop.com/operation-endgame-malware-takedown-gootloader-stealc-europol/"
     },
     {
       "title": "BleepingComputer: Nitori says hackers stole up to 37.6 million customer records",
       "url": "https://bleepingcomputer.com/news/security/japanese-furniture-giant-nitori-says-hackers-stole-376m-customer-records"
-    },
-    {
-      "title": "BleepingComputer: DigiCert breach exposes customer information and identity documents",
-      "url": "https://bleepingcomputer.com/news/security/digicert-data-breach-exposes-customer-information-identity-documents"
     },
     {
       "title": "BleepingComputer: Maersk confirms a breach as WhiteArmor demands US$5 million",
@@ -518,10 +489,6 @@
       "url": "https://fortune.com/2026/11/16/chase-bank-wells-fargo-capital-one-bank-outages/"
     },
     {
-      "title": "Philadelphia Inquirer: bank outage, Zelle and online accounts, 16 Nov",
-      "url": "https://www.inquirer.com/news/nation-world/bank-outage-online-accounts-jpmorgan-chase-zelle-technical-issue-20261116.html"
-    },
-    {
       "title": "BleepingComputer: Iris Ohyama data cloud breach",
       "url": "https://www.bleepingcomputer.com/news/security/iris-ohyama-data-cloud-breach-exposes-info-of-77-million-customers/"
     },
@@ -558,10 +525,6 @@
       "url": "https://axios.com/2026/11/10/france-iran-supermarket-refridgerator-hacks"
     },
     {
-      "title": "The Hacker News: France blames Iran for sabotage attack",
-      "url": "https://thehackernews.com/2026/11/france-blames-iran-for-sabotage-attack.html"
-    },
-    {
       "title": "Huntress: N-able N-central vulnerability and active exploitation",
       "url": "https://huntress.com/blog/n-able-vulnerability-exploitation"
     },
@@ -580,6 +543,34 @@
     {
       "title": "Endor Labs: GitHub Actions supply chain attack targeting CI secrets at scale",
       "url": "https://www.endorlabs.com/learn/github-actions-supply-chain-attack-targeting-ci-secrets-at-scale"
+    },
+    {
+      "title": "FBI IC3: Cyber actors use super intelligence to automate attacks, PSA 5 Dec",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    },
+    {
+      "title": "NCSC: statement on recent post-quantum cryptography research, 1 Dec",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
+    },
+    {
+      "title": "NCSC: advises urgent action on migration to post-quantum cryptography, 2 Dec",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography"
+    },
+    {
+      "title": "CSO Online: NSA urges immediate post-quantum shift after AI labs report cryptography breakthroughs",
+      "url": "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html"
+    },
+    {
+      "title": "IBM Research: what Anthropic's new research means for the security of post-quantum cryptography",
+      "url": "https://research.ibm.com/blog/anthropic-pqc-security"
+    },
+    {
+      "title": "Sophos: Microsoft Azure API Management CVE-2026-139934",
+      "url": "https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m919khyb15rw9ggf9f8hfdx2"
+    },
+    {
+      "title": "BleepingComputer: Acronis warns of new backup plugin flaw exploited in attacks",
+      "url": "https://bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks"
     }
   ],
   "outages": [
@@ -629,67 +620,39 @@
     }
   ],
   "changes": {
-    "since": "23 Nov 2026",
-    "run": "30 Nov 2026",
+    "since": "30 Nov 2026",
+    "run": "7 Dec 2026",
     "added": [
       {
-        "cat": "vulns",
-        "name": "Drupal Core"
+        "cat": "top",
+        "name": "Post-quantum"
       },
       {
         "cat": "vulns",
-        "name": "Mitel MiCollab"
+        "name": "Microsoft Azure API Management (Classic tiers)"
       },
       {
         "cat": "vulns",
-        "name": "Juniper Session Smart Router and Conductor (HPE)"
+        "name": "Ping Identity PingIDM"
       },
       {
         "cat": "vulns",
-        "name": "Danfoss AK-SM 800A refrigeration controllers"
+        "name": "Acronis Backup plugin for cPanel & WHM and Plesk"
       },
       {
         "cat": "vulns",
-        "name": "N-able N-central (Able2Shell)"
+        "name": "TYPO3 CMS · Rejetto HTTP File Server"
       },
       {
-        "cat": "breaches",
-        "name": "Frontline Education (school and district staff and students)"
-      },
-      {
-        "cat": "other",
-        "name": "France attributes the supermarket refrigeration attacks to Iran, 9 to 10 Nov"
-      },
-      {
-        "cat": "other",
-        "name": "Ransomware negotiator indicted for defrauding victims, 25 Nov"
+        "cat": "supply",
+        "name": "wfx-loot, hijacked GitHub accounts and a CI secret stealer, 10 to 12 Nov"
       }
     ],
     "updated": [
       {
         "cat": "top",
-        "name": "Binance",
-        "what": "status was Critical · FBI attribution · seizure order, now Critical · FBI attribution · forfeiture filed; text revised"
-      },
-      {
-        "cat": "top",
-        "name": "wfx-loot",
-        "what": "status was High · supply chain · still live on 12 Nov, now High · supply chain · reported 12 Nov, no later…; text revised"
-      },
-      {
-        "cat": "outages",
-        "name": "Microsoft 365, Outlook, Teams, Copilot, OneDrive, and Azure, 12 to 13 Nov",
-        "what": "basis was Cause not published. Microsoft says it does not…, now Preliminary cause per an outage roundup: a late…"
-      },
-      {
-        "cat": "outages",
-        "name": "FAA nationwide ground stop, 13 Nov",
-        "what": "basis was Cause as given by the Transportation Secretary:…, now Transportation Secretary cited overloaded netwo…"
-      },
-      {
-        "cat": "outages",
-        "name": "Workday, 13 to 14 Nov",
-        "what": "basis was Cause as given by Workday: a problem found whil…, now Workday cited a problem found while testing its…"
+        "name": "AI agents running live intrusions",
+        "what": "text revised"
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
-  "period": "7 Nov – 6 Dec 2026",
-  "issued": "7 Dec 2026",
-  "lede": "Thirty days that opened with the fallout from the US$6.3 billion Binance theft, while the FBI warned on 5 Dec that attackers are running largely automated intrusions with AI frameworks such as ARTEX, and the NSA, NCSC, and NIST answered new AI-found lattice-cryptography research by urging steady post-quantum migration. Underneath ran a China-linked VMware vCenter zero-day and a run of CISA-confirmed exploitation in Azure API Management, Acronis, Drupal, Mitel, and Juniper products.",
+  "period": "14 Nov – 13 Dec 2026",
+  "issued": "14 Dec 2026",
+  "lede": "Thirty days that ended with a week of mass exploitation across Microsoft Exchange, .NET and IIS, F5, Cisco, and Fortinet products, three large Australian and consumer-brand breaches, and the FBI's 5 Dec warning that attackers are running largely automated intrusions with AI frameworks. The NSA, NCSC, and NIST answered new AI-found lattice-cryptography research by urging steady post-quantum migration.",
   "top": [
     {
       "title": "AI agents running live intrusions: FBI issues a second warning, CrowdStrike reports four actor clusters",
@@ -88,34 +88,74 @@
   ],
   "vulns": [
     {
-      "product": "Microsoft Outlook · November Patch Tuesday (10 Nov)",
-      "cve": "CVE-2026-124194",
-      "allows": "Spoofing flaw exploited to steal NTLM hashes: an attacker sends a crafted message file and the user opens it in a vulnerable Outlook. Microsoft rates it Moderate (CVSS 6.5), but it needs one click and Outlook runs almost everywhere. The release fixed 1,094 CVEs by Microsoft's count, 63 of them Critical (BleepingComputer reports 1,235 by including 142 Edge flaws, other outlets 1,093). Also fixed: an unauthenticated Windows LDAP remote code execution flaw (CVE-2026-119958, Critical), not reported as exploited.",
-      "sev": "high",
-      "status": "Exploited",
-      "note": "KEV 10 Nov · patched",
-      "when": "2026-11-10",
-      "added": "2026-11-16"
+      "product": "Microsoft Exchange Server · December Patch Tuesday (8 Dec)",
+      "cve": "CVE-2026-145693",
+      "allows": "Cross-site scripting in Outlook on the web (CVSS 9.3), exploited as a zero-day. Reports say no permanent patch shipped on 8 Dec and that mitigation runs through the Exchange Emergency Mitigation Service. CISA ordered federal agencies to mitigate by 10 Dec. Patch Tuesday totals conflict by outlet (1,323, 1,329, or 1,541 CVEs), so none is used here.",
+      "sev": "crit",
+      "status": "Exploited · zero-day",
+      "note": "KEV 7 Dec · due 10 Dec · mitigation",
+      "when": "2026-12-08",
+      "added": "2026-12-14"
     },
     {
-      "product": "Google Chrome (Chromium)",
-      "cve": "CVE-2026-125350",
-      "allows": "Use-after-free that Google says has an exploit in the wild. It is the eighth actively exploited Chrome zero-day patched in 2026, fixed in an emergency desktop release on 9 Nov. Edge and other Chromium browsers need their own updates.",
-      "sev": "high",
+      "product": "Microsoft .NET Framework (ASP.NET) and IIS · \"NemesIIS\"",
+      "cve": "CVE-2026-142748",
+      "allows": "Critical remote code execution in ASP.NET on .NET Framework, fixed 8 Dec after Microsoft first said it was not exploited. Searchlight Cyber found it, VulnCheck published a proof of concept, and GreyNoise recorded in-the-wild exploitation. KEV lists known ransomware use. On 10 Dec Microsoft shipped an out-of-band IIS fix for CVE-2026-105519, an exploited access-restriction bypass that may lead to code execution, and the 8 Dec update also fixed the HTTP.sys leak CVE-2026-145705 that exposes web.config. CERT-EU advises patching, checking for compromise, and rotating machine keys and secrets.",
+      "sev": "crit",
       "status": "Exploited",
-      "note": "KEV 10 Nov",
-      "when": "2026-11-09",
-      "added": "2026-11-16"
+      "note": "KEV 9 Dec (due 12 Dec) and 10 Dec · patched",
+      "when": "2026-12-09",
+      "added": "2026-12-14"
     },
     {
-      "product": "Citrix NetScaler ADC and Gateway · 28 memory flaws (12 Nov)",
-      "cve": "CVE-2026-120868",
-      "allows": "Cloud Software Group published bulletins on 12 Nov for 28 memory flaws in customer-managed NetScaler ADC and Gateway. CVE-2026-120868 affects every deployment, including the default configuration, and the vendor describes the impact as unpredictable behaviour and denial of service. CERT-EU titled its advisory critical and says to upgrade internet-facing Gateway and AAA appliances first. Earlier NetScaler flaws were exploited in September and October.",
+      "product": "Cisco Secure Email Gateway",
+      "cve": "CVE-2026-131530",
+      "allows": "Code injection in the anti-spam engine through crafted SMTP headers, leading to root command execution. Cisco's PSIRT reports exploitation. CVSS is 6.5 but Cisco rates it Critical. Affects physical and virtual appliances in any configuration with an anti-spam engine earlier than 3.13.3-118.",
+      "sev": "crit",
+      "status": "Exploited",
+      "note": "KEV 9 Dec · due 12 Dec · patched",
+      "when": "2026-12-09",
+      "added": "2026-12-14"
+    },
+    {
+      "product": "F5 BIG-IP Access Policy Manager (VDI profile)",
+      "cve": "CVE-2026-145717",
+      "allows": "Unauthenticated remote code execution (CVSS 9.8) that F5 says is exploited. It sits on the data plane, so restricting the management interface does not help. Vulnerable: 21.1.0, 17.5.0 to 17.5.1, and 17.1.0 to 17.1.3, fixed by an engineering hotfix. End-of-technical-support versions are potentially vulnerable. A separate F5 AI Guardrails SSRF (CVE-2026-144435) was also added to KEV on 9 Dec.",
+      "sev": "crit",
+      "status": "Exploited",
+      "note": "KEV 9 Dec · due 12 Dec · hotfix",
+      "when": "2026-12-09",
+      "added": "2026-12-14"
+    },
+    {
+      "product": "Fortinet FortiManager and FortiAnalyzer",
+      "cve": "CVE-2026-147577",
+      "allows": "Authentication bypass leading to remote code execution, exploited per Fortinet (advisory FG-IR-26-290). Reports list 8.0.1 to 8.0.2 and 7.6.8 as affected, fixed in 8.0.3 or 7.6.9, and a related path-traversal flaw (CVE-2026-149137) was fixed alongside. Fixed-version details come from secondary coverage and should be checked against the advisory.",
+      "sev": "crit",
+      "status": "Exploited",
+      "note": "KEV 10 Dec · due 13 Dec · patched",
+      "when": "2026-12-10",
+      "added": "2026-12-14"
+    },
+    {
+      "product": "Palo Alto Networks PAN-OS (SAML authentication)",
+      "cve": "CVE-2026-0342",
+      "allows": "SAML signature validation flaw that allows denial of service or unauthorized internal requests, and repeated attempts can push the firewall into maintenance mode. Applies only where a SAML authentication profile is active. Advisory published 9 Dec.",
       "sev": "high",
-      "status": "Patched",
-      "note": "Citrix reports no exploitation and no confirmed public proof of concept (CERT-EU, 12 Nov)",
-      "when": "2026-11-12",
-      "added": "2026-11-16"
+      "status": "Exploited",
+      "note": "KEV 10 Dec · due 24 Dec · patched",
+      "when": "2026-12-10",
+      "added": "2026-12-14"
+    },
+    {
+      "product": "WhatsApp for Android",
+      "cve": "CVE-2026-23871",
+      "allows": "Information disclosure that can expose the phone's IP address, rated low (CVSS 3.5), which makes it a reconnaissance step more than an intrusion. WhatsApp says it found the flaw while disrupting a scam campaign. CSIRT Italia reported exploitation on 23 Nov. Fixed in 2.26.17.4.",
+      "sev": "med",
+      "status": "Exploited",
+      "note": "KEV 9 Dec · due 23 Dec · patched",
+      "when": "2026-12-09",
+      "added": "2026-12-14"
     },
     {
       "product": "VMware vCenter Server",
@@ -134,16 +174,6 @@
       "status": "Exploited",
       "allows": "Hard-coded credentials (CVSS 9.8) that let an unauthenticated remote attacker with network access run commands as root on clustered Expressway-C and Expressway-E devices. The fix is X15.5.20, X14 and earlier must migrate, and there is no workaround; a standalone device is not affected by this CVE. SecurityWeek reports a Russian organisation's Expressway cluster was compromised soon after public proof-of-concept code appeared, which a French site dates to 12 Nov, while summaries from the time of disclosure said no exploitation was known. Sources also differ on which component is affected.",
       "note": "KEV 20 Nov · due 23 Nov · fixed in X15.5.20",
-      "when": "2026-11-20",
-      "added": "2026-11-23"
-    },
-    {
-      "product": "SAP NetWeaver",
-      "cve": "CVE-2025-42884",
-      "sev": "high",
-      "status": "Exploited",
-      "allows": "CISA's catalog describes improper neutralization of special elements in data query logic. No SAP statement, CVSS score, or press report of the exploitation was found, so the KEV entry is the only confirmation; check SAP's security notes for the fixed support package.",
-      "note": "KEV 20 Nov · due 23 Nov",
       "when": "2026-11-20",
       "added": "2026-11-23"
     },
@@ -198,32 +228,12 @@
       "added": "2026-11-30"
     },
     {
-      "product": "N-able N-central (Able2Shell)",
-      "cve": "33 flaws disclosed, CVE IDs not reviewed",
-      "sev": "high",
-      "status": "Exploited",
-      "allows": "Researcher Sean Bales disclosed 33 N-central vulnerabilities, known as Able2Shell. N-able released Hotfix 2 on 10 Nov for seven critical flaws and Hotfix 3 on 16 Nov for 17 more CVEs. Huntress reports one IP address used the 4EverAble2Shell chain to deploy the XMRig miner to 21 on-premises N-central servers in seven countries, 19 of which already ran Hotfix 2, and advises disabling Legacy API access and checking for signs of exploitation. No N-able advisory was reviewed.",
-      "note": "Hotfix 3 released 16 Nov",
-      "when": "2026-11-13",
-      "added": "2026-11-30"
-    },
-    {
       "product": "Microsoft Azure API Management (Classic tiers)",
       "cve": "CVE-2026-139934",
       "sev": "crit",
       "status": "Exploited",
       "when": "2026-12-04",
       "allows": "Incorrect authorization (CVSS 9.8, disclosed by Microsoft on 3 Dec) that, per secondary summaries, lets an unauthenticated attacker send crafted network requests and perform administrative operations on an APIM instance, including secrets management. Reports say the Classic tiers are affected, the v2 and consumption tiers are not, and there is no downloadable patch, so the advice is to rotate credentials and secrets stored in APIM and the Key Vault secrets it references. An earlier APIM flaw fixed in November was reported tied to attacks on energy companies; whether it is the same CVE was not confirmed. Check Microsoft's MSRC entry.",
-      "note": "KEV 4 Dec · due 7 Dec",
-      "added": "2026-12-07"
-    },
-    {
-      "product": "Ping Identity PingIDM",
-      "cve": "CVE-2026-80325 · CVE-2026-80326",
-      "sev": "high",
-      "status": "Exploited",
-      "when": "2026-12-04",
-      "allows": "Two flaws: policy object validation that lets an authenticated user run scripts on the IDM server (CVE-2026-80325), and managed object copying that lets a lower-privileged user bypass field-level access controls (CVE-2026-80326). One aggregator lists fixes in PingIDM 8.1.1, 8.0.2, 7.5.3, 7.4.3, and 7.3.3, with 7.2.2, 7.1.6, and 7.0.4 for the second flaw; check Ping Identity's advisory PingIDM-SECADV202607. Scores differ by source.",
       "note": "KEV 4 Dec · due 7 Dec",
       "added": "2026-12-07"
     },
@@ -236,49 +246,57 @@
       "allows": "Incorrect authorization (CVSS 7.5) that lets an unauthenticated remote attacker view sensitive information. Acronis disclosed it on 3 Dec and says it has seen exploitation in limited, targeted attacks against cPanel & WHM deployments. Fixes are the cPanel plugin 1.9.3 HF4 and the Plesk extension 1.8.12; sources conflict on whether a 1.9.4 build exists, so check Acronis advisory SEC-12645. A separate privilege-escalation flaw in the same products, CVE-2026-87886, was exploited in September.",
       "note": "KEV 3 Dec · due 17 Dec · fixed in cPanel 1.9.3 HF4, Plesk 1.8.12",
       "added": "2026-12-07"
-    },
-    {
-      "product": "TYPO3 CMS · Rejetto HTTP File Server",
-      "cve": "CVE-2026-125160 · CVE-2026-61500",
-      "sev": "med",
-      "status": "Exploited",
-      "when": "2026-11-30",
-      "allows": "CISA added an information disclosure flaw in TYPO3 CMS and the use of cryptographically weak pseudo-random numbers in Rejetto HTTP File Server on 30 Nov. The catalog entries give no CVSS scores or fixed versions, and no press coverage was found, so check each project's advisory.",
-      "note": "KEV 30 Nov (HFS due 3 Dec, TYPO3 due 14 Dec)",
-      "added": "2026-12-07"
     }
   ],
   "supply": [
     {
-      "label": "FaceStealer, North Korean social engineering aimed at open-source maintainers, 12 Nov",
-      "text": "The Justice Department and FBI announced on 12 Nov that they had seized cloud infrastructure behind a scheme the FBI calls FaceStealer, which it says has stolen more than US$400 million in cryptocurrency over the last 18 months. Attackers use accounts stolen from earlier victims to invite targets to video meetings, play recorded or deepfake video of people the target knows, then claim a technical error and offer a link that installs malware. The FBI says the scheme is now also aimed at people who develop and maintain open-source software and the repository accounts they control, which it says appears calculated to enable software supply chain attacks. The FBI seized more than 900 webcam videos of victims and published a report and a resource page at fbi.gov/facestealer. DOJ names Sapphire Sleet, UNC1069, BlueNoroff, and APT38 among the tracked actor names.",
-      "when": "2026-11-12",
-      "added": "2026-11-16"
-    },
-    {
-      "label": "wfx-loot, hijacked GitHub accounts and a CI secret stealer, 10 to 12 Nov",
-      "when": "2026-11-10",
-      "to": "2026-11-12",
-      "text": "Aikido Security named the campaign wfx-loot, reported on 12 Nov and run over about two days from 10 Nov. Attackers used 4,837 hijacked GitHub accounts to open probe pull requests in 61,764 repositories and to push a shell script of roughly 1,500 lines that collects CI secrets and cloud, registry, and AI-service credentials, sends them to attacker servers, then reverts the commit and deletes the workflow run and its logs. Counts differ: Aikido says the payload ran in at least 1,835 repositories, other outlets say 1,806, and SafeDep reports 8,093 repositories received malicious commits. No GitHub Actions flaw was involved; the attackers used stolen developer credentials. Researchers describe persistence meant to outlast secret rotation: reportedly AWS access keys, rewritten AWS role trust policies, and Entra ID federated credentials, so a cloud IAM audit comes before rotating secrets. No update after 12 Nov was found.",
-      "added": "2026-12-07"
+      "label": "JetBrains TeamCity build-agent impersonation, exploitation attempts from 3 Dec",
+      "when": "2026-12-03",
+      "to": "2026-12-10",
+      "text": "CVE-2026-136858 (CVSS 9.1) lets an unauthenticated attacker impersonate a build agent on TeamCity servers and steal the credentials and tokens that builds handle, which puts everything the pipeline signs or deploys at risk. watchTowr saw exploitation attempts from 3 Dec and CISA added it to KEV on 10 Dec with a 13 Dec due date. JetBrains fixed it in 2026.1.7, 2026.2.3, and 2026.3, and TeamCity Cloud is not affected. If a server was reachable before patching, treat its stored secrets and the artifacts it built since 3 Dec as suspect. The coverage reviewed is secondary and no victim has been named.",
+      "added": "2026-12-14"
     }
   ],
   "breaches": [
     {
-      "org": "Nitori (Japan)",
-      "scale": "Up to 37.62M records (potentially leaked)",
-      "cause": "Confirmed 6 Nov and announced 9 Nov. Unauthorized access in mid to late October may have exposed up to 37.62 million records for individual customers, corporate members, and non-members who ordered through stores and online shops: names, email and home addresses, phone numbers, birth dates, gender, and membership numbers. Passwords and card data were reportedly not included. The intrusion route is not identified, ransomware has not been established, and reports differ on whether the figure counts people or data entries.",
+      "org": "Woolworths Group (Everyday Rewards, Australia)",
+      "scale": "Up to 14M member records in the database; number affected still being assessed",
       "records": null,
-      "when": "2026-11-09",
-      "added": "2026-11-16"
+      "when": "2026-12-04",
+      "cause": "Disclosed 4 Dec. Woolworths said hackers reached a customer database holding up to 14 million Everyday Rewards members and that exposed fields include names, dates of birth, addresses, emails, phone numbers, and card numbers, but not payment details, bank details, or passwords. A sample of data was published online and Woolworths says it is unverified. The database is offline and the date of the intrusion has not been given. An academic called a link to the Monash IVF attack very possible, and no link is confirmed.",
+      "added": "2026-12-14"
     },
     {
-      "org": "Maersk (system from an acquired company)",
-      "scale": "Not quantified; group claims 100 GB",
-      "cause": "Reported 8 to 11 Nov. The WhiteArmor ransomware group listed Maersk, demanded US$5 million in bitcoin within 30 days, and claims about 100 GB from the OCF/LF Logistics platform. Maersk confirmed that a threat actor breached systems of a company it previously acquired, says the incident is contained to a local system, and says no sensitive data has been stolen so far; it has not named the system or the intrusion date. The group's claims of 16,000 plaintext driver passwords and 27,842 device logs are unconfirmed.",
+      "org": "Australia Post",
+      "scale": "About 5M customers and 335,000 current and former employees (company figures)",
       "records": null,
-      "when": "2026-11-08",
-      "added": "2026-11-16"
+      "when": "2026-12-08",
+      "cause": "Announced 8 Dec after detection on Friday 4 Dec. The company says customer data is limited to names, addresses, and email addresses, while employee records include phone numbers, birth dates, and salary details, and one report adds superannuation. It says services were not affected and the incident is contained, and the method of access is not yet stated. Counts may change as the investigation continues.",
+      "added": "2026-12-14"
+    },
+    {
+      "org": "Nestlé",
+      "scale": "Not disclosed; groups claim 51 GB and 987,400 Entra ID records",
+      "records": null,
+      "when": "2026-12-10",
+      "cause": "Confirmed around 10 Dec that employee, customer, and partner data was taken. Two groups claimed it, Emperador (51 GB, 360,000 files, an US$80 million demand) and The CABAL (an archive said to hold 987,400 Entra ID records), and BleepingComputer says samples from both show matching employee and guest account records. Nestlé names neither group and says operations are unaffected. The claimed counts are not company figures.",
+      "added": "2026-12-14"
+    },
+    {
+      "org": "Monash IVF (Australia)",
+      "scale": "Not quantified; 53 patients told their financial data was taken",
+      "records": null,
+      "when": "2026-12-04",
+      "cause": "Disclosed to the ASX on 4 Dec, with unauthorised access on 1 and 2 Dec through social engineering and a website flaw. A 8 Dec update said the social engineering path reached clinical audit files held apart from the main patient systems. Reports say health, Medicare, and bank details may be included. No evidence yet that the data was published and no group has claimed it.",
+      "added": "2026-12-14"
+    },
+    {
+      "org": "Maritz Holdings (Southern California Edison pre-owned EV rebate program)",
+      "scale": "Not disclosed; California filing implies more than 500 residents",
+      "records": null,
+      "when": "2026-12-04",
+      "cause": "Maritz learned on 20 Oct that a third party had accessed its rebate application system, with access said to run 5 to 12 Oct. Notices were filed with the California Attorney General on 4 Dec, and the copy reviewed gives no count and leaves the data fields blank. Sourcing is law-firm and aggregator pages, not the filing itself.",
+      "added": "2026-12-14"
     },
     {
       "org": "JPMorgan Chase (through outside vendors)",
@@ -287,90 +305,36 @@
       "when": "2026-11-19",
       "cause": "Announced 19 Nov. Chase said a cyberattack targeted outside service providers, not its own systems, and reached marketing data those vendors held, which may include customer names and email addresses. Chase says its services were not disrupted, that it will contact affected customers directly, and that it will offer complimentary credit monitoring. It also said the incident is unrelated to the outage on 16 Nov. The reports reviewed name no vendor, customer count, or attacker.",
       "added": "2026-11-23"
-    },
-    {
-      "org": "Iris Ohyama (Iris Plaza online store, Japan)",
-      "scale": "Up to 7.7M people (potentially exposed)",
-      "records": null,
-      "when": "2026-11-08",
-      "cause": "First notice 29 Oct, after the company found a suspicious file in an external cloud service used by the Iris Plaza store and suspended the store and related systems on 28 Oct. An update in the first week of November said customer data in that service may have been accessed: up to 5.8 million current and former registered members and 1.9 million non-members. Exposed fields vary by person and reportedly include contact details and birth dates; passwords for active members are stored encrypted, none are stored for former members, and no card data was held in the affected service. As of 5 Nov there were no reports of misuse. The company had not named the cloud provider or said how the attackers got in, and the count is records in the service, not confirmed theft.",
-      "added": "2026-11-23"
-    },
-    {
-      "org": "Baker Tilly Advisory Group (third-party provider)",
-      "scale": "Not disclosed",
-      "records": null,
-      "when": "2026-11-09",
-      "cause": "Reported 9 Nov to the California Attorney General with a stated breach date of 2 Sep, and covered by BleepingComputer on 11 Nov. Baker Tilly told clients that personal information about them and their dependents was exposed in a breach at a third-party provider. No count was disclosed.",
-      "added": "2026-11-23"
-    },
-    {
-      "org": "Frontline Education (school and district staff and students)",
-      "scale": "3,085,266 people per an Indiana filing; earlier state filings 1,298,917",
-      "records": 3085266,
-      "when": "2026-11-09",
-      "cause": "An August breach at the K-12 software provider. Reporting on a notice to the Indiana attorney general puts the total at 3,085,266 people, more than double the 1,298,917 in earlier filings in other states. Exposed data includes employee Social Security numbers; one report says attackers exploited a flaw in third-party software, and another describes a two-day intrusion involving Frontline Central and School Health Management. The Indiana filing itself was not reviewed.",
-      "added": "2026-11-30"
     }
   ],
   "unverified": [
     {
       "item": "JAMIS Prime outage (late Oct)",
-      "why": "One post from a firm that sells ERP recovery services. No JAMIS statement or press coverage found as of 7 Dec."
+      "why": "One post from a firm that sells ERP recovery services. No JAMIS statement or press coverage found as of 14 Dec."
     },
     {
-      "item": "Maileva, a La Poste subsidiary",
-      "why": "About 22 million names and postal addresses, seen in one outlet only."
+      "item": "Ochsner Health ransomware claim (8 Dec)",
+      "why": "RedWire listed the health system on a threat tracker. No confirmation from Ochsner seen."
     },
     {
-      "item": "Sogo Hong Kong",
-      "why": "About 820,000 members, a regulator estimate seen in one vendor roundup."
-    },
-    {
-      "item": "Vanderbilt University",
-      "why": "The BYOD group claims over 1 million Social Security numbers. Vanderbilt has not confirmed."
-    },
-    {
-      "item": "Binance attackers abusing an internal AI tool",
-      "why": "From an ITPro headline. No technical description found."
+      "item": "Vanderbilt University and Michigan State University",
+      "why": "BYOD ransomware group claims, including 1.3 million MSU records. Vanderbilt has not confirmed data theft and no MSU confirmation found."
     },
     {
       "item": "Ipsos incident (mid-Nov)",
-      "why": "One report says the market research firm disclosed an incident on 16 Nov. No scope, cause, or primary notice found."
-    },
-    {
-      "item": "Illumifin breach, about 98,000 people",
-      "why": "One trade report cites a 4 Nov attack and notices to the California and Oregon attorneys general. The notices were not reviewed."
+      "why": "Single-outlet report with no company figure found."
     },
     {
       "item": "NVIDIA and The Gentlemen ransomware group (listed 18 Nov)",
-      "why": "Countdown ended 28 Nov. No proof or leak confirmed. NVIDIA says it is investigating a possible third-party incident and found no sign its own systems were affected."
+      "why": "Leak-site listing only. No NVIDIA confirmation found."
     }
   ],
   "other": [
-    {
-      "label": "Operation Endgame, 12 Nov",
-      "text": "Police in nine countries took down infrastructure behind the Gootloader, CastleRAT, and StealC malware families, which feed ransomware and credential theft. Europol reports 235 servers and 257 domains seized and credentials belonging to 6.4 million victims identified. The Justice Department says it removed Gootloader malware from more than 100 servers and links the tool to US$28.8 million in ransomware losses. One source reports no arrests had been announced as of 15 Nov, and the Justice Department named no defendant.",
-      "when": "2026-11-12",
-      "added": "2026-11-16"
-    },
-    {
-      "label": "Johnson Controls False Claims Act cybersecurity settlement, 13 Nov",
-      "text": "Johnson Controls and two subsidiaries agreed to pay US$5 million to resolve allegations that they violated the False Claims Act by not meeting cybersecurity requirements in federal contracts and subcontracts, covering January 2018 to August 2025 and work for NASA and the Departments of Defense, Energy, and Justice. The Justice Department alleges the company did not control access to protected information, and that on contracts requiring NIST SP 800-171, including Defense Department contracts, it did not maintain a System Security Plan that met the contract terms. For contractors, it is another case of the government treating a shortfall in 800-171 paperwork and controls as a claims-act problem.",
-      "when": "2026-11-13",
-      "added": "2026-11-16"
-    },
     {
       "label": "Google threat tracker: first fully automated exploit pipeline, 16 Nov",
       "when": "2026-11-16",
       "text": "Google's threat intelligence group published its Q4 2026 AI Threat Tracker on 16 Nov, reporting what it calls the first observed case of an attacker using an AI agent to find vulnerabilities and write exploits with no human involved. The case centred on a multi-agent framework called exploit_agent, found on a compromised staging server and used against French media, entertainment, and education targets. Coverage of the report also describes the open-source CAIRN framework used in an attack on the US aerospace sector, and Google expects unsophisticated autonomous attacks within one to three months and more capable ones within three to six months. These are secondary summaries; the primary Google report was not opened.",
       "added": "2026-11-23"
-    },
-    {
-      "label": "France attributes the supermarket refrigeration attacks to Iran, 9 to 10 Nov",
-      "when": "2026-11-10",
-      "text": "France's foreign ministry said on 9 and 10 Nov that a cyber unit of Iran's Islamic Revolutionary Guard Corps carried out the 11 to 12 Oct attacks on refrigeration controllers at about 700 French retail sites, calling it Iran's first cyber campaign conducted purely for sabotage on French territory. The Paris prosecutor's office said the attackers took remote control of Danfoss and Dixell controllers through their web interfaces, CERT-FR named the Danfoss AK-SM and AK-SC series and Copeland and Dixell XWEB systems, and the ministry put food losses at several tens of millions of euros. France summoned Iran's ambassador and says it will ask partners for EU sanctions; Tehran denies it. The attribution does not address a later wave that reached other European countries on 1 and 2 Nov. CISA added Danfoss AK-SM 800A flaws to KEV on 25 Nov.",
-      "added": "2026-11-30"
     },
     {
       "label": "Ransomware negotiator indicted for defrauding victims, 25 Nov",
@@ -380,37 +344,21 @@
     }
   ],
   "todo": [
-    "Apply the November Patch Tuesday fixes if you have not, starting with the exploited Outlook flaw (CVE-2026-124194), keep Chrome and the other Chromium browsers current, and plan for the 8 Dec Patch Tuesday.",
-    "Search every GitHub repository you own for workflows or commits added since 1 Nov that you did not write, treat machines that ran npm install on an affected commit as compromised, and rotate the CI, cloud, registry, and AI provider secrets your workflows can read, and audit cloud IAM for access keys, role trust policies, and federated credentials the stealer may have added.",
-    "Rotate the credentials and secrets stored in Azure API Management Classic instances and the Key Vault secrets they reference, apply the Acronis cPanel plugin 1.9.3 HF4 or Plesk 1.8.12 fix, and move PingIDM to a fixed release.",
-    "Keep the post-quantum plan on track: inventory where public-key cryptography is used, adopt hybrid key exchange and the highest security level your applications support, and build cryptographic agility, aiming to finish high-priority systems by 2031.",
-    "Patch VMware vCenter to 8.0 U3m, 9.0.2.0200, or 9.1.1.0200 now, since Broadcom lists no workaround and Mandiant reports exploitation since September, and upgrade clustered Cisco Expressway to X15.5.20; treat vCenter administrator accounts and stored secrets as exposed on any server that was reachable from the internet.",
-    "Patch Drupal Core to 10.6.22, 11.3.22, or 11.4.13 now and block install.php, apply the Mitel MiCollab and Juniper Session Smart fixes (7.0.5, 7.1.7, 7.2.3), patch SAP NetWeaver, and keep Danfoss refrigeration controllers off the internet; patching does not remove an attacker who is already in.",
-    "Update NGINX against F5's 18 Nov advisory, starting with internet-facing proxies that use HTTP/2, HTTP/3, or mail proxy features, and check TYPO3, Rejetto HFS, and the other CISA KEV entries added since 17 Nov against your inventory.",
-    "Plan for intrusion speed measured in hours: alert on rapid bursts of API queries, accounts created within seconds, and user agents containing 'artex' or strings such as 'security-scan', limit where service accounts can authenticate, and take any internet-facing security-testing console offline.",
-    "Audit third-party application identities in Microsoft 365 and cloud tenants (backup, MSP, and RMM tools), rotate their secrets, and review role and credential changes.",
-    "Install N-able N-central Hotfix 3, disable Legacy API access on on-premises servers, and look for XMRig miners and unexpected scripts, since 19 of the 21 infected servers already ran Hotfix 2."
+    "Exchange: confirm the Emergency Mitigation Service is running or apply the 8 Dec update, then review OWA logs back to 1 Dec for exploitation.",
+    "Patch .NET Framework and the 10 Dec IIS update on every web server, check for compromise, and rotate ASP.NET machine keys and anything stored in web.config.",
+    "Move F5 BIG-IP APM with VDI profiles onto the engineering hotfix now, since the management-interface restrictions do not cover the data plane, and plan replacement for end-of-support versions.",
+    "Cisco Secure Email Gateway: confirm the anti-spam engine is 3.13.3-118 or later on physical and virtual appliances, and review for unexpected root activity.",
+    "Patch FortiManager and FortiAnalyzer to the fixed release in advisory FG-IR-26-290, keep them off the internet, and review for new admin accounts.",
+    "TeamCity: update to 2026.1.7, 2026.2.3, or 2026.3, review agent registrations since 3 Dec, and rotate tokens the server holds. Read the 10 Dec Citrix bulletin (12 flaws, none reported exploited) and schedule the NetScaler updates.",
+    "PAN-OS: check whether any SAML authentication profile is active and apply the 9 Dec fixes, starting with internet-facing firewalls.",
+    "Keep the post-quantum plan and the 2031 target for high-priority systems, and inventory where public-key cryptography and its dependencies sit.",
+    "Assume intrusions move faster than a weekly patch cycle: shorten the time from KEV listing to mitigation for edge devices, and alert on new accounts and tokens on those devices.",
+    "If you hold Australia Post, Woolworths, or Nestlé accounts, expect phishing that quotes real details and treat unsolicited login or payment requests as hostile."
   ],
   "sources": [
     {
-      "title": "CISA: six KEV additions, 10 Nov",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/11/10/cisa-adds-six-known-exploited-vulnerabilities-catalog"
-    },
-    {
-      "title": "BleepingComputer: November 2026 Patch Tuesday",
-      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-november-2026-patch-tuesday-fixes-1-235-flaws-outlook-zero-day/"
-    },
-    {
-      "title": "BleepingComputer: Google patches eighth Chrome zero-day of 2026",
-      "url": "https://www.bleepingcomputer.com/news/security/google-patches-eighth-chrome-zero-day-exploited-in-attacks-this-year/"
-    },
-    {
       "title": "BleepingComputer: Binance says a fake job interview led to the heist",
       "url": "https://www.bleepingcomputer.com/news/security/binance-says-fake-job-interview-led-to-63-billion-crypto-heist/"
-    },
-    {
-      "title": "Aikido: wfx-loot pushes a CI secret stealer to tens of thousands of repositories",
-      "url": "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories"
     },
     {
       "title": "BleepingComputer: FBI warns ARTEX AI hacking tool is powering global cyberattacks",
@@ -421,48 +369,12 @@
       "url": "https://www.cybersecuritydive.com/news/agentic-ai-cyberattacks-harnesses-crowdstrike/833714/"
     },
     {
-      "title": "CyberScoop: Operation Endgame takes down Gootloader, CastleRAT, and StealC",
-      "url": "https://cyberscoop.com/operation-endgame-malware-takedown-gootloader-stealc-europol/"
-    },
-    {
-      "title": "BleepingComputer: Nitori says hackers stole up to 37.6 million customer records",
-      "url": "https://bleepingcomputer.com/news/security/japanese-furniture-giant-nitori-says-hackers-stole-376m-customer-records"
-    },
-    {
-      "title": "BleepingComputer: Maersk confirms a breach as WhiteArmor demands US$5 million",
-      "url": "https://bleepingcomputer.com/news/security/maersk-confirms-data-breach-as-whitearmor-ransomware-demands-5-million"
-    },
-    {
-      "title": "Time: Microsoft struggles to repair worldwide outage",
-      "url": "https://time.com/article/2026/11/13/microsoft-outage-worldwide-disruption-teams-outlook-emails/"
-    },
-    {
-      "title": "Al Jazeera: FAA ground stop lifted, why flights were grounded",
-      "url": "https://www.aljazeera.com/news/2026/11/14/faa-ground-stop-lifted-why-were-us-flights-grounded-and-whats-next"
-    },
-    {
-      "title": "IBTimes Australia: Workday outage and the backup test glitch",
-      "url": "https://www.ibtimes.com.au/workday-outage-backup-test-disrupts-service-1878570"
-    },
-    {
       "title": "Unit 42: how a threat actor used AI to plan and execute multiple types of cybercrime",
       "url": "https://unit42.paloaltonetworks.com/ai-assisted-cybercrime-analysis/"
     },
     {
       "title": "Google Threat Intelligence Group: ARTEX and friends, agentic offensive frameworks, 30 Oct",
       "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
-    },
-    {
-      "title": "Justice Department: Actions to disrupt North Korea's massive theft of cryptocurrency",
-      "url": "https://www.justice.gov/opa/pr/justice-department-announces-actions-disrupt-north-koreas-massive-theft-cryptocurrency"
-    },
-    {
-      "title": "Justice Department: Johnson Controls agrees to pay $5 million to settle cybersecurity fraud allegations",
-      "url": "https://www.justice.gov/opa/pr/hvac-supplier-johnson-controls-inc-and-two-subsidiaries-agree-pay-5-million-settle"
-    },
-    {
-      "title": "CERT-EU: 2026-020 Critical vulnerabilities in Citrix NetScaler ADC and Gateway",
-      "url": "https://cert.europa.eu/publications/security-advisories/2026-020/"
     },
     {
       "title": "Rapid7: VMware vCenter authentication bypass CVE-2026-123890",
@@ -487,10 +399,6 @@
     {
       "title": "Fortune: Chase, Wells Fargo, and Capital One bank outages, 16 Nov",
       "url": "https://fortune.com/2026/11/16/chase-bank-wells-fargo-capital-one-bank-outages/"
-    },
-    {
-      "title": "BleepingComputer: Iris Ohyama data cloud breach",
-      "url": "https://www.bleepingcomputer.com/news/security/iris-ohyama-data-cloud-breach-exposes-info-of-77-million-customers/"
     },
     {
       "title": "California Attorney General: data security breach list",
@@ -521,28 +429,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-03"
     },
     {
-      "title": "Axios: France blames Iran for supermarket fridge hacks",
-      "url": "https://axios.com/2026/11/10/france-iran-supermarket-refridgerator-hacks"
-    },
-    {
-      "title": "Huntress: N-able N-central vulnerability and active exploitation",
-      "url": "https://huntress.com/blog/n-able-vulnerability-exploitation"
-    },
-    {
-      "title": "SecurityWeek: 3 million people hit by Frontline Education data breach",
-      "url": "https://securityweek.com/3-million-people-hit-by-frontline-education-data-breach"
-    },
-    {
       "title": "BleepingComputer: NVIDIA investigating Gentlemen ransomware breach claims",
       "url": "https://bleepingcomputer.com/news/security/nvidia-investigating-gentlemen-ransomware-breach-claims"
-    },
-    {
-      "title": "TechRepublic: November 2026 tech outages timeline",
-      "url": "https://www.techrepublic.com/article/news-november-2026-tech-outages-timeline/"
-    },
-    {
-      "title": "Endor Labs: GitHub Actions supply chain attack targeting CI secrets at scale",
-      "url": "https://www.endorlabs.com/learn/github-actions-supply-chain-attack-targeting-ci-secrets-at-scale"
     },
     {
       "title": "FBI IC3: Cyber actors use super intelligence to automate attacks, PSA 5 Dec",
@@ -565,52 +453,71 @@
       "url": "https://research.ibm.com/blog/anthropic-pqc-security"
     },
     {
-      "title": "Sophos: Microsoft Azure API Management CVE-2026-139934",
-      "url": "https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m919khyb15rw9ggf9f8hfdx2"
-    },
-    {
       "title": "BleepingComputer: Acronis warns of new backup plugin flaw exploited in attacks",
       "url": "https://bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks"
+    },
+    {
+      "title": "CERT-EU 2026-024: Microsoft December updates",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-024/"
+    },
+    {
+      "title": "CERT-EU 2026-025: F5 BIG-IP APM",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-025/"
+    },
+    {
+      "title": "CERT-EU 2026-026: Cisco Secure Email Gateway",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-026/"
+    },
+    {
+      "title": "CERT-EU 2026-027: Citrix NetScaler",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-027/"
+    },
+    {
+      "title": "NCSC: active exploitation affecting .NET Framework ASP.NET",
+      "url": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet"
+    },
+    {
+      "title": "BleepingComputer: CISA orders feds to mitigate exploited Exchange flaw",
+      "url": "https://bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday"
+    },
+    {
+      "title": "BleepingComputer: Fortinet FortiManager flaw exploited",
+      "url": "https://bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks"
+    },
+    {
+      "title": "BleepingComputer: PAN-OS flaw actively targeted",
+      "url": "https://bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks"
+    },
+    {
+      "title": "BleepingComputer: TeamCity flaw exploited to hijack build agents",
+      "url": "https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents"
+    },
+    {
+      "title": "The Hacker News: WhatsApp patches security flaws",
+      "url": "https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html"
+    },
+    {
+      "title": "BleepingComputer: Nestlé confirms cyberattack",
+      "url": "https://bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data"
+    },
+    {
+      "title": "BleepingComputer: Woolworths discloses breach",
+      "url": "https://bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians"
+    },
+    {
+      "title": "BleepingComputer: Australia Post discloses breach",
+      "url": "https://bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers"
+    },
+    {
+      "title": "BleepingComputer: Monash IVF data breach",
+      "url": "https://bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data"
+    },
+    {
+      "title": "Sophos: Microsoft Azure API Management CVE-2026-139934",
+      "url": "https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m919khyb15rw9ggf9f8hfdx2"
     }
   ],
   "outages": [
-    {
-      "label": "Microsoft 365, Outlook, Teams, Copilot, OneDrive, and Azure, 12 to 13 Nov",
-      "basis": "Preliminary cause per an outage roundup: a latent bug exposed by traffic shifts during network maintenance. Microsoft says it was not hacked.",
-      "text": "From about 1 p.m. ET on 12 Nov, services were disrupted across 74 countries, and Downdetector logged nearly 130,000 Outlook reports. Microsoft reported sustained recovery by midday on 13 Nov, with email queues near normal. No root cause had been published in the reporting reviewed; the incident ID and post-incident report on Microsoft's service health pages are where the cause will appear.",
-      "when": "2026-11-12",
-      "to": "2026-11-13",
-      "added": "2026-11-16"
-    },
-    {
-      "label": "FAA nationwide ground stop, 13 Nov",
-      "basis": "Transportation Secretary cited overloaded network equipment; a roundup says technicians linked it to a Juniper router at an Arkansas facility. Final finding pending.",
-      "text": "The stop lasted more than four hours. Secretary Duffy said switches and routers became overloaded with data and went down in an old system, that new technology overloaded older parts, and that it was not a total loss of radar or communications. Cancellation counts differ by source, from about 9,200 on Friday per FlightAware figures cited by IANS to more than 6,150 by Saturday evening in other counts, with disruption continuing into Sunday. This is the administration's account, not an independent finding.",
-      "when": "2026-11-13",
-      "added": "2026-11-16"
-    },
-    {
-      "label": "Workday, 13 to 14 Nov",
-      "basis": "Workday cited a problem found while testing its backup systems and said it was not a cybersecurity incident; a roundup says two data centers were affected.",
-      "text": "Customers could not log in, clock in or out, or see pay, time off, and benefits. Workday described the impact only as \"some of our customers\", and reports differ on when service returned, with one putting it at about 11 a.m. on Saturday. The backup-test cause is Workday's own account as relayed by a few outlets, and this refresh found no independent confirmation.",
-      "when": "2026-11-13",
-      "to": "2026-11-14",
-      "added": "2026-11-16"
-    },
-    {
-      "label": "Blizzard and Battle.net, 9 and 12 Nov",
-      "basis": "Attack claimed by one site, not confirmed. Treat the cause as unknown.",
-      "text": "World of Warcraft: Forever servers went offline on 9 Nov for emergency maintenance after an unexpected outage, and the report on that says Blizzard has not confirmed a DDoS. One gaming site reports login problems on 12 Nov with a second wave of disconnections in the Americas that afternoon, and attributes them to a DDoS it says Blizzard confirmed. This refresh found no Blizzard statement saying so, and live status sites disagreed on whether Battle.net was up.",
-      "when": "2026-11-09",
-      "added": "2026-11-16"
-    },
-    {
-      "label": "Smaller disruptions, 9 to 13 Nov",
-      "basis": "No cause published for any of them.",
-      "text": "A 911 service disruption on the early morning of 13 Nov peaked at about 300 Downdetector reports, New York most affected, and Cybernews reported cyberattack and blackout fears but no source supported either; one county said its own 911 center was unaffected. A Claude disruption on 13 Nov reached about 2,900 Downdetector reports per one aggregator, and a separate 14-minute degraded incident on 8 Nov appears on a status tracker. Microsoft's own status record shows about 4.5 hours of Outlook on the web errors for some users in Europe, the Middle East, and Africa on 9 Nov, classed minor. Downdetector counts are user reports and understate or overstate real impact.",
-      "when": "2026-11-13",
-      "added": "2026-11-16"
-    },
     {
       "label": "Chase and other US banks, 16 Nov",
       "basis": "Chase says a technical issue, not a cyberattack",
@@ -620,40 +527,62 @@
     }
   ],
   "changes": {
-    "since": "30 Nov 2026",
-    "run": "7 Dec 2026",
+    "since": "7 Dec 2026",
+    "run": "14 Dec 2026",
     "added": [
       {
-        "cat": "top",
-        "name": "Post-quantum"
+        "cat": "vulns",
+        "name": "Microsoft Exchange Server · December Patch Tuesday (8 Dec)"
       },
       {
         "cat": "vulns",
-        "name": "Microsoft Azure API Management (Classic tiers)"
+        "name": "Microsoft .NET Framework (ASP.NET) and IIS · \"NemesIIS\""
       },
       {
         "cat": "vulns",
-        "name": "Ping Identity PingIDM"
+        "name": "Cisco Secure Email Gateway"
       },
       {
         "cat": "vulns",
-        "name": "Acronis Backup plugin for cPanel & WHM and Plesk"
+        "name": "F5 BIG-IP Access Policy Manager (VDI profile)"
       },
       {
         "cat": "vulns",
-        "name": "TYPO3 CMS · Rejetto HTTP File Server"
+        "name": "Fortinet FortiManager and FortiAnalyzer"
+      },
+      {
+        "cat": "vulns",
+        "name": "Palo Alto Networks PAN-OS (SAML authentication)"
+      },
+      {
+        "cat": "vulns",
+        "name": "WhatsApp for Android"
       },
       {
         "cat": "supply",
-        "name": "wfx-loot, hijacked GitHub accounts and a CI secret stealer, 10 to 12 Nov"
+        "name": "JetBrains TeamCity build-agent impersonation, exploitation attempts from 3 Dec"
+      },
+      {
+        "cat": "breaches",
+        "name": "Woolworths Group (Everyday Rewards, Australia)"
+      },
+      {
+        "cat": "breaches",
+        "name": "Australia Post"
+      },
+      {
+        "cat": "breaches",
+        "name": "Nestlé"
+      },
+      {
+        "cat": "breaches",
+        "name": "Monash IVF (Australia)"
+      },
+      {
+        "cat": "breaches",
+        "name": "Maritz Holdings (Southern California Edison pre-owned EV rebate program)"
       }
     ],
-    "updated": [
-      {
-        "cat": "top",
-        "name": "AI agents running live intrusions",
-        "what": "text revised"
-      }
-    ]
+    "updated": []
   }
 }

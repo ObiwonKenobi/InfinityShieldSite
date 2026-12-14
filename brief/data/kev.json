@@ -1,55 +1,10 @@
 {
- "catalogVersion": "2026.12.04",
- "dateReleased": "2026-12-04T18:49:17.5459Z",
- "totalCount": 1814,
- "fetched": "2026-12-07",
+ "catalogVersion": "2026.12.11",
+ "dateReleased": "2026-12-11T20:18:40.5654Z",
+ "totalCount": 1826,
+ "fetched": "2026-12-14",
  "keepDays": 180,
  "entries": [
-  {
-   "cveID": "CVE-2026-10520",
-   "vendorProject": "Ivanti",
-   "product": "Sentry",
-   "vulnerabilityName": "Ivanti Sentry OS Command Injection Vulnerability",
-   "dateAdded": "2026-06-11",
-   "dueDate": "2026-06-14",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
-  {
-   "cveID": "CVE-2026-35273",
-   "vendorProject": "Oracle",
-   "product": "PeopleSoft Enterprise PeopleTools",
-   "vulnerabilityName": "Oracle PeopleSoft Enterprise PeopleTools Missing Authentication for Critical Function Vulnerability",
-   "dateAdded": "2026-06-12",
-   "dueDate": "2026-06-15",
-   "knownRansomwareCampaignUse": "Known"
-  },
-  {
-   "cveID": "CVE-2026-20262",
-   "vendorProject": "Cisco",
-   "product": "Catalyst SD-WAN Manager",
-   "vulnerabilityName": "Cisco Catalyst SD-WAN Manager Directory or Path Traversal Vulnerability",
-   "dateAdded": "2026-06-15",
-   "dueDate": "2026-06-29",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
-  {
-   "cveID": "CVE-2026-54420",
-   "vendorProject": "LiteSpeed",
-   "product": "cPanel Plugin",
-   "vulnerabilityName": "LiteSpeed cPanel Plugin UNIX Symbolic Link (Symlink) Following Vulnerability",
-   "dateAdded": "2026-06-15",
-   "dueDate": "2026-06-18",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
-  {
-   "cveID": "CVE-2026-48907",
-   "vendorProject": "Widget Factory",
-   "product": "Joomla Content Editor",
-   "vulnerabilityName": "Widget Factory Joomla Content Editor Improper Access Control Vulnerability",
-   "dateAdded": "2026-06-16",
-   "dueDate": "2026-06-19",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
   {
    "cveID": "CVE-2026-20253",
    "vendorProject": "Splunk",
@@ -435,7 +390,7 @@
    "vulnerabilityName": "Metabase SQL Injection Vulnerability",
    "dateAdded": "2026-08-11",
    "dueDate": "2026-08-14",
-   "knownRansomwareCampaignUse": "Unknown"
+   "knownRansomwareCampaignUse": "Known"
   },
   {
    "cveID": "CVE-2025-62593",
@@ -1776,6 +1731,114 @@
    "vulnerabilityName": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
    "dateAdded": "2026-12-04",
    "dueDate": "2026-12-07",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-145693",
+   "vendorProject": "Microsoft",
+   "product": "Exchange Server",
+   "vulnerabilityName": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
+   "dateAdded": "2026-12-07",
+   "dueDate": "2026-12-10",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-131530",
+   "vendorProject": "Cisco",
+   "product": "Secure Email Gateway",
+   "vulnerabilityName": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
+   "dateAdded": "2026-12-09",
+   "dueDate": "2026-12-12",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-142748",
+   "vendorProject": "Microsoft",
+   "product": ".NET Framework",
+   "vulnerabilityName": "Microsoft .NET Framework Code Injection Vulnerability",
+   "dateAdded": "2026-12-09",
+   "dueDate": "2026-12-12",
+   "knownRansomwareCampaignUse": "Known"
+  },
+  {
+   "cveID": "CVE-2026-144435",
+   "vendorProject": "F5",
+   "product": "AI Guardrails and Red Team",
+   "vulnerabilityName": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability",
+   "dateAdded": "2026-12-09",
+   "dueDate": "2026-12-23",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-145717",
+   "vendorProject": "F5",
+   "product": "BIG-IP APM",
+   "vulnerabilityName": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+   "dateAdded": "2026-12-09",
+   "dueDate": "2026-12-12",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-23871",
+   "vendorProject": "Meta Platforms",
+   "product": "WhatsApp",
+   "vulnerabilityName": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+   "dateAdded": "2026-12-09",
+   "dueDate": "2026-12-23",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-52910",
+   "vendorProject": "Linux",
+   "product": "Kernel",
+   "vulnerabilityName": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+   "dateAdded": "2026-12-09",
+   "dueDate": "2026-12-12",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-0342",
+   "vendorProject": "Palo Alto Networks",
+   "product": "PAN-OS",
+   "vulnerabilityName": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+   "dateAdded": "2026-12-10",
+   "dueDate": "2026-12-24",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-105519",
+   "vendorProject": "Microsoft",
+   "product": "Windows",
+   "vulnerabilityName": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+   "dateAdded": "2026-12-10",
+   "dueDate": "2026-12-13",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-136858",
+   "vendorProject": "JetBrains",
+   "product": "TeamCity",
+   "vulnerabilityName": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+   "dateAdded": "2026-12-10",
+   "dueDate": "2026-12-13",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-147577",
+   "vendorProject": "Fortinet",
+   "product": "FortiAnalyzer and FortiManager",
+   "vulnerabilityName": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+   "dateAdded": "2026-12-10",
+   "dueDate": "2026-12-13",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-140097",
+   "vendorProject": "Vite",
+   "product": "Vite",
+   "vulnerabilityName": "Vite Improper Encoding or Escaping of Output Vulnerability",
+   "dateAdded": "2026-12-11",
+   "dueDate": "2026-12-14",
    "knownRansomwareCampaignUse": "Unknown"
   }
  ]

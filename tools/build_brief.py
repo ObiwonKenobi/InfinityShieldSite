@@ -286,7 +286,7 @@ def render_kev(k, window):
     out = [
         '  <section aria-labelledby="kev">',
         '    <h2 id="kev">CISA Known Exploited Vulnerabilities</h2>',
-        '    <p>What the US government has confirmed as exploited, from the CISA KEV catalog. Additions carry remediation timelines for federal civilian agencies under BOD 26-04, which replaced BOD 22-01 in June 2026, and most contractors treat them the same way.</p>',
+        '    <p>What the US government has confirmed as exploited, from the CISA KEV catalog. Additions carry remediation timelines for federal civilian agencies under BOD 26-04, which replaced BOD 22-01 in June 2026.</p>',
         charts.kpi_row(tiles),
         charts.columns(k["weekly"], "KEV additions per week, last 12 weeks", lambda b: f'{fmt_day(b["start"])} to {fmt_day(b["end"])}'),
     ]

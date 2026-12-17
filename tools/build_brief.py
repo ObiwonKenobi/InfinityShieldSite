@@ -280,13 +280,13 @@ def render_kev(k, window):
     tiles = [
         ("Added this window", str(k["in_window_count"]), f"{fmt_day(start)} to {fmt_day(end)}"),
         ("Linked to ransomware", str(k["ransomware_in_window"]), "of this window's additions"),
-        ("Federal due dates in 14 days", str(len(k["due_soon"])), "BOD 22-01 remediation deadlines"),
+        ("Federal due dates in 14 days", str(len(k["due_soon"])), "due dates in the KEV catalog, set under BOD 26-04"),
         ("From this brief, in KEV", str(len(k["in_brief_and_kev"])), ", ".join(k["in_brief_and_kev"][:3]) + (" …" if len(k["in_brief_and_kev"]) > 3 else "")),
     ]
     out = [
         '  <section aria-labelledby="kev">',
         '    <h2 id="kev">CISA Known Exploited Vulnerabilities</h2>',
-        '    <p>What the US government has confirmed as exploited, from the CISA KEV catalog. Additions carry a remediation deadline for federal civilian agencies under BOD 22-01, and most contractors treat them the same way.</p>',
+        '    <p>What the US government has confirmed as exploited, from the CISA KEV catalog. Additions carry remediation timelines for federal civilian agencies under BOD 26-04, which replaced BOD 22-01 in June 2026, and most contractors treat them the same way.</p>',
         charts.kpi_row(tiles),
         charts.columns(k["weekly"], "KEV additions per week, last 12 weeks", lambda b: f'{fmt_day(b["start"])} to {fmt_day(b["end"])}'),
     ]

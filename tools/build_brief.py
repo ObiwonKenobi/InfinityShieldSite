@@ -180,7 +180,7 @@ def render_numbers(d, s):
         tiles.append(("Added to CISA KEV", str(s["kev"]["in_window_count"]), f'{len(s["kev"]["in_brief_and_kev"])} of them covered in this brief'))
     tiles += [
         ("Breaches listed", str(s["breaches"]), f'{s["disclosed"]} with a disclosed count'),
-        ("People or records exposed", charts.compact(s["records"]), f'across {s["disclosed"]} disclosed breaches'),
+        ("People or records exposed", charts.compact(s["records"]) if s["records"] else "Not disclosed", f'across {s["disclosed"]} disclosed breaches' if s["disclosed"] else "no breach this window gave a firm count"),
         ("Supply chain incidents", str(s["supply"]), ""),
     ]
     parts = [("Critical", s["sev"].get("crit", 0), "sev-crit"), ("High", s["sev"].get("high", 0), "sev-high"), ("Medium", s["sev"].get("med", 0), "sev-med")]
@@ -474,7 +474,7 @@ def update_home(d, s):
         ("CVEs tracked", str(len(s["cves"]))),
         ("Confirmed exploited", f'{s["exploited_rows"]} of {s["vuln_rows"]}'),
         ("Breaches", str(s["breaches"])),
-        ("Records exposed", charts.compact(s["records"])),
+        ("Records exposed", charts.compact(s["records"]) if s["records"] else "Not disclosed"),
     ]
     if s["kev"]:
         tiles.insert(2, ("Added to CISA KEV", str(s["kev"]["in_window_count"])))

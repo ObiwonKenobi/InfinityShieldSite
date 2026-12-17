@@ -54,8 +54,8 @@ def nav(current):
         '    <ul class="site-links">',
         link("/", "Current Brief", "brief"),
         link("/archive/", "Archive", "archive"),
-        link("/info/", "Infinity Shield", "info"),
-        link("/about.html", "About", "about"),
+        link("/info/", "Company", "info"),
+        link("/about.html", "Dr. Opp", "about"),
         '    </ul>',
         '  </div>',
         '</nav>',
@@ -240,7 +240,7 @@ def build_month(data):
         f'  <footer>Compiled from public reporting as of {esc(data["issued"])}. '
         'Figures are as first reported and may be revised. · '
         '<a href="/archive/">All months</a> · <a href="/">Current 30 day brief</a> · <a href="/info/">Infinity Shield</a> · '
-        '<a href="/about.html">About Infinity Shield</a></footer>'
+        '<a href="/about.html">About Dr. Opp</a></footer>'
     )
     parts.append('</main>')
     parts.append('')

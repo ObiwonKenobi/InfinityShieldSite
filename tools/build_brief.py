@@ -399,6 +399,8 @@ def update_home(d, s):
 
 def main():
     d = json.loads(DATA.read_text(encoding="utf-8"))
+    if "--since" in sys.argv:
+        d.pop("changes", None)  # last run's block is replaced below, so it must not fail validation
     problems = validate(d)
     if problems:
         print("brief/data/current.json has problems:")

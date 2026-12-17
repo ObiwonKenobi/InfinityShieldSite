@@ -76,13 +76,15 @@ once at the end, or on both dates when the window spans a year boundary:
      Move it into the brief only if JAMIS or reputable press confirms cause and
      scope; drop it once it is older than the window with no confirmation.
 5. Write the new `brief/data/current.json`. Schema and limits are below.
-6. Run `python3 tools/build_brief.py --check` and fix every problem it lists.
-   Then run `python3 tools/build_brief.py --since /tmp/previous-brief.json`. It compares the new
+6. Run `python3 tools/build_brief.py --since /tmp/previous-brief.json`; it discards last
+   week's `changes` block before validating, and prints any other problem it finds, which you fix
+   and rerun. It compares the new
    brief with last week's, writes a `changes` block and an `added` date on each item into
    `brief/data/current.json`, then writes `index.html` and updates `info/index.html`. Read the
    printed counts. Edit the `changes` block by hand only to improve wording: tighten any
-   "text revised" into what actually changed. Dropped items are not tracked or shown. Later builds in the same run use no flag. If you
-   skip `--since`, `--check` fails because the old `changes` block is from an earlier run.
+   "text revised" into what actually changed. Dropped items are not tracked or shown. Later builds in the same run use no flag. Finish with
+   `python3 tools/build_brief.py --check`. If you skip `--since`, `--check` fails because the old
+   `changes` block is from an earlier run.
 7. Confirm the only changed files are `brief/data/current.json`,
    `index.html`, and `info/index.html` (`brief/data/kev.json` and `brief/data/traffic.json`
    may also change when their feeds were reachable). Confirm `grep -c "—" index.html info/index.html`

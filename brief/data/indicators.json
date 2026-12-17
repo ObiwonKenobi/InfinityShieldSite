@@ -1,0 +1,272 @@
+{
+ "updated": "2026-12-17",
+ "indicators": [
+  {
+   "metric": "Average eCrime breakout time",
+   "value": "29 min",
+   "prior": "48 min",
+   "prior_report": "2025 report",
+   "definition": "initial access to lateral movement, eCrime intrusions",
+   "sample": "intrusions in 2025",
+   "publisher": "CrowdStrike",
+   "report": "2026 Global Threat Report",
+   "published": "2026-02-24",
+   "url": "https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/",
+   "note": ""
+  },
+  {
+   "metric": "Fastest eCrime breakout",
+   "value": "27 sec",
+   "prior": "51 sec",
+   "prior_report": "2025 report",
+   "definition": "fastest observed breakout, initial access to lateral movement",
+   "sample": "intrusions in 2025",
+   "publisher": "CrowdStrike",
+   "report": "2026 Global Threat Report",
+   "published": "2026-02-24",
+   "url": "https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/",
+   "note": ""
+  },
+  {
+   "metric": "Initial access hand-off",
+   "value": "22 sec (median)",
+   "prior": "over 8 hours",
+   "prior_report": "2022, as stated in M-Trends 2026",
+   "definition": "initial access event to hand-off to a second threat group",
+   "sample": "Mandiant investigations in 2025",
+   "publisher": "Mandiant",
+   "report": "M-Trends 2026",
+   "published": "2026-03-23",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026",
+   "note": ""
+  },
+  {
+   "metric": "Time to exfiltration, fastest quarter of cases",
+   "value": "72 min",
+   "prior": "285 min",
+   "prior_report": "2024 data, as stated in the 2026 report",
+   "definition": "initial access to data exfiltration, fastest 25% of intrusions",
+   "sample": "over 750 incidents in 2025",
+   "publisher": "Palo Alto Networks Unit 42",
+   "report": "2026 Global Incident Response Report",
+   "published": "2026-02-17",
+   "url": "https://www.paloaltonetworks.com/resources/research/unit-42-incident-response-report",
+   "note": "Median time to exfiltration was 2 days in both years."
+  },
+  {
+   "metric": "Mean time to exploit",
+   "value": "-7 days (estimate)",
+   "prior": "5 days",
+   "prior_report": "2023 data, Oct 2024 analysis",
+   "definition": "disclosure to exploitation; negative means exploited before a patch",
+   "sample": "2025",
+   "publisher": "Mandiant",
+   "report": "M-Trends 2026",
+   "published": "2026-03-23",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026",
+   "note": "Method for the 2025 estimate is not published; the 2023 figure excluded 15 outliers. Compare with care."
+  },
+  {
+   "metric": "Zero-day share of exploited vulnerabilities",
+   "value": "62%",
+   "definition": "share of observed exploited vulnerabilities that were exploited as zero-days",
+   "sample": "Jan to Aug 2026",
+   "publisher": "Google Threat Intelligence Group",
+   "report": "Vulnerability Discovery and Exploitation Trends in the AI Era",
+   "published": "2026-09-30",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era",
+   "note": "Zero-days exploited averaged 11 a month in 2026 against 8 a month in 2025."
+  },
+  {
+   "metric": "KEVs exploited on or before CVE publication",
+   "value": "23.43%",
+   "prior": "28.93%",
+   "prior_report": "2025, as stated in the 1H 2026 report",
+   "definition": "share of KEVs with exploitation evidence on or before the CVE publication day",
+   "sample": "495 KEVs, first half of 2026",
+   "publisher": "VulnCheck",
+   "report": "State of Exploitation 1H 2026",
+   "published": "2026",
+   "url": "https://www.vulncheck.com/blog/state-of-exploitation-1h-2026",
+   "note": "VulnCheck's catalog is wider than CISA's, and the half-year figure may rise as late evidence arrives."
+  },
+  {
+   "metric": "Exploits as initial infection vector",
+   "value": "32%",
+   "prior": "33%",
+   "prior_report": "M-Trends 2025",
+   "definition": "share of intrusions where an exploit was the initial infection vector",
+   "sample": "Mandiant investigations in 2025",
+   "publisher": "Mandiant",
+   "report": "M-Trends 2026",
+   "published": "2026-03-23",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026",
+   "note": ""
+  },
+  {
+   "metric": "Exploitation as breach initial access",
+   "value": "31%",
+   "prior": "20%",
+   "prior_report": "2025 DBIR",
+   "definition": "share of breaches where exploiting a vulnerability was the initial access vector",
+   "sample": "breaches in the 2026 DBIR data set",
+   "publisher": "Verizon",
+   "report": "2026 Data Breach Investigations Report",
+   "published": "2026-05",
+   "url": "https://www.verizon.com/about/news/breach-industry-wide-dbir-finds",
+   "note": "First time in the report's history that exploitation led credential abuse."
+  },
+  {
+   "metric": "Global median dwell time",
+   "value": "14 days",
+   "prior": "11 days",
+   "prior_report": "M-Trends 2025",
+   "definition": "intrusion to detection, median, Mandiant investigations",
+   "sample": "Mandiant investigations in 2025",
+   "publisher": "Mandiant",
+   "report": "M-Trends 2026",
+   "published": "2026-03-23",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026",
+   "note": "Mandiant attributes the rise to espionage and North Korean IT worker cases."
+  },
+  {
+   "metric": "Median dwell time",
+   "value": "3 days",
+   "definition": "first breach to discovery, median, all cases",
+   "sample": "661 IR and MDR cases, Nov 2024 to Oct 2025",
+   "publisher": "Sophos",
+   "report": "Active Adversary Report 2026",
+   "published": "2026",
+   "url": "https://www.sophos.com/en-us/blog/2026-sophos-active-adversary-report",
+   "note": "Incident response cases 5 days, managed detection cases 2 days."
+  },
+  {
+   "metric": "AI-driven attacks",
+   "value": "up 56%",
+   "definition": "year over year change in malicious attacks organizations reported as AI-driven",
+   "sample": "602 organizations, Mar 2025 to Feb 2026",
+   "publisher": "IBM and Ponemon",
+   "report": "Cost of a Data Breach Report 2026",
+   "published": "2026-07-29",
+   "url": "https://www.ibm.com/think/x-force/2026-cost-of-a-data-breach-ai-adversaries-enterprise-risk",
+   "note": "Self-reported by breached organizations."
+  },
+  {
+   "metric": "Losses reported to IC3",
+   "value": "$20.9 billion",
+   "prior": "$16.6 billion",
+   "prior_report": "2024 report",
+   "definition": "total losses in complaints to the FBI Internet Crime Complaint Center",
+   "sample": "complaints in 2025",
+   "publisher": "FBI IC3",
+   "report": "Internet Crime Report 2025",
+   "published": "2026",
+   "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+   "note": "1,008,597 complaints in 2025."
+  },
+  {
+   "metric": "AI-related complaints to IC3",
+   "value": "22,364 complaints, $893M losses",
+   "definition": "complaints whose details refer to artificial intelligence",
+   "sample": "complaints in 2025",
+   "publisher": "FBI IC3",
+   "report": "Internet Crime Report 2025",
+   "published": "2026",
+   "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+   "note": "Mostly investment fraud; a reference to AI does not mean AI was used."
+  }
+ ],
+ "ai_reports": [
+  {
+   "date": "2025-05",
+   "publisher": "UK NCSC",
+   "title": "Impact of AI on cyber threat from now to 2027",
+   "summary": "Assesses that AI will almost certainly make parts of intrusion operations more efficient and frequent, with AI-assisted vulnerability research and exploit development the most significant change.",
+   "url": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027"
+  },
+  {
+   "date": "2025-08-27",
+   "publisher": "Anthropic",
+   "title": "Detecting and countering misuse of AI: August 2025",
+   "summary": "An actor used Claude Code to automate reconnaissance, credential harvesting, and network intrusion in a data extortion operation against at least 17 organizations.",
+   "url": "https://www.anthropic.com/news/detecting-countering-misuse-aug-2025"
+  },
+  {
+   "date": "2025-11-05",
+   "publisher": "Google Threat Intelligence Group",
+   "title": "GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools",
+   "summary": "First malware families seen querying a language model during execution to generate scripts and rewrite their own code.",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools"
+  },
+  {
+   "date": "2025-11-13",
+   "publisher": "Anthropic",
+   "title": "Disrupting the first reported AI-orchestrated cyber espionage campaign",
+   "summary": "A group Anthropic assesses as Chinese state-sponsored used Claude Code against about 30 targets, with AI doing 80 to 90% of the work and a small number of intrusions succeeding.",
+   "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
+  },
+  {
+   "date": "2026-02-12",
+   "publisher": "Google Threat Intelligence Group",
+   "title": "GTIG AI Threat Tracker: Distillation, Experimentation, and (Continued) Integration of AI for Adversarial Use",
+   "summary": "Actors gained productivity from AI in reconnaissance, phishing, and malware development in late 2025, without new capabilities.",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use"
+  },
+  {
+   "date": "2026-05-11",
+   "publisher": "Google Threat Intelligence Group",
+   "title": "GTIG AI Threat Tracker: Adversaries Leverage AI for Vulnerability Exploitation, Augmented Operations, and Initial Access",
+   "summary": "A criminal actor held a zero-day 2FA bypass exploit GTIG believes was developed with AI, and PRC and DPRK groups used AI for vulnerability research at scale.",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access"
+  },
+  {
+   "date": "2026-09-08",
+   "publisher": "Google Threat Intelligence Group",
+   "title": "GTIG AI Threat Tracker: From Prompting to Autonomy",
+   "summary": "In Q2 2026 an actor used an autonomous multi-agent framework to plan, build, and run a credential harvesting campaign in under six hours.",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai"
+  },
+  {
+   "date": "2026-09",
+   "publisher": "Anthropic",
+   "title": "Detecting and countering misuse of AI: September 2026",
+   "summary": "Most operations disrupted from Dec 2025 to Aug 2026 were enabled by AI through direct execution or orchestration, including agents that modified and redeployed malware whenever it was detected.",
+   "url": "https://www.anthropic.com/threat-intelligence-report-september-2026"
+  },
+  {
+   "date": "2026-09-30",
+   "publisher": "Google Threat Intelligence Group",
+   "title": "Vulnerability Discovery and Exploitation Trends in the AI Era",
+   "summary": "Zero-days exploited rose from 8 a month in 2025 to 11 a month in 2026; GTIG attributes part of the n-day growth to AI-assisted patch analysis.",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/vulnerability-discovery-and-exploitation-trends-in-the-ai-era"
+  },
+  {
+   "date": "2026-11-16",
+   "publisher": "Google Threat Intelligence Group",
+   "title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold",
+   "summary": "Open-source agentic pentesting frameworks are in use in live intrusions, and GTIG saw a framework automate vulnerability discovery and exploitation with no human in the loop.",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+  },
+  {
+   "date": "2026-12-01",
+   "publisher": "UK NCSC",
+   "title": "A major step change in AI's offensive cyber capability demands a response",
+   "summary": "In tests with the AI Security Institute the newest frontier models solved a hardened simulated network challenge; the NCSC says this does not show AI can reliably breach any hardened organisation today.",
+   "url": "https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response"
+  },
+  {
+   "date": "2026-12-05",
+   "publisher": "FBI",
+   "title": "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector (I-120526-PSA)",
+   "summary": "Actors used agentic frameworks such as ARTEX to automate intrusion stages from reconnaissance to exfiltration.",
+   "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+  },
+  {
+   "date": "2026-12-15",
+   "publisher": "FBI",
+   "title": "Countershift 01: Defend at Machine Speed",
+   "summary": "Attackers run AI agents against many targets at once; one company reported more than 80,000 attacker requests in 90 minutes.",
+   "url": "https://www.ic3.gov/CSA/2026/261215.pdf"
+  }
+ ]
+}

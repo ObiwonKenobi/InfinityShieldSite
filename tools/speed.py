@@ -179,11 +179,11 @@ def validate_indicators(ind, today):
         if r.get("url") and not str(r["url"]).startswith("https://"):
             problems.append(f"indicators[{i}] url must be https")
         try:
-            pub = dt.date.fromisoformat(r["published"] + ("-01" if len(r.get("published", "")) == 7 else ""))
+            pub = dt.date.fromisoformat(r["published"] + {4: "-01-01", 7: "-01"}.get(len(r.get("published", "")), ""))
             if (today - pub).days > 730:
                 warnings.append(f'indicators[{i}] {r.get("metric")}: {r.get("report")} is over two years old; look for a newer edition')
         except (ValueError, TypeError, KeyError):
-            problems.append(f"indicators[{i}] published must be YYYY-MM-DD or YYYY-MM")
+            problems.append(f"indicators[{i}] published must be YYYY-MM-DD, YYYY-MM, or YYYY when the day is not published")
     for i, r in enumerate(ind.get("ai_reports", [])):
         for k in ("date", "publisher", "title", "summary", "url"):
             if not r.get(k):

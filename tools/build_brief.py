@@ -379,10 +379,10 @@ def render_speed(sp, ind, window):
         ]
         for r in ind["indicators"]:
             prior = f'{r["prior"]} ({r["prior_report"]})' if r.get("prior") else ""
-            note = f'<br><span class="label">{esc(r["note"])}</span>' if r.get("note") else ""
+            note = f'<br><small>{esc(r["note"])}</small>' if r.get("note") else ""
             sample = f' Sample: {esc(r["sample"])}.' if r.get("sample") else ""
             out.append(
-                f'        <tr><td data-label="Measure">{esc(r["metric"])}<br><span class="label">{esc(r["definition"])}</span></td>'
+                f'        <tr><td data-label="Measure">{esc(r["metric"])}<br><small>{esc(r["definition"])}</small></td>'
                 f'<td class="mono" data-label="Latest">{esc(r["value"])}</td><td class="mono" data-label="Prior edition">{esc(prior)}</td>'
                 f'<td data-label="Source"><a href="{attr(r["url"])}">{esc(r["publisher"])}, {esc(r["report"])}</a>.{sample}{note}</td></tr>'
             )

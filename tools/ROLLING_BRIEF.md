@@ -72,6 +72,8 @@ once at the end, or on both dates when the window spans a year boundary:
    - Federal agencies and the Defense Industrial Base: DHS, DoD, USDA, GSA,
      and FedRAMP-authorized providers, including DDoS claims against federal
      sites (hacktivist claims alone go in `unverified`).
+   - New editions of the reports in `brief/data/indicators.json` (see "Exploitation speed"
+     below), and any new report from an AI provider or a government agency on attacker use of AI.
    - JAMIS Prime ERP outage: it sits in `unverified` on one secondary source.
      Move it into the brief only if JAMIS or reputable press confirms cause and
      scope; drop it once it is older than the window with no confirmation.
@@ -86,8 +88,9 @@ once at the end, or on both dates when the window spans a year boundary:
    `python3 tools/build_brief.py --check`. If you skip `--since`, `--check` fails because the old
    `changes` block is from an earlier run.
 7. Confirm the only changed files are `brief/data/current.json`,
-   `index.html`, and `info/index.html` (`brief/data/kev.json` and `brief/data/traffic.json`
-   may also change when their feeds were reachable). Confirm `grep -c "—" index.html info/index.html`
+   `index.html`, and `info/index.html` (`brief/data/kev.json`, `brief/data/speed.json`, and
+   `brief/data/traffic.json` may also change when their feeds were reachable, and
+   `brief/data/indicators.json` when you updated it under "Exploitation speed" below). Confirm `grep -c "—" index.html info/index.html`
    reports zero em dashes.
 8. Commit with the message `Rolling brief: refresh to <period>`, then
    `git fetch origin main && git rebase origin/main && git push origin HEAD:main`.
@@ -203,3 +206,45 @@ Umami's public share endpoints, then shows "Last 30 days: N visitors, average vi
 page header. With those fields empty nothing changes. Never edit `traffic.json` by hand. If the
 host is unreachable the build keeps the previous snapshot; mention a stale or missing snapshot
 in your final summary. The numbers undercount anyone who blocks scripts or sends Do Not Track.
+
+## Exploitation speed
+
+The "Exploitation speed" section has two parts.
+
+Computed, never edited by hand: the build joins every CISA KEV entry to the date NVD published
+the CVE (one query to `services.nvd.nist.gov` with `hasKev`) and writes `brief/data/speed.json`.
+The page shows, for CVEs published no more than 365 days before they were added to KEV: the
+median days from publication to KEV, the share added within 7 days, the share added on or
+before publication, by 30 day window, by month, and by year. Older CVEs added to KEV are counted
+separately. If NVD or the KEV feed is unreachable the build keeps the previous snapshot; mention
+a stale snapshot in your final summary. Do not change these definitions; a changed definition
+breaks the trend.
+
+Curated, edited by hand: `brief/data/indicators.json` holds figures copied from vendor and
+government reports (`indicators`) and reports of attacker use of AI made by the AI provider or a
+government agency (`ai_reports`). Each week, check whether a newer edition of any listed report
+has been published. When one has, move the old `value` and `report` into `prior` and
+`prior_report`, and enter the new figure, `published` date, and `url` from the publisher's own
+page. Add an `ai_reports` entry only when the AI provider or a government agency itself says
+attackers used AI; press accounts and vendor marketing go in the brief's `unverified` list
+instead. Set `updated` to the run date whenever you change the file. The same sourcing rules
+apply as for the brief: never invent a figure or a URL, no em dashes. `--check` validates the
+file and warns when a report is over two years old.
+
+Schema:
+
+```json
+{
+  "updated": "2026-12-17",
+  "indicators": [
+    {"metric": "Short name", "value": "NN min", "prior": "NN min", "prior_report": "Prior edition",
+     "definition": "The publisher's definition, short", "sample": "What period or cases it covers",
+     "publisher": "Publisher", "report": "Report title and year", "published": "2026-02",
+     "url": "https://...", "note": "Methodology change or caveat, or empty"}
+  ],
+  "ai_reports": [
+    {"date": "2026-11-13", "publisher": "Publisher", "title": "Report title",
+     "summary": "One line on what the publisher says AI was used for.", "url": "https://..."}
+  ]
+}
+```

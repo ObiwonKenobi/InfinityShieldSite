@@ -3,7 +3,8 @@
 Build the rolling 30 day threat brief for infinityshield.co.
 
 Reads brief/data/current.json, refreshes the CISA KEV snapshot when the feed is
-reachable (brief/data/kev.json, kept when it is not), writes index.html
+reachable (brief/data/kev.json, kept when it is not), refreshes the exploitation
+speed snapshot from KEV and NVD the same way (brief/data/speed.json), writes index.html
 (the site root, which is the brief), and refreshes the period, lede, and figures shown
 on the business page between the rolling-brief markers in info/index.html. Monthly archive pages are built by
 tools/build_archive.py and are not touched here.
@@ -24,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_archive import (  # noqa: E402
-    ROOT, esc, head, nav, render_top, render_vulns, render_list, render_outages, render_unverified,
+    ROOT, attr, esc, head, nav, render_top, render_vulns, render_list, render_outages, render_unverified,
     render_breaches, render_todo, render_sources,
 )
 import charts  # noqa: E402
@@ -32,6 +33,7 @@ from timeline import render_history  # noqa: E402
 import changes  # noqa: E402
 import traffic  # noqa: E402
 import kev  # noqa: E402
+import speed  # noqa: E402
 
 DATA = ROOT / "brief" / "data" / "current.json"
 OUT = ROOT / "index.html"
@@ -164,6 +166,8 @@ def compute_stats(d, kev_summary):
         "records": records,
         "supply": len(d["supply"]),
         "kev": kev_summary,
+        "speed": None,
+        "indicators": None,
     }
 
 
@@ -304,8 +308,101 @@ def render_kev(k, window):
     return "\n".join(out)
 
 
+def _pct(x):
+    return f"{x * 100:.0f}%"
+
+
+def _days(x):
+    return f"{x:g} day" + ("" if x == 1 else "s")
+
+
+def render_speed(sp, ind, window):
+    start, end = window
+    out = [
+        '  <section aria-labelledby="speed">',
+        '    <h2 id="speed">Exploitation speed</h2>',
+        '    <p>How fast newly published vulnerabilities reach confirmed exploitation, measured from public data and recomputed every week, '
+        'followed by speed and impact figures from vendor and government reports. None of these figures isolates AI. '
+        'They show whether the clock is getting shorter; the reports listed at the end show where an AI provider or a government agency has said attackers used AI.</p>',
+    ]
+    if sp:
+        w, ly = sp["window"], sp["last_year"]
+        if w:
+            def vs(cur, prev, fmt):
+                return f"same 30 days last year: {fmt(prev)}" if prev is not None else "no comparison a year ago"
+            tiles = [
+                ("Median days, publication to KEV", f'{w["median"]:g}', vs(w["median"], ly and ly["median"], _days)),
+                ("Added to KEV within 7 days", _pct(w["within7"]), vs(w["within7"], ly and ly["within7"], _pct)),
+                ("Added on or before publication", _pct(w["sameday"]), vs(w["sameday"], ly and ly["sameday"], _pct)),
+                ("New CVEs added to KEV", str(w["n"]), (f'same 30 days last year: {ly["n"]}' if ly else "none in the same 30 days last year") + (f'; plus {sp["window_old"]} older CVEs' if sp["window_old"] else "")),
+            ]
+            out.append(charts.kpi_row(tiles))
+        else:
+            out.append(f'    <p>No CVE published in the year before {esc(fmt_day(end))} was added to KEV in this window.</p>')
+        months = [m for m in sp["monthly"] if m["stats"]]
+        if months:
+            buckets = [{"start": m["start"], "end": m["end"], "count": m["stats"]["within7_n"]} for m in sp["monthly"] if m["stats"]]
+            out.append(charts.columns(buckets, f"New CVEs added to KEV within 7 days of publication, by month, last {len(buckets)} months", lambda b: b["start"].strftime("%b %Y")))
+            out.append('    <p class="viz-note">Monthly medians: ' + "; ".join(f'{m["start"].strftime("%b %Y")} {m["stats"]["median"]:g} ({m["stats"]["n"]})' for m in months[-12:])
+                       + '. Days from publication to KEV, with the number of new CVEs in brackets. A month with few additions swings widely, so read the yearly rows for the trend.</p>')
+        out += [
+            '    <div class="tbl" tabindex="0" role="region" aria-label="Exploitation speed by year, scrollable table"><table>',
+            '      <thead><tr><th>Year added</th><th>New CVEs added</th><th>Median days</th><th>Within 7 days</th><th>Count within 7 days</th><th>On or before publication</th><th>Ransomware use known</th><th>Older CVEs added</th></tr></thead>',
+            '      <tbody>',
+        ]
+        for y in sp["yearly"]:
+            s = y["stats"]
+            label = f'{y["year"]}' + (f' to {fmt_day(y["end"])}' if y["partial"] else "")
+            cells = [str(s["n"]), f'{s["median"]:g}', _pct(s["within7"]), str(s["within7_n"]), _pct(s["sameday"]), _pct(s["ransomware"])] if s else ["0", "", "", "", "", ""]
+            names = ["New CVEs added", "Median days", "Within 7 days", "Count within 7 days", "On or before publication", "Ransomware use known"]
+            out.append(
+                f'        <tr><td data-label="Year added">{esc(label)}</td>'
+                + "".join(f'<td class="mono" data-label="{n}">{esc(c)}</td>' for n, c in zip(names, cells))
+                + f'<td class="mono" data-label="Older CVEs added">{y["old"]}</td></tr>'
+            )
+        out += ['      </tbody>', '    </table></div>']
+        out.append(
+            '    <p class="viz-note">Method: every CISA KEV entry joined to the date NVD published the CVE. Lag is the days from NVD publication to the KEV '
+            f'date added. Only CVEs published within {speed.NEW_CVE_DAYS} days before they were added count as new; older CVEs added to the catalog are counted separately so a backlog does not swamp the median. '
+            'An entry added before NVD published it counts as zero days. KEV addition follows CISA confirming exploitation and the existence of a fix, so it trails the first attack, '
+            'and these lags overstate the real time to exploit. Ransomware use is the KEV flag as it stands today, not when the entry was added, so recent years read low until CISA updates the flag. '
+            f'Snapshot {esc(sp["snapshot_date"])}, KEV catalog version {esc(sp["catalog_version"])}, {sp["rows"]} entries matched'
+            + (f', {sp["unmatched"]} without an NVD date left out' if sp["unmatched"] else "") + '.</p>'
+        )
+    if ind and ind.get("indicators"):
+        out += [
+            '    <h3 style="margin-top:14px">Speed and impact in vendor and government reports</h3>',
+            '    <p>Figures as each publisher states them. Samples and methods differ between publishers and sometimes between editions, so compare a row with its own prior edition, not with other rows.</p>',
+            '    <div class="tbl" tabindex="0" role="region" aria-label="Vendor and government indicators, scrollable table"><table>',
+            '      <thead><tr><th>Measure</th><th>Latest</th><th>Prior edition</th><th>Source</th></tr></thead>',
+            '      <tbody>',
+        ]
+        for r in ind["indicators"]:
+            prior = f'{r["prior"]} ({r["prior_report"]})' if r.get("prior") else ""
+            note = f'<br><span class="label">{esc(r["note"])}</span>' if r.get("note") else ""
+            sample = f' Sample: {esc(r["sample"])}.' if r.get("sample") else ""
+            out.append(
+                f'        <tr><td data-label="Measure">{esc(r["metric"])}<br><span class="label">{esc(r["definition"])}</span></td>'
+                f'<td class="mono" data-label="Latest">{esc(r["value"])}</td><td class="mono" data-label="Prior edition">{esc(prior)}</td>'
+                f'<td data-label="Source"><a href="{attr(r["url"])}">{esc(r["publisher"])}, {esc(r["report"])}</a>.{sample}{note}</td></tr>'
+            )
+        out += ['      </tbody>', '    </table></div>']
+    if ind and ind.get("ai_reports"):
+        out += [
+            '    <h3 style="margin-top:14px">Attacker use of AI, as reported by the AI provider or a government agency</h3>',
+            '    <ul class="list">',
+        ]
+        for r in sorted(ind["ai_reports"], key=lambda r: r["date"], reverse=True):
+            out.append(f'      <li><span class="label">{esc(r["date"])} · {esc(r["publisher"])}</span><p><a href="{attr(r["url"])}">{esc(r["title"])}</a>. {esc(r["summary"])}</p></li>')
+        out.append('    </ul>')
+    if ind and ind.get("updated"):
+        out.append(f'    <p class="label">Report figures last checked {esc(ind["updated"])}.</p>')
+    out.append('  </section>')
+    return "\n".join(out)
+
+
 TOC_LABELS = {
-    "new": "New this week", "numbers": "By the numbers", "timeline": "Timeline", "history": "Month by month", "top": "Top items", "vulns": "Exploited vulnerabilities", "kev": "CISA KEV",
+    "new": "New this week", "numbers": "By the numbers", "timeline": "Timeline", "history": "Month by month", "top": "Top items", "vulns": "Exploited vulnerabilities", "kev": "CISA KEV", "speed": "Exploitation speed",
     "supply": "Supply chain", "breaches": "Data breaches", "other": "Law enforcement, research",
     "outages": "Outages, no attack", "unverified": "Unverified claims", "do": "What to do", "src": "Sources",
 }
@@ -337,6 +434,8 @@ def build_page(d, s, window):
     ]
     if s["kev"]:
         blocks.append(render_kev(s["kev"], window))
+    if s["speed"] or s["indicators"]:
+        blocks.append(render_speed(s["speed"], s["indicators"], window))
     blocks += [
         render_list("supply", "Supply chain", d["supply"]),
         render_breaches(d["breaches"], unv if isinstance(unv, str) else ""),
@@ -402,6 +501,12 @@ def main():
     if "--since" in sys.argv:
         d.pop("changes", None)  # last run's block is replaced below, so it must not fail validation
     problems = validate(d)
+    ind_problems, ind_warnings = speed.validate_indicators(speed.load_indicators(), parse_day(d["issued"]) if re.fullmatch(r"\d{1,2} [A-Z][a-z]{2} \d{4}", d.get("issued", "")) else dt.date.today())
+    problems += ["brief/data/indicators.json: " + p for p in ind_problems]
+    if speed.INDICATORS.exists() and EM_DASH in speed.INDICATORS.read_text(encoding="utf-8"):
+        problems.append("brief/data/indicators.json: em dash found")
+    for w in ind_warnings:
+        print("warning: brief/data/indicators.json:", w)
     if problems:
         print("brief/data/current.json has problems:")
         for p in problems:
@@ -421,6 +526,7 @@ def main():
         traffic.refresh()
     elif "--no-fetch" not in sys.argv:
         kev.refresh()
+        speed.refresh()
         traffic.refresh()
     snap = kev.load()
     summary = None
@@ -429,6 +535,12 @@ def main():
     else:
         print("kev: no snapshot available, KEV section omitted", file=sys.stderr)
     s = compute_stats(d, summary)
+    sp_snap = speed.load()
+    if sp_snap:
+        s["speed"] = speed.summarize(sp_snap, window[0], window[1])
+    else:
+        print("speed: no snapshot available, computed speed figures omitted", file=sys.stderr)
+    s["indicators"] = speed.load_indicators()
     OUT.write_text(build_page(d, s, window), encoding="utf-8")
     print("built index.html")
     update_home(d, s)

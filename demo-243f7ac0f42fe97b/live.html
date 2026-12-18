@@ -79,7 +79,7 @@ h1{color:#1F3864;font-size:76px;line-height:1.2}
 <p>Keep approval turned on for sending, buying, and deleting, and read the activity log when an assistant does something you did not ask for. No single safeguard catches every attempt, so use them together.</p></div></div>
 <div id="sim">Simulation</div></div>
 <script>
-const DURATION=98;
+const DURATION=94;
 const heads=[[7,38.5,"What you see"],[39,62.5,"What the assistant reads"],[63,83,"The same page with safeguards in place"]];
 const caps=[[8,16,"You ask an AI assistant to summarize a web page. It can read the page, and it can also use your email."],
 [16.3,20,"The page looks ordinary, and nothing on it seems out of place."],
@@ -98,7 +98,7 @@ const types=[...document.querySelectorAll('[data-type]')].map(e=>{const s=e.text
 const steps=[...document.querySelectorAll('[data-step]')];
 const timed=[...document.querySelectorAll('[data-t]')].map(e=>[e,...e.dataset.t.split(',').map(Number)]);
 function track(el,list,t){const c=list.find(c=>t>=c[0]&&t<c[1]);el.textContent=c?c[2]:'';el.style.opacity=c?fade(t,c[0],c[1]):0}
-function render(t){
+function render(t){t+=4; // title screen trimmed to 3 seconds
  for(const[e,a,b]of timed)e.style.opacity=fade(t,a,b);
  for(const o of types){const n=Math.round(cl((t-o.r[0])/(o.r[1]-o.r[0]))*o.s.length);o.v.textContent=o.s.slice(0,n);o.h.textContent=o.s.slice(n)}
  track($('#head'),heads,t);track($('#cap'),caps,t);

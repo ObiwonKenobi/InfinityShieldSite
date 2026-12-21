@@ -39,10 +39,10 @@ DATA = ROOT / "brief" / "data" / "current.json"
 OUT = ROOT / "index.html"
 TRENDS = ROOT / "trends" / "index.html"
 CSS_LINK = '<link rel="stylesheet" href="/brief.css">'
-CSS_NEW = '<link rel="stylesheet" href="/brief.css?v=2">'  # raise the number when brief.css changes, so caches fetch the new one
+CSS_NEW = '<link rel="stylesheet" href="/brief.css?v=3">'  # raise the number when brief.css changes, so caches fetch the new one
 HOME = ROOT / "info" / "index.html"
 
-REQUIRED = ["period", "issued", "lede", "top", "vulns", "supply", "breaches", "other", "todo", "sources"]
+REQUIRED = ["period", "issued", "lede", "plain", "top", "vulns", "supply", "breaches", "other", "todo", "sources"]
 LIMITS = {"top": (3, 3), "vulns": (6, 16), "supply": (1, 6), "breaches": (6, 15), "other": (1, 6), "outages": (0, 6), "todo": (5, 10), "sources": (10, 45)}
 SEV = {"crit", "high", "med"}
 TIMELINE_KEYS = ["vulns", "supply", "breaches", "other", "outages"]
@@ -88,6 +88,15 @@ def validate(d):
         n = len(d.get(k, []))
         if not lo <= n <= hi:
             problems.append(f"{k}: {n} items, expected {lo} to {hi}")
+    plain = d.get("plain") or {}
+    if plain:
+        if plain.get("run") != d.get("issued"):
+            problems.append("plain summary is from an earlier run; rewrite it for this week and set run to the issued date")
+        words = sum(len(p.split()) for part in plain.get("parts", []) for p in part.get("text", []))
+        if not 150 <= words <= 520:
+            problems.append(f"plain summary: {words} words, expected 150 to 520")
+        if any(not part.get("q") or not part.get("text") for part in plain.get("parts", [])):
+            problems.append("every plain part needs q and text")
     for i, it in enumerate(d.get("top", [])):
         for k in ("title", "sev", "status", "body", "action"):
             if not it.get(k):
@@ -405,10 +414,20 @@ def render_speed(sp, ind, window):
 
 
 TOC_LABELS = {
+    "plain": "In plain English",
     "new": "New this week", "numbers": "By the numbers", "timeline": "Timeline", "history": "Month by month", "top": "Top items", "vulns": "Exploited vulnerabilities", "kev": "CISA KEV", "speed": "Exploitation speed",
     "supply": "Supply chain", "breaches": "Data breaches", "other": "Law enforcement, research",
     "outages": "Outages, no attack", "unverified": "Unverified claims", "do": "What to do", "src": "Sources",
 }
+
+
+def render_plain(p):
+    """The week in everyday words, including guesses that say they are guesses."""
+    out = ['  <section class="plain" aria-labelledby="plain">', '    <h2 id="plain">What\'s happening, in plain English</h2>']
+    for part in p["parts"]:
+        out.append(f'    <h3>{esc(part["q"])}</h3>')
+        out += [f'    <p>{esc(t)}</p>' for t in part["text"]]
+    return "\n".join(out + ['  </section>'])
 
 
 def build_page(d, s, window):
@@ -432,6 +451,7 @@ def build_page(d, s, window):
     parts.append('  </header>')
     unv = d.get("unverified", "")
     blocks = [
+        render_plain(d["plain"]),
         *([changes.render(d)] if d.get("changes") else []),
         render_numbers(d, s),
         render_timeline(d, window),
@@ -465,7 +485,7 @@ def build_page(d, s, window):
         "",
         f'  <footer>Compiled from public reporting as of {esc(d["issued"])}. Figures are as first reported and may be revised. '
         "This brief covers the last 30 days and is refreshed every Monday; the calendar-month record is in the "
-        '<a href="/archive/">archive</a>. · <a href="/info/">Infinity Shield</a> · <a href="/about.html">About Dr. Opp</a>'
+        '<a href="/archive/">archive</a>. · <a href="/info/">Infinity Shield</a> · <a href="/about.html">Experience</a>'
         + (" · Visits to this page are counted with a self-hosted, cookieless analytics tool that stores no personal data and respects Do Not Track. "
            "A visit that loads the page once and leaves counts as zero seconds." if traffic.config() else "") + '</footer>',
         "</main>",

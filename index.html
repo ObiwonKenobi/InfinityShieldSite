@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/brief.css?v=2">
+<link rel="stylesheet" href="/brief.css?v=3">
 <script defer src="/toc.js"></script>
 <script defer src="https://stats.infinityshield.co/script.js" data-website-id="36992e75-96bf-4a51-99d9-2f6e130c7fe7" data-domains="www.infinityshield.co" data-do-not-track="true" data-host-url="https://stats.infinityshield.co"></script>
 </head>
@@ -26,7 +26,7 @@
       <li><a href="/" aria-current="page">Current Brief</a></li>
       <li><a href="/archive/">Archive</a></li>
       <li><a href="/info/">Company</a></li>
-      <li><a href="/about.html">Dr. Opp</a></li>
+      <li><a href="/about.html">Experience</a></li>
     </ul>
   </div>
 </nav>
@@ -38,6 +38,7 @@
   </header>
 <div class="layout">
   <nav class="toc" aria-label="On this page"><p class="label">On this page</p><ul>
+    <li><a href="#plain">In plain English</a></li>
     <li><a href="#new">New this week</a></li>
     <li><a href="#numbers">By the numbers</a></li>
     <li><a href="#timeline">Timeline</a></li>
@@ -55,6 +56,24 @@
     <li><a href="#src">Sources</a></li>
   </ul></nav>
 <div class="content">
+
+  <section class="plain" aria-labelledby="plain">
+    <h2 id="plain">What's happening, in plain English</h2>
+    <h3>What happened</h3>
+    <p>The biggest story this month is a hole in ASP.NET, which is Microsoft software that a lot of websites run on. People are calling it NemesIIS. Microsoft put out a fix on 8 Dec, and attackers were using the hole within hours of it going public. About 80 US government offices show up in the attackers' own records, but so far only the Justice Department has confirmed that one of its systems was hit.</p>
+    <p>The other big story is attacks that the victims say were run with AI. The UK's benefits department, Maryland's unemployment system, and Allstate have all said that. On top of it, a string of large organizations had personal data exposed. Quest Diagnostics is the one I'd worry about most, because it covers about 2.45 million people and may include Social Security numbers and test results.</p>
+    <h3>Why it's happening</h3>
+    <p>This is a guess, but I think most of it comes down to speed. A fix also shows attackers where the hole was, and they are getting to it faster than most offices can install the update. Installing it isn't always enough either, because attackers have been stealing keys that keep working afterward.</p>
+    <p>Several of the data breaches look to me like somebody found a side door. Ryanair's came through a payment company, the FBI reportedly traced its own to a contractor-run system that hadn't been updated, and Australia Post's attackers reportedly got into test systems and not the main ones.</p>
+    <h3>Is it AI?</h3>
+    <p>Some of it, yes, and that part isn't a guess. CISA says it has responded to numerous attacks that used AI hacking tools, and researchers found logs showing one of those tools, ARTEX, being used against US government servers. CISA also says the tricks themselves aren't new, and that AI mostly makes them faster and bigger.</p>
+    <p>For Maryland, the UK, and Allstate, all we have is their word for it. They're probably right, but I'd want to see the technical details before calling it settled. I haven't seen anything pointing to AI at Quest, Deloitte, or Ryanair, and if I had to bet, those were ordinary break-ins.</p>
+    <h3>Who's behind it</h3>
+    <p>Mostly nobody knows yet. My hunch is that NemesIIS is a lot of different groups using the same hole, because some of them are after passwords, some are after ransom, and some just want to mine cryptocurrency. In Poland, the energy minister said the fuel company Orlen pointed to Russia, but nobody has been officially blamed.</p>
+    <p>One thing that wasn't an attack was the big Microsoft Azure outage on 13 Dec. Microsoft says one of its own security scans set off a hidden bug.</p>
+    <h3>What I'd do about it</h3>
+    <p>If you run a website on Microsoft's web server, install the December fix and then replace the machine keys, because the fix alone won't lock out somebody who already has them. For everybody else, if you get a breach letter with your Social Security number in it, freeze your credit, and be suspicious of any call or email that brings up one of these companies.</p>
+  </section>
 
   <section aria-labelledby="new">
     <h2 id="new">New this week</h2>
@@ -562,7 +581,7 @@
 </div>
 </div>
 
-  <footer>Compiled from public reporting as of 21 Dec 2026. Figures are as first reported and may be revised. This brief covers the last 30 days and is refreshed every Monday; the calendar-month record is in the <a href="/archive/">archive</a>. · <a href="/info/">Infinity Shield</a> · <a href="/about.html">About Dr. Opp</a> · Visits to this page are counted with a self-hosted, cookieless analytics tool that stores no personal data and respects Do Not Track. A visit that loads the page once and leaves counts as zero seconds.</footer>
+  <footer>Compiled from public reporting as of 21 Dec 2026. Figures are as first reported and may be revised. This brief covers the last 30 days and is refreshed every Monday; the calendar-month record is in the <a href="/archive/">archive</a>. · <a href="/info/">Infinity Shield</a> · <a href="/about.html">Experience</a> · Visits to this page are counted with a self-hosted, cookieless analytics tool that stores no personal data and respects Do Not Track. A visit that loads the page once and leaves counts as zero seconds.</footer>
 </main>
 
 </body>

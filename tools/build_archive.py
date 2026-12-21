@@ -55,7 +55,7 @@ def nav(current):
         link("/", "Current Brief", "brief"),
         link("/archive/", "Archive", "archive"),
         link("/info/", "Company", "info"),
-        link("/about.html", "Dr. Opp", "about"),
+        link("/about.html", "Experience", "about"),
         '    </ul>',
         '  </div>',
         '</nav>',
@@ -244,7 +244,7 @@ def build_month(data):
         f'  <footer>Compiled from public reporting as of {esc(data.get("updated") or data["issued"])}. '
         'Figures are as first reported and may be revised. · '
         '<a href="/archive/">All months</a> · <a href="/">Current 30 day brief</a> · <a href="/info/">Infinity Shield</a> · '
-        '<a href="/about.html">About Dr. Opp</a></footer>'
+        '<a href="/about.html">Experience</a></footer>'
     )
     parts.append('</main>')
     parts.append('')
@@ -284,7 +284,7 @@ def build_index(months):
         render_history(None),
         '',
         '  <footer>Compiled from public reporting. Figures are as first reported and may be revised. · '
-        '<a href="/">Current 30 day brief</a> · <a href="/info/">Infinity Shield</a> · <a href="/about.html">About Dr. Opp</a></footer>',
+        '<a href="/">Current 30 day brief</a> · <a href="/info/">Infinity Shield</a> · <a href="/about.html">Experience</a></footer>',
         '</main>',
         '',
         '</body>',

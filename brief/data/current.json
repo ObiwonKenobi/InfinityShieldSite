@@ -2,6 +2,45 @@
   "period": "21 Nov – 20 Dec 2026",
   "issued": "21 Dec 2026",
   "lede": "Thirty days defined by the NemesIIS ASP.NET flaw, exploited on thousands of servers and against about 80 US government entities including a confirmed Justice Department system, and by AI-enabled attacks that agencies and companies now confirm, from the UK benefits system and Maryland's unemployment portal to Allstate. CISA's 16 Dec record batch of 22 KEV additions put Cisco firewalls, FortiWeb, vCenter, and SAP NetWeaver on three-day federal deadlines, while Quest Diagnostics, Deloitte, Ryanair, and Australia Post account for most of the records exposed.",
+  "plain": {
+    "run": "21 Dec 2026",
+    "parts": [
+      {
+        "q": "What happened",
+        "text": [
+          "The biggest story this month is a hole in ASP.NET, which is Microsoft software that a lot of websites run on. People are calling it NemesIIS. Microsoft put out a fix on 8 Dec, and attackers were using the hole within hours of it going public. About 80 US government offices show up in the attackers' own records, but so far only the Justice Department has confirmed that one of its systems was hit.",
+          "The other big story is attacks that the victims say were run with AI. The UK's benefits department, Maryland's unemployment system, and Allstate have all said that. On top of it, a string of large organizations had personal data exposed. Quest Diagnostics is the one I'd worry about most, because it covers about 2.45 million people and may include Social Security numbers and test results."
+        ]
+      },
+      {
+        "q": "Why it's happening",
+        "text": [
+          "This is a guess, but I think most of it comes down to speed. A fix also shows attackers where the hole was, and they are getting to it faster than most offices can install the update. Installing it isn't always enough either, because attackers have been stealing keys that keep working afterward.",
+          "Several of the data breaches look to me like somebody found a side door. Ryanair's came through a payment company, the FBI reportedly traced its own to a contractor-run system that hadn't been updated, and Australia Post's attackers reportedly got into test systems and not the main ones."
+        ]
+      },
+      {
+        "q": "Is it AI?",
+        "text": [
+          "Some of it, yes, and that part isn't a guess. CISA says it has responded to numerous attacks that used AI hacking tools, and researchers found logs showing one of those tools, ARTEX, being used against US government servers. CISA also says the tricks themselves aren't new, and that AI mostly makes them faster and bigger.",
+          "For Maryland, the UK, and Allstate, all we have is their word for it. They're probably right, but I'd want to see the technical details before calling it settled. I haven't seen anything pointing to AI at Quest, Deloitte, or Ryanair, and if I had to bet, those were ordinary break-ins."
+        ]
+      },
+      {
+        "q": "Who's behind it",
+        "text": [
+          "Mostly nobody knows yet. My hunch is that NemesIIS is a lot of different groups using the same hole, because some of them are after passwords, some are after ransom, and some just want to mine cryptocurrency. In Poland, the energy minister said the fuel company Orlen pointed to Russia, but nobody has been officially blamed.",
+          "One thing that wasn't an attack was the big Microsoft Azure outage on 13 Dec. Microsoft says one of its own security scans set off a hidden bug."
+        ]
+      },
+      {
+        "q": "What I'd do about it",
+        "text": [
+          "If you run a website on Microsoft's web server, install the December fix and then replace the machine keys, because the fix alone won't lock out somebody who already has them. For everybody else, if you get a breach letter with your Social Security number in it, freeze your credit, and be suspicious of any call or email that brings up one of these companies."
+        ]
+      }
+    ]
+  },
   "top": [
     {
       "title": "NemesIIS exploited at scale: about 80 US government entities named, Justice Department confirms a breach",

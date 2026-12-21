@@ -148,6 +148,20 @@ and not an incident carries `"count": false`, so the graphs skip it. Archive fil
 - Do not edit `archive/`, `about.html`, `brief.css`, or anything under `tools/`.
 - Do not include a model name in the commit message.
 
+## The plain English summary (`plain`)
+
+This is the first section on the page. Rewrite it from scratch every week and set `run` to the
+`issued` date; the build refuses a leftover one. 150 to 520 words, in these parts: What happened,
+Why it's happening, Is it AI?, Who's behind it, What I'd do about it.
+
+- Write it as the site owner talking to a friend who doesn't work in IT: first person, contractions, no
+  jargon without a quick explanation, no lists, no CVE numbers.
+- Say what probably caused things, whether AI was likely involved, and who might be behind it, even
+  where nobody has confirmed it. Mark every inference in ordinary words ("this is a guess, but",
+  "my hunch is", "if I had to bet"). Do not use formal labels such as "AI judgment" or "assessment".
+- A guess must fit the facts in the brief. Never guess that a named person or company did something
+  wrong, and never present a guess as confirmed. Facts here must match the sourced sections below.
+
 ## Schema for brief/data/current.json
 
 ```json
@@ -155,6 +169,7 @@ and not an incident carries `"count": false`, so the graphs skip it. Archive fil
   "period":   "29 Sep – 28 Oct 2026",
   "issued":   "28 Oct 2026",
   "lede":     "Two sentences at most. What defined the window.",
+  "plain":    {"run": "28 Oct 2026", "parts": [{"q": "What happened", "text": ["A paragraph.", "Another."]}]},
   "top": [
     {
       "title":  "Short headline",

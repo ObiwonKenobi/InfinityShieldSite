@@ -224,12 +224,18 @@ td { color: var(--text); }
 @container (max-width: 560px) { .lg-fig .lg-wide { display: none; } .lg-fig .lg-narrow { display: block; } }
 .lg-grid { stroke: rgba(147,174,196,.14); stroke-width: 1; }
 .lg-ax { fill: var(--muted); }
-.lg-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.lg-dot { fill: var(--accent); stroke: var(--bg1); stroke-width: 2; }
+.lg-c-vulns { --c: #ed7429; } .lg-c-supply { --c: #2cb29e; } .lg-c-breaches { --c: #c81e70; } .lg-c-other { --c: #b57cf5; } .lg-c-outages { --c: #2474c6; } .lg-c-total { --c: var(--muted); }
+.lg-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; font-size: .84rem; color: var(--text); }
+.lg-legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin-right: 8px; vertical-align: middle; background: var(--c); }
+.lg-line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.lg-dot { fill: var(--c); stroke: var(--bg1); stroke-width: 2; }
 .lg-val, .lg-wk text { fill: var(--text); font-weight: 600; }
 .lg-wk rect { fill: transparent; }
 .lg-wk > g { opacity: 0; pointer-events: none; }
 .lg-wk line { stroke: var(--muted); stroke-width: 1; }
+.lg-wk .lg-box { fill: var(--bg2); stroke: var(--rule); }
+.lg-wk .lg-key { stroke: var(--c); stroke-width: 3; }
+.lg-wk .lg-n { fill: var(--muted); font-weight: 400; }
 .lg-wk:hover > g { opacity: 1; }
 .lg-link { display: block; text-decoration: none; }
 .lg-link:hover .lg-fig { border-color: var(--accent); }

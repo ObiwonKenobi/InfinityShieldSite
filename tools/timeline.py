@@ -118,18 +118,18 @@ def render_history(d, end=None):
         axis.append(f'<span class="tl-a">{w.day}{mark}</span>')
     out_rows.append(f'        <div class="tl-row"><div class="tl-name"></div><div class="tl-cells tl-axis" style="--n:{nweeks}">{"".join(axis)}</div></div>')
     top = sorted(range(nweeks), key=lambda i: (-totals[i], i))[:3]
-    notes = ["Busiest weeks (starting Monday): " + ", ".join(f"{fmt_day(weeks[i])} ({totals[i]} items)" for i in top) + "."]
+    notes = [("Busiest weeks across all categories (starting Monday): " if d else "Busiest weeks (starting Monday): ") + ", ".join(f"{fmt_day(weeks[i])} ({totals[i]} items)" for i in top) + "."]
     lead = (f"Archived months are counted in full through {fmt_day(last_end)}; the current brief supplies the days after that. " if d
             else f"Archived months only, through {fmt_day(last_end)}. ")
     tail = ("and outages only start with the current brief because the archive did not track them separately." if d
             else "and the archive did not track outages separately, so that row is left out.")
     notes.append(lead + f"{undated} archived item{'s' if undated != 1 else ''} without a reliable date {'are' if undated != 1 else 'is'} not plotted, " + tail)
     if d:
-        intro = ('Items reported each week across every category, from the first archived month to now. Dates are when an item was reported or confirmed; '
+        intro = ('Items reported each week in each category, from the first archived month to now. Where lines tie they are drawn side by side. Dates are when an item was reported or confirmed; '
                  'where an attack began earlier, the archive and brief text for that item says so.')
-        chart = ['    <a class="lg-link" href="/trends/" aria-label="Weekly items across all categories, line graph. Opens a page with a line graph for each category.">',
-                 '      ' + lines.line_graph(weeks, totals),
-                 '      <span class="lg-more">See a line graph for each category</span>',
+        chart = ['    <a class="lg-link" href="/trends/" aria-label="Weekly items reported, line graph with one line per category. The same counts are in the table below. Opens a page with a line graph for each category.">',
+                 '      ' + lines.multi_graph(weeks, [(c, n, [len(x) for x in grid[c]], h["starts"][c]) for c, n, _ in cats]),
+                 '      <span class="lg-more">See each category on its own graph</span>',
                  '    </a>']
     else:
         intro = ('The same categories by week, from the first archived month to the latest. The top row adds every category together, so a cluster shows as a run of dark cells. '
@@ -173,7 +173,7 @@ def render_trends(d, end=None):
         total = sum(values)
         out = [f'  <section aria-labelledby="{sid}">', f'    <h2 id="{sid}">{esc(name)}</h2>',
                f'    <p>{lines.items(total)} since {fmt_day(weeks[start])}. The most in one week was {most}, {when}.</p>',
-               '    ' + lines.line_graph(weeks, values, start, scale)]
+               '    ' + lines.line_graph(weeks, values, start, scale, sid if names else "total")]
         if names:
             out += ['    <details class="tl-list"><summary>What was reported each week</summary><ul>',
                     *(f'      <li><span class="mono">{fmt_day(weeks[i])}</span> ({len(names[i])}): {esc("; ".join(names[i]))}</li>' for i in reversed(range(n)) if names[i]),

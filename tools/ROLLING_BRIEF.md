@@ -128,7 +128,9 @@ began earlier than `when` (an intrusion months before disclosure, exploitation b
 the item's text must say when it began. The "month by month" view reads `archive/data/*.json`
 for the months already archived and uses this brief only for days after the last archived month,
 so archive items should carry `when` too (the monthly run adds it; items with no supportable date
-are left without one and are counted as not plotted).
+are left without one and are counted as not plotted). An archive entry that is a note to the reader
+and not an incident carries `"count": false`, so the graphs skip it. Archive files may carry an
+`outages` list in the same format as the brief, and an `updated` date when a month is revised.
 
 ## Rules
 

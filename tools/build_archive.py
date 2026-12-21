@@ -215,7 +215,8 @@ def build_month(data):
     parts = [head(title, description), nav("archive"), '<main id="main" class="wrap">', '  <header>']
     parts.append(
         f'    <div class="marking"><span class="tlp">TLP:CLEAR</span>'
-        f'<span>Period {esc(data["period"])}</span><span>Issued {esc(data["issued"])}</span></div>'
+        f'<span>Period {esc(data["period"])}</span><span>Issued {esc(data["issued"])}</span>'
+        + (f'<span>Updated {esc(data["updated"])}</span>' if data.get("updated") else "") + '</div>'
     )
     month_name, year = label.rsplit(" ", 1)
     parts.append(f'    <h1>{esc(month_name)} {esc(year)} <span>Threat Brief</span></h1>')
@@ -230,6 +231,9 @@ def build_month(data):
     parts.append('')
     parts.append(render_breaches(data["breaches"], data.get("unverified", "")))
     parts.append('')
+    if data.get("outages"):
+        parts.append(render_outages(data["outages"]))
+        parts.append('')
     parts.append(render_list("other", "Law enforcement and research", data["other"]))
     parts.append('')
     parts.append(render_todo(data["todo"], "What to do"))
@@ -237,7 +241,7 @@ def build_month(data):
     parts.append(render_sources(data["sources"]))
     parts.append('')
     parts.append(
-        f'  <footer>Compiled from public reporting as of {esc(data["issued"])}. '
+        f'  <footer>Compiled from public reporting as of {esc(data.get("updated") or data["issued"])}. '
         'Figures are as first reported and may be revised. · '
         '<a href="/archive/">All months</a> · <a href="/">Current 30 day brief</a> · <a href="/info/">Infinity Shield</a> · '
         '<a href="/about.html">About Dr. Opp</a></footer>'

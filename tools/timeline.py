@@ -46,15 +46,17 @@ def weekly(d, end=None):
     cats = [(c, n, f) for c, n, f in TIMELINE_LANES]
     rows = {c: [] for c, _, _ in cats}  # (date, name)
     undated = 0
-    archived = set()  # categories the archive tracks; the rest start with the current brief
+    since = {}  # first archived month that tracks each category; the rest start with the current brief
     last_end = dt.date.min
     for f in files:
         a = json.loads(f.read_text(encoding="utf-8"))
         last_end = max(last_end, month_end(a["month"]))
         for c, _, field in cats:
             if c in a:
-                archived.add(c)
+                since.setdefault(c, dt.date(int(a["month"][:4]), int(a["month"][5:7]), 1))
             for it in a.get(c, []):
+                if it.get("count") is False:  # a note to the reader, not an incident
+                    continue
                 w = parse_iso(it.get("when"))
                 if w:
                     rows[c].append((w, it[field]))
@@ -80,7 +82,14 @@ def weekly(d, end=None):
                 grid[c][i].append(name)
     totals = [sum(len(grid[c][i]) for c in grid) for i in range(nweeks)]
     fresh = next((i for i, w in enumerate(weeks) if w + dt.timedelta(6) > last_end), nweeks - 1)
-    starts = {c: 0 if c in archived else fresh for c, _, _ in cats}
+    begin = min(since.values())
+    starts = {}
+    for c, _, _ in cats:
+        if since.get(c) == begin:
+            starts[c] = 0
+        else:  # first full week of tracking, or the first week holding an item if that is sooner
+            full = next((i for i, w in enumerate(weeks) if w >= since[c]), nweeks - 1) if c in since else fresh
+            starts[c] = min([full] + [i for i, x in enumerate(grid[c]) if x])
     return {"cats": cats, "weeks": weeks, "grid": grid, "totals": totals, "undated": undated, "last_end": last_end, "starts": starts}
 
 
@@ -121,8 +130,8 @@ def render_history(d, end=None):
     notes = [("Busiest weeks across all categories (starting Monday): " if d else "Busiest weeks (starting Monday): ") + ", ".join(f"{fmt_day(weeks[i])} ({totals[i]} items)" for i in top) + "."]
     lead = (f"Archived months are counted in full through {fmt_day(last_end)}; the current brief supplies the days after that. " if d
             else f"Archived months only, through {fmt_day(last_end)}. ")
-    tail = ("and outages only start with the current brief because the archive did not track them separately." if d
-            else "and the archive did not track outages separately, so that row is left out.")
+    late = [(n, h["starts"][c]) for c, n, _ in cats if h["starts"][c]]
+    tail = "and " + "; ".join(f"counts for “{n}” start in the week of {fmt_day(weeks[i])}, when tracking began" for n, i in late) + "." if late else "and every other item is."
     notes.append(lead + f"{undated} archived item{'s' if undated != 1 else ''} without a reliable date {'are' if undated != 1 else 'is'} not plotted, " + tail)
     if d:
         intro = ('Items reported each week in each category, from the first archived month to now. Where lines tie they are drawn side by side. Dates are when an item was reported or confirmed; '

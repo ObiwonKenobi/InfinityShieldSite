@@ -8,6 +8,8 @@ import html
 import json
 from pathlib import Path
 
+import lines
+
 ROOT = Path(__file__).resolve().parent.parent
 MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 TIMELINE_LANES = [
@@ -36,19 +38,22 @@ def month_end(ym):
     return (dt.date(y + (m == 12), m % 12 + 1, 1)) - dt.timedelta(1)
 
 
-def render_history(d, end=None):
+def weekly(d, end=None):
     """Weekly counts across the archived months plus this brief's days after the last archived month."""
     files = sorted((ROOT / "archive" / "data").glob("*.json"))
     if not files:
-        return ""
+        return None
     cats = [(c, n, f) for c, n, f in TIMELINE_LANES]
     rows = {c: [] for c, _, _ in cats}  # (date, name)
     undated = 0
+    archived = set()  # categories the archive tracks; the rest start with the current brief
     last_end = dt.date.min
     for f in files:
         a = json.loads(f.read_text(encoding="utf-8"))
         last_end = max(last_end, month_end(a["month"]))
         for c, _, field in cats:
+            if c in a:
+                archived.add(c)
             for it in a.get(c, []):
                 w = parse_iso(it.get("when"))
                 if w:
@@ -74,6 +79,18 @@ def render_history(d, end=None):
             if 0 <= i < nweeks:
                 grid[c][i].append(name)
     totals = [sum(len(grid[c][i]) for c in grid) for i in range(nweeks)]
+    fresh = next((i for i, w in enumerate(weeks) if w + dt.timedelta(6) > last_end), nweeks - 1)
+    starts = {c: 0 if c in archived else fresh for c, _, _ in cats}
+    return {"cats": cats, "weeks": weeks, "grid": grid, "totals": totals, "undated": undated, "last_end": last_end, "starts": starts}
+
+
+def render_history(d, end=None):
+    """The brief gets a line graph that opens /trends/; the archive index keeps the grid."""
+    h = weekly(d, end)
+    if not h:
+        return ""
+    cats, weeks, grid, totals, undated, last_end = (h[k] for k in ("cats", "weeks", "grid", "totals", "undated", "last_end"))
+    nweeks = len(weeks)
 
     def level(n):
         return 0 if n == 0 else 1 if n <= 2 else 2 if n <= 4 else 3
@@ -104,18 +121,29 @@ def render_history(d, end=None):
     notes = ["Busiest weeks (starting Monday): " + ", ".join(f"{fmt_day(weeks[i])} ({totals[i]} items)" for i in top) + "."]
     lead = (f"Archived months are counted in full through {fmt_day(last_end)}; the current brief supplies the days after that. " if d
             else f"Archived months only, through {fmt_day(last_end)}. ")
-    tail = ("and the outages row only starts with the current brief because the archive did not track outages separately." if d
+    tail = ("and outages only start with the current brief because the archive did not track them separately." if d
             else "and the archive did not track outages separately, so that row is left out.")
     notes.append(lead + f"{undated} archived item{'s' if undated != 1 else ''} without a reliable date {'are' if undated != 1 else 'is'} not plotted, " + tail)
+    if d:
+        intro = ('Items reported each week across every category, from the first archived month to now. Dates are when an item was reported or confirmed; '
+                 'where an attack began earlier, the archive and brief text for that item says so.')
+        chart = ['    <a class="lg-link" href="/trends/" aria-label="Weekly items across all categories, line graph. Opens a page with a line graph for each category.">',
+                 '      ' + lines.line_graph(weeks, totals),
+                 '      <span class="lg-more">See a line graph for each category</span>',
+                 '    </a>']
+    else:
+        intro = ('The same categories by week, from the first archived month to the latest. The top row adds every category together, so a cluster shows as a run of dark cells. '
+                 'Dates are when an item was reported or confirmed; where an attack began earlier, the archive and brief text for that item says so.')
+        chart = ['    <div class="tl" tabindex="0" role="region" aria-label="Weekly timeline chart, scrollable. The same counts are in the table below the chart.">',
+                 '      <div class="tl-grid wk" aria-hidden="true">',
+                 *out_rows,
+                 '      </div>',
+                 '    </div>']
     out = [
         '  <section aria-labelledby="history">',
         '    <h2 id="history">Longer view: month by month</h2>',
-        '    <p>The same categories by week, from the first archived month' + (' to now' if d else ' to the latest') + '. The top row adds every category together, so a cluster shows as a run of dark cells. Dates are when an item was reported or confirmed; where an attack began earlier, the archive and brief text for that item says so.</p>',
-        '    <div class="tl" tabindex="0" role="region" aria-label="Weekly timeline chart, scrollable. The same counts are in the table below the chart.">',
-        '      <div class="tl-grid wk" aria-hidden="true">',
-        *out_rows,
-        '      </div>',
-        '    </div>',
+        f'    <p>{intro}</p>',
+        *chart,
         '    <p class="viz-note">' + " ".join(esc(n) for n in notes) + '</p>',
         '    <details class="tl-list"><summary>Weekly counts as a table</summary>',
         '      <div class="tbl" tabindex="0" role="region" aria-label="Weekly counts, scrollable table"><table>',
@@ -128,3 +156,30 @@ def render_history(d, end=None):
     return "\n".join(out)
 
 
+def render_trends(d, end=None):
+    """Body of /trends/: every category on its own line graph, all category graphs on one scale."""
+    h = weekly(d, end)
+    if not h:
+        return ""
+    weeks, n = h["weeks"], len(h["weeks"])
+    counts = {c: [len(x) for x in h["grid"][c]] for c, _, _ in h["cats"]}
+    scale = lines.scale_top([v for c in counts for v in counts[c]])
+
+    def section(sid, name, values, start, names, scale):
+        most = max(values[start:])
+        tied = [fmt_day(weeks[i]) for i in range(start, n) if values[i] == most]
+        when = (f"in the week of {tied[0]}" if len(tied) == 1 else f"in the weeks of {tied[0]} and {tied[1]}" if len(tied) == 2
+                else f"reached in {len(tied)} different weeks")
+        total = sum(values)
+        out = [f'  <section aria-labelledby="{sid}">', f'    <h2 id="{sid}">{esc(name)}</h2>',
+               f'    <p>{lines.items(total)} since {fmt_day(weeks[start])}. The most in one week was {most}, {when}.</p>',
+               '    ' + lines.line_graph(weeks, values, start, scale)]
+        if names:
+            out += ['    <details class="tl-list"><summary>What was reported each week</summary><ul>',
+                    *(f'      <li><span class="mono">{fmt_day(weeks[i])}</span> ({len(names[i])}): {esc("; ".join(names[i]))}</li>' for i in reversed(range(n)) if names[i]),
+                    '    </ul></details>']
+        return "\n".join(out + ['  </section>'])
+
+    parts = [section("all", "All categories", h["totals"], 0, None, None)]
+    parts += [section(c, name, counts[c], h["starts"][c], h["grid"][c], scale) for c, name, _ in h["cats"]]
+    return "\n\n".join(parts)

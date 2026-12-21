@@ -29,7 +29,7 @@ from build_archive import (  # noqa: E402
     render_breaches, render_todo, render_sources,
 )
 import charts  # noqa: E402
-from timeline import render_history  # noqa: E402
+from timeline import render_history, render_trends  # noqa: E402
 import changes  # noqa: E402
 import traffic  # noqa: E402
 import kev  # noqa: E402
@@ -37,6 +37,9 @@ import speed  # noqa: E402
 
 DATA = ROOT / "brief" / "data" / "current.json"
 OUT = ROOT / "index.html"
+TRENDS = ROOT / "trends" / "index.html"
+CSS_LINK = '<link rel="stylesheet" href="/brief.css">'
+CSS_NEW = '<link rel="stylesheet" href="/brief.css?v=2">'  # raise the number when brief.css changes, so caches fetch the new one
 HOME = ROOT / "info" / "index.html"
 
 REQUIRED = ["period", "issued", "lede", "top", "vulns", "supply", "breaches", "other", "todo", "sources"]
@@ -413,6 +416,10 @@ def build_page(d, s, window):
     description = f'Rolling 30 day cybersecurity brief, {d["period"]}. {d["lede"]}'
     # An empty marker element lets CSS switch to the phone layout (":target" with ":has"), so the toggle needs no script and no second page.
     top = head(title, description, traffic.config()).replace("<body>", '<body>\n<span id="mobile-view"></span>', 1)
+    # toc.js marks the current section in the "On this page" menu. The policy is widened to same-origin scripts on this page only.
+    policy = "script-src 'self' " if "script-src " in top else "default-src 'none'; script-src 'self';"
+    top = top.replace("script-src " if "script-src " in top else "default-src 'none';", policy, 1)
+    top = top.replace(CSS_LINK, CSS_NEW + '\n<script defer src="/toc.js"></script>', 1)
     parts = [top, nav("brief"), '<main id="main" class="wrap wide">', '  <header>']
     parts.append(
         '    <div class="marking"><span class="tlp">TLP:CLEAR</span><span>Rolling 30 days</span>'
@@ -467,6 +474,23 @@ def build_page(d, s, window):
         "</html>",
     ]
     return "\n".join(parts) + "\n"
+
+
+def build_trends(d, window):
+    """One line graph per category. No visitor counting here, so the daily traffic job never changes this page."""
+    body = render_trends(d, window[1])
+    if not body:
+        return ""
+    return "\n".join([
+        head("Weekly Trends by Category | Infinity Shield",
+             "Weekly counts of reported vulnerabilities, supply chain attacks, breaches, and law enforcement actions, one line graph per category.").replace(CSS_LINK, CSS_NEW, 1)
+        + nav("trends"), '<main id="main" class="wrap">', '  <header>',
+        '    <h1>Weekly <span>Trends</span></h1>',
+        f'    <p class="lede">The number of items reported each week in every category the brief tracks, through {window[1].day} {window[1]:%b %Y}. '
+        'The category graphs share one scale, so their heights can be compared. Weeks start on Monday.</p>',
+        '    <p><a href="/#history">Back to the current brief</a></p>', '  </header>', "", body, "",
+        f'  <footer>Counts come from the <a href="/archive/">archive</a> and the <a href="/">current brief</a>, issued {esc(d["issued"])}. Items without a reliable date are not plotted.</footer>',
+        "</main>", "", "</body>", "</html>"]) + "\n"
 
 
 def update_home(d, s):
@@ -543,6 +567,11 @@ def main():
     s["indicators"] = speed.load_indicators()
     OUT.write_text(build_page(d, s, window), encoding="utf-8")
     print("built index.html")
+    trends = build_trends(d, window)
+    if trends:
+        TRENDS.parent.mkdir(exist_ok=True)
+        TRENDS.write_text(trends, encoding="utf-8")
+        print("built trends/index.html")
     update_home(d, s)
     print("updated info/index.html (period, lede, figures)")
 

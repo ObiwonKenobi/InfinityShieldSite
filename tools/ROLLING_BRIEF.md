@@ -226,6 +226,12 @@ page header. With those fields empty nothing changes. Never edit `traffic.json` 
 host is unreachable the build keeps the previous snapshot; mention a stale or missing snapshot
 in your final summary. The numbers undercount anyone who blocks scripts or sends Do Not Track.
 
+## At a glance
+
+The radial "At a glance" overview at the top of the brief (`tools/overview.py`) is drawn from
+the same data as the rest of the page: section counts, the KEV and exploitation speed figures,
+records exposed, and the `changes` block. It needs no editing; it updates with every build.
+
 ## Exploitation speed
 
 The "Exploitation speed" section has two parts.

@@ -34,6 +34,7 @@ import changes  # noqa: E402
 import traffic  # noqa: E402
 import kev  # noqa: E402
 import speed  # noqa: E402
+import overview  # noqa: E402
 
 DATA = ROOT / "brief" / "data" / "current.json"
 OUT = ROOT / "index.html"
@@ -414,7 +415,7 @@ def render_speed(sp, ind, window):
 
 
 TOC_LABELS = {
-    "plain": "In plain English",
+    "overview": "At a glance", "plain": "In plain English",
     "new": "New this week", "numbers": "By the numbers", "timeline": "Timeline", "history": "Month by month", "top": "Top items", "vulns": "Exploited vulnerabilities", "kev": "CISA KEV", "speed": "Exploitation speed",
     "supply": "Supply chain", "breaches": "Data breaches", "other": "Law enforcement, research",
     "outages": "Outages, no attack", "unverified": "Unverified claims", "do": "What to do", "src": "Sources",
@@ -451,6 +452,7 @@ def build_page(d, s, window):
     parts.append('  </header>')
     unv = d.get("unverified", "")
     blocks = [
+        overview.render(d, s, window),
         render_plain(d["plain"]),
         *([changes.render(d)] if d.get("changes") else []),
         render_numbers(d, s),

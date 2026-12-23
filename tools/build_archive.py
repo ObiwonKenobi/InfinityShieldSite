@@ -52,7 +52,7 @@ def nav(current):
         '  <div class="site-nav-inner">',
         '    <a href="/" class="site-brand"><img src="/logo-transparent.png" alt="">Infinity Shield</a>',
         '    <ul class="site-links">',
-        link("/", "Current Brief", "brief"),
+        link("/", "Threat Brief", "brief"),
         link("/archive/", "Archive", "archive"),
         link("/info/", "Company", "info"),
         link("/about.html", "Experience", "about"),

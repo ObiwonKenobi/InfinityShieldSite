@@ -113,6 +113,13 @@
     }
 
     .nav-links a:hover { color: var(--teal-light); }
+    .nav-links a[aria-current="page"] { color: var(--text); }
+
+    /* On this page: jump links under the header, apart from the site menu */
+    .page-nav { margin-top: 2.2rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.4rem; font-size: 0.85rem; }
+    .page-nav .page-nav-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .page-nav a { color: var(--text-dim); text-decoration: none; border-bottom: 1px solid var(--border); }
+    .page-nav a:hover, .page-nav a:focus-visible { color: var(--teal-light); }
 
     /* Hero */
     #hero {
@@ -496,14 +503,16 @@
     /* Responsive */
     @media (max-width: 768px) {
       nav { padding: 0.9rem 1.25rem; }
-      .nav-links li:nth-child(n+3) { display: none; }
+      nav { flex-wrap: wrap; gap: 0.5rem 1rem; }
+      .nav-links { gap: 1.1rem; flex-wrap: wrap; }
       #hero { padding: 7rem 1.25rem 4rem; }
       section { padding: 4rem 1.25rem; }
       .highlights-grid { grid-template-columns: 1fr; }
       footer { flex-direction: column; gap: 0.5rem; text-align: center; }
     }
     @media (max-width: 480px) {
-      .nav-links li:nth-child(n+2) { display: none; }
+      .nav-links { gap: 0.8rem; }
+      .nav-links a { font-size: 0.72rem; letter-spacing: 0.04em; }
     }
     @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
   .skip{position:absolute;left:8px;top:-60px;z-index:100;background:#4d9fd4;color:#04121c;padding:10px 16px;font-weight:700;border-radius:4px;text-decoration:none}
@@ -524,13 +533,10 @@
       <span class="nav-wordmark">Infinity Shield</span>
     </a>
     <ul class="nav-links">
-      <li><a href="/info/">Company</a></li>
       <li><a href="/">Threat Brief</a></li>
       <li><a href="/archive/">Archive</a></li>
-      <li><a href="#expertise">Expertise</a></li>
-      <li><a href="#highlights">Experience</a></li>
-      <li><a href="#credentials">Credentials</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="/info/">Company</a></li>
+      <li><a href="/about.html" aria-current="page">Experience</a></li>
     </ul>
   </nav>
   <main id="main">
@@ -549,6 +555,13 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         NIST 800-171 Research
       </a>
+    </div>
+    <div class="page-nav" role="navigation" aria-label="On this page">
+      <span class="page-nav-label">On this page</span>
+      <a href="#expertise">Core competencies</a>
+      <a href="#highlights">Notable engagements</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Connect</a>
     </div>
   </section>
 

@@ -81,7 +81,7 @@ body {
   white-space: nowrap;
   transition: color .2s;
 }
-.nav-links a:hover { color: var(--text); }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); }
 .nav-links a.cta {
   color: var(--accent);
   border: 1px solid rgba(77,159,212,.35);
@@ -92,14 +92,14 @@ body {
 .nav-links a.cta.solid { background: var(--accent); color: #000; border-color: var(--accent); }
 .nav-links a.cta.solid:hover { background: var(--accent); color: #000; filter: brightness(1.12); }
 @media (max-width: 680px) {
-  .nav-links .hide-sm { display: none; }
+  .nav { flex-wrap: wrap; row-gap: .5rem; }
+  .nav-links { gap: 1.1rem; flex-wrap: wrap; }
 }
 @media (max-width: 420px) {
   .nav { gap: .75rem; }
   .nav-brand { font-size: .7rem; letter-spacing: .1em; }
   .nav-links { gap: .6rem; }
-  .nav-links a.cta { padding: .28rem .55rem; }
-  .nav-links .hide-xs { display: none; }
+  .nav-links a { font-size: .7rem; letter-spacing: .04em; }
 }
 
 /* Hero */
@@ -412,10 +412,10 @@ footer {
 <nav class="nav" id="nav" aria-label="Main navigation">
   <a href="/" class="nav-brand">Infinity Shield</a>
   <ul class="nav-links">
-    <li class="hide-sm"><a href="#about">About</a></li>
-    <li class="hide-xs"><a href="/about.html">Experience</a></li>
-    <li><a href="/" class="cta solid">Threat Brief</a></li>
-    <li><a href="/OppCapstoneFinal.pdf" target="_blank" rel="noopener noreferrer" class="cta">NIST Research ↗</a></li>
+    <li><a href="/">Threat Brief</a></li>
+    <li><a href="/archive/">Archive</a></li>
+    <li><a href="/info/" aria-current="page">Company</a></li>
+    <li><a href="/about.html">Experience</a></li>
   </ul>
 </nav>
 

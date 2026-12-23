@@ -203,46 +203,6 @@
       transform: translateY(-1px);
     }
 
-    /* Stat Bar */
-    .stat-bar {
-      position: relative;
-      z-index: 1;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 2rem 2.5rem;
-    }
-
-    .stat-bar-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1.5rem;
-      text-align: center;
-    }
-
-    .stat-item {
-      padding: 0.5rem;
-    }
-
-    .stat-number {
-      font-family: var(--ff-head);
-      font-weight: 800;
-      font-size: 2.2rem;
-      color: var(--blue);
-      line-height: 1;
-      margin-bottom: 0.3rem;
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-    }
-
     /* Sections */
     section {
       position: relative;
@@ -539,7 +499,6 @@
       .nav-links li:nth-child(n+3) { display: none; }
       #hero { padding: 7rem 1.25rem 4rem; }
       section { padding: 4rem 1.25rem; }
-      .stat-bar { padding: 1.5rem 1.25rem; }
       .highlights-grid { grid-template-columns: 1fr; }
       footer { flex-direction: column; gap: 0.5rem; text-align: center; }
     }
@@ -594,30 +553,6 @@
   </section>
 
   <!-- Stat Bar -->
-  <div class="stat-bar" role="region" aria-label="Career highlights">
-    <div class="stat-bar-inner">
-      <div class="stat-item">
-        <div class="stat-number">28+</div>
-        <div class="stat-label">Years Federal &amp; DoD</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">100K</div>
-        <div class="stat-label">USDA Employees Served</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">20+</div>
-        <div class="stat-label">Cloud Instances Migrated</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">50K+</div>
-        <div class="stat-label">Devices Kept Patched</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">79</div>
-        <div class="stat-label">NIST 800-171 Gaps Closed</div>
-      </div>
-    </div>
-  </div>
 
   <!-- Expertise -->
   <section id="expertise" aria-labelledby="expertise-heading">

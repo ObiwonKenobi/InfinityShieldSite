@@ -1,42 +1,42 @@
 {
-  "period": "21 Nov – 20 Dec 2026",
-  "issued": "21 Dec 2026",
-  "lede": "Thirty days defined by the NemesIIS ASP.NET flaw, exploited on thousands of servers and against about 80 US government entities including a confirmed Justice Department system, and by AI-enabled attacks that agencies and companies now confirm, from the UK benefits system and Maryland's unemployment portal to Allstate. CISA's 16 Dec record batch of 22 KEV additions put Cisco firewalls, FortiWeb, vCenter, and SAP NetWeaver on three-day federal deadlines, while Quest Diagnostics, Deloitte, Ryanair, and Australia Post account for most of the records exposed.",
+  "period": "28 Nov – 27 Dec 2026",
+  "issued": "28 Dec 2026",
+  "lede": "Thirty days defined by the NemesIIS ASP.NET flaw, exploited on thousands of servers and against US government systems, and by AI-driven attacks that victims now confirm, from Ivanti's cloud service desk and Microsoft 365 tenants reached through it to unemployment systems in Kansas and Maryland. Christmas week added exploited ServiceNow, Movable Type, Quantum CatDV, and iPhone flaws, a malicious PyPI release, and breaches at Konami, KFC Japan, and the W3C.",
   "plain": {
-    "run": "21 Dec 2026",
+    "run": "28 Dec 2026",
     "parts": [
       {
         "q": "What happened",
         "text": [
-          "The biggest story this month is a hole in ASP.NET, which is Microsoft software that a lot of websites run on. People are calling it NemesIIS. Microsoft put out a fix on 8 Dec, and attackers were using the hole within hours of it going public. About 80 US government offices show up in the attackers' own records, but so far only the Justice Department has confirmed that one of its systems was hit.",
-          "The other big story is attacks that the victims say were run with AI. The UK's benefits department, Maryland's unemployment system, and Allstate have all said that. On top of it, a string of large organizations had personal data exposed. Quest Diagnostics is the one I'd worry about most, because it covers about 2.45 million people and may include Social Security numbers and test results."
+          "The NemesIIS hole in Microsoft's website software is still the biggest story. Attackers jumped on it within hours of the fix on 8 Dec, thousands of servers have been hit, and the Justice Department has confirmed one of its old systems was among them.",
+          "Christmas week didn't slow anybody down. Ivanti, a company that sells IT help desk software, had to shut down its cloud service after attackers stole the passwords and keys its customers had given it, and then used them to get into those customers' Microsoft email. Kansas declared a disaster after its unemployment system was broken into, and a string of other companies, from ServiceNow to the game maker Konami to the group that runs web standards, had holes exploited or data taken."
         ]
       },
       {
         "q": "Why it's happening",
         "text": [
-          "This is a guess, but I think most of it comes down to speed. A fix also shows attackers where the hole was, and they are getting to it faster than most offices can install the update. Installing it isn't always enough either, because attackers have been stealing keys that keep working afterward.",
-          "Several of the data breaches look to me like somebody found a side door. Ryanair's came through a payment company, the FBI reportedly traced its own to a contractor-run system that hadn't been updated, and Australia Post's attackers reportedly got into test systems and not the main ones."
+          "This is a guess, but I think it's mostly speed. A fix tells attackers exactly where to look, and they're getting there faster than most offices can install it. The holiday probably helped them too, since fewer people were watching.",
+          "The Ivanti case shows something that worries me more. When you connect a cloud service to your email or your logins, it holds keys to your house. If that company gets broken into, so do you, even if you did everything right."
         ]
       },
       {
         "q": "Is it AI?",
         "text": [
-          "Some of it, yes, and that part isn't a guess. CISA says it has responded to numerous attacks that used AI hacking tools, and researchers found logs showing one of those tools, ARTEX, being used against US government servers. CISA also says the tricks themselves aren't new, and that AI mostly makes them faster and bigger.",
-          "For Maryland, the UK, and Allstate, all we have is their word for it. They're probably right, but I'd want to see the technical details before calling it settled. I haven't seen anything pointing to AI at Quest, Deloitte, or Ryanair, and if I had to bet, those were ordinary break-ins."
+          "Some of it, yes, and that part isn't a guess. Ivanti and Microsoft both say an automated AI hacking tool did the work, and CISA says it has responded to numerous attacks that used tools like it. Kansas and Maryland both say AI was behind the attacks on their unemployment systems.",
+          "For the data breaches at Konami, KFC Japan, and the others, nobody has said anything about AI, and if I had to bet, most of those were ordinary break-ins."
         ]
       },
       {
         "q": "Who's behind it",
         "text": [
-          "Mostly nobody knows yet. My hunch is that NemesIIS is a lot of different groups using the same hole, because some of them are after passwords, some are after ransom, and some just want to mine cryptocurrency. In Poland, the energy minister said the fuel company Orlen pointed to Russia, but nobody has been officially blamed.",
-          "One thing that wasn't an attack was the big Microsoft Azure outage on 13 Dec. Microsoft says one of its own security scans set off a hidden bug."
+          "Mostly nobody knows. Microsoft gave the Ivanti attackers a placeholder name and hasn't tied them to a country. CrowdStrike says a separate campaign using the same AI tool against about 290 organizations is linked to China, which is the closest thing to a name we have.",
+          "One piece of good news: the Justice Department charged two men it says founded BreachForums, the forum where a lot of stolen data gets sold. Both are in custody in France."
         ]
       },
       {
         "q": "What I'd do about it",
         "text": [
-          "If you run a website on Microsoft's web server, install the December fix and then replace the machine keys, because the fix alone won't lock out somebody who already has them. For everybody else, if you get a breach letter with your Social Security number in it, freeze your credit, and be suspicious of any call or email that brings up one of these companies."
+          "If you use Ivanti's cloud help desk, change every password and key you ever gave it, today. If you run a website on Microsoft's web server, install the December fix and then replace the machine keys. For everyone else, update your iPhone, and if you get a letter saying your data was in a breach, freeze your credit and treat any call or email that mentions that company with suspicion."
         ]
       }
     ]
@@ -46,7 +46,7 @@
       "title": "NemesIIS exploited at scale: about 80 US government entities named, Justice Department confirms a breach",
       "sev": "crit",
       "status": "Critical · mass exploitation · KEV",
-      "body": "The ASP.NET remote code execution flaw CVE-2026-142748, patched on 8 Dec and listed in KEV on 9 Dec, was exploited within hours of disclosure and is now the main intrusion route of the month. Huntress counted at least 3,395 servers across 3,066 organizations in its own telemetry by 12 Dec, most of them only probed and a minority with webshells, credential theft, cryptominers, or Mallox ransomware. SOCRadar found attacker logs recording successful exploitation at 96 organizations, mostly US federal, state, and local government, with 150 webshells on 92 servers. Reuters reported on 14 Dec that attacker data names about 80 US government entities, including NASA, the Department of Energy, the National Park Service, and the Patent and Trademark Office; those are press counts, not agency statements. The Justice Department confirmed on 16 Dec that a legacy system already being decommissioned was affected and taken offline; researchers say it was an emergency notification system and that ARTEX logs showed access to staff phone numbers, which DOJ has not confirmed. Trend Micro disclosed on 15 Dec that attackers used the flaw on one server to take partner portal names, emails, usernames, and passwords. Attackers are stealing ASP.NET machine keys, which keep working after the patch, so patching alone does not evict them. CISA's 10 Dec alert asks for patching and key rotation.",
+      "body": "The ASP.NET remote code execution flaw CVE-2026-142748, patched on 8 Dec and listed in KEV on 9 Dec, was exploited within hours of disclosure and is now the main intrusion route of the month. Huntress counted at least 3,395 servers across 3,066 organizations in its own telemetry by 12 Dec, and later figures it published reportedly passed 3,700 servers, most of them only probed and a minority with webshells, credential theft, cryptominers, or Mallox ransomware. SOCRadar found attacker logs recording successful exploitation at 96 organizations, mostly US federal, state, and local government, with 150 webshells on 92 servers. Reuters reported on 14 Dec that attacker data names about 80 US government entities, including NASA, the Department of Energy, the National Park Service, and the Patent and Trademark Office; those are press counts, not agency statements. The Justice Department confirmed on 16 Dec that a legacy system already being decommissioned was affected and taken offline; researchers say it was an emergency notification system and that ARTEX logs showed access to staff phone numbers, which DOJ has not confirmed. Trend Micro disclosed on 15 Dec that attackers used the flaw on one server to take partner portal names, emails, usernames, and passwords. Attackers are stealing ASP.NET machine keys, which keep working after the patch, so patching alone does not evict them. CISA's 10 Dec alert asks for patching and key rotation. JPCERT/CC published an analysis on 22 Dec of attacks using AI agents to exploit the flaw.",
       "facts": [
         [
           "CVE",
@@ -69,10 +69,10 @@
       "added": "2026-12-21"
     },
     {
-      "title": "AI-driven intrusions reach government and insurers: CISA and FBI warnings, state emergency in Maryland",
+      "title": "AI-driven intrusions spread: Ivanti's cloud, Kansas and Maryland unemployment systems, CISA and FBI warnings",
       "sev": "crit",
       "status": "Critical · AI-assisted intrusion · agencies confirm",
-      "body": "On 30 Nov CISA published an alert on agentic offensive frameworks such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, saying it has observed and responded to numerous incidents involving them in federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure. CISA says the frameworks do not change attacker techniques or the vulnerabilities they target but raise speed and scale, and it updated the alert on 8 Dec with resources and on 15 Dec with a SIGMA detection rule. The FBI's 5 Dec public service announcement lists the signs: rapid retries, bursts of API queries, accounts created within seconds, and user agents containing 'artex' that may later be spoofed. The incidents are now public. The UK Department for Work and Pensions detected an attack on 26 Nov that the Prime Minister and the department described as deliberate and enabled by AI tools; public-facing services were taken offline and DWP says it has found no evidence of data loss. Maryland's governor declared a state of emergency on 11 Dec after what he called a coordinated AI-driven attack took the unemployment insurance portal offline, with press reporting unemployment systems hit in at least 17 states. Allstate said in a 15 Dec SEC filing that suspicious activity from 18 Nov, which disrupted customer service and sales, came from what it believes were AI-driven attacks. In the NemesIIS campaign below, attacker logs show ARTEX in use against US government servers. Attribution of the AI use rests on the organizations' own statements, and none has named an actor.",
+      "body": "On 30 Nov CISA published an alert on agentic offensive frameworks such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, saying it has responded to numerous incidents involving them in federal civilian agencies, state, local, tribal, and territorial governments, and critical infrastructure; the frameworks raise speed and scale without changing attacker techniques. The FBI's 5 Dec public service announcement lists the signs: rapid retries, bursts of API queries, accounts created within seconds, and user agents containing 'artex'. The incidents keep coming. Ivanti said on 23 Dec that an automated attack originating from AI tooling, including at least ARTEX, took a credential database from its commercial cloud IT service management platform, which it has suspended; Microsoft tracks the actor as Storm-3429, saw its first successful sign-in on 18 Dec, and says it used Ivanti integration secrets to reach customers' Microsoft 365 tenants and read mail. Kansas's governor declared a disaster on 21 Dec after the state said an AI agent accessed unemployment claimant data, including Social Security and banking details, for claims filed since July 2018. Maryland declared a state of emergency on 11 Dec over a coordinated AI-driven attack on its unemployment portal, the UK Department for Work and Pensions described its 26 Nov attack as enabled by AI tools, and Allstate attributed weeks of disruption from 18 Nov to AI-driven attacks. CrowdStrike and Okta tie an ARTEX campaign to about 290 organizations in nearly 60 countries; CrowdStrike calls it China-linked. Apart from the vendors' own analysis, attribution of the AI use rests on the victims' statements.",
       "facts": [
         [
           "CISA alert",
@@ -80,23 +80,23 @@
         ],
         [
           "FBI PSA",
-          "5 Dec · SI-enabled attacks since at least Oct"
+          "5 Dec"
         ],
         [
-          "UK DWP",
-          "detected 26 Nov · AI-enabled per PM"
+          "Ivanti cloud ITSM",
+          "suspended 21 Dec · Storm-3429 (Microsoft)"
+        ],
+        [
+          "Kansas",
+          "disaster declaration 21 Dec"
         ],
         [
           "Maryland",
           "state of emergency 11 Dec"
-        ],
-        [
-          "Allstate 8-K",
-          "15 Dec · activity from 18 Nov"
         ]
       ],
-      "action": "Plan for intrusion speed measured in hours: alert on bursts of API queries, accounts created within seconds, and the 'artex' user agent, load the CISA SIGMA rule, cut internet exposure of public portals and appliances, and rehearse taking a public service offline quickly without losing the evidence.",
-      "added": "2026-12-21"
+      "action": "Plan for intrusions measured in hours: rotate every secret a SaaS vendor holds for your tenant when it reports a breach, alert on bursts of API queries, new service principal sign-ins, and the 'artex' user agent, load the CISA SIGMA rule, and rehearse taking a public portal offline without losing evidence.",
+      "added": "2026-12-28"
     },
     {
       "title": "Post-quantum: AI-found lattice research prompts NSA, NCSC, and NIST statements, with no practical attack",
@@ -129,7 +129,7 @@
     {
       "product": "Microsoft Exchange Server · December Patch Tuesday (8 Dec)",
       "cve": "CVE-2026-145693",
-      "allows": "Stored cross-site scripting in Outlook on the web (CVSS 9.3), exploited as a zero-day: a crafted email runs attacker script in the reader's session. As of 20 Dec no permanent patch had shipped and the December Exchange SE update does not fix it, so mitigation still runs through the Exchange Emergency Mitigation Service or the EOMT tool; Exchange 2016 and 2019 will get no fix. CISA ordered federal agencies to mitigate by 10 Dec.",
+      "allows": "Stored cross-site scripting in Outlook on the web (CVSS 9.3), exploited as a zero-day: a crafted email runs attacker script in the reader's session. As of 28 Dec no permanent patch had been found and the December Exchange SE update does not fix it, so mitigation still runs through the Exchange Emergency Mitigation Service or the EOMT tool; Exchange 2016 and 2019 will get no fix. CISA ordered federal agencies to mitigate by 10 Dec.",
       "sev": "crit",
       "status": "Exploited · zero-day",
       "note": "KEV 7 Dec · due 10 Dec · mitigation",
@@ -155,6 +155,46 @@
       "allows": "Heap overflow in the VPN web server (CVSS 10.0) that lets an unauthenticated attacker run code as root or crash the device with crafted HTTP requests, on devices with SSL VPN or IKEv2 remote access with client services enabled. Cisco learned of exploitation in November; the fix had shipped quietly in a September hardening release without an advisory. No actor or victims have been named. Censys counted about 88,000 hosts exposing the VPN web server. Published fixed-version tables differ between outlets, so use Cisco's Software Checker. Four more SSL VPN flaws, not reported exploited, were published alongside.",
       "note": "KEV 16 Dec · due 19 Dec · advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
       "added": "2026-12-21"
+    },
+    {
+      "product": "ServiceNow AI Platform",
+      "cve": "CVE-2026-138442",
+      "sev": "crit",
+      "status": "Exploited",
+      "when": "2026-12-22",
+      "allows": "Unsafe reflection (CVSS 10.0 in NVD, 9.3 under CVSS 4.0) that lets an unauthenticated attacker escape the script sandbox and run code on the instance. ServiceNow says it detected limited exploitation before remediation and has notified affected customers; it has not said when attacks began or named victims. Fixed in advisory KB3241765 (17 Dec): ServiceNow patched hosted instances, while self-hosted and partner-managed instances must apply the Zurich, Australia, or Brazil patch builds themselves.",
+      "note": "KEV 22 Dec · due 25 Dec · KB3241765",
+      "added": "2026-12-28"
+    },
+    {
+      "product": "Six Apart Movable Type (and PowerCMS)",
+      "cve": "CVE-2026-125615 · CVE-2026-144980 · CVE-2026-139968",
+      "sev": "crit",
+      "status": "Exploited",
+      "when": "2026-12-23",
+      "allows": "An unauthenticated OS command injection in the install wizard mt-wizard.cgi (CVSS 9.8, fixed 1 Dec in 9.3.2, 9.0.12, and 8.8.8) and an information leak in the Data API (fixed 22 Dec in 9.3.3, 9.0.13, and 8.8.9) were added to KEV on 23 Dec. On 24 Dec Six Apart reportedly confirmed exploitation of a third flaw, CVE-2026-139968, unauthenticated Perl code injection (CVSS 9.8) fixed in the same 22 Dec releases and not yet in KEV. Sites that patched on 1 Dec must update again; deleting mt-wizard.cgi and restricting mt-data-api.cgi are interim steps.",
+      "note": "KEV 23 Dec · due 26 Dec · fixed in 9.3.3, 9.0.13, 8.8.9",
+      "added": "2026-12-28"
+    },
+    {
+      "product": "Quantum CatDV Server",
+      "cve": "CVE-2026-156441 · CVE-2026-156442",
+      "sev": "crit",
+      "status": "Exploited · zero-day",
+      "when": "2026-12-23",
+      "allows": "Missing authentication that lets an unauthenticated attacker create accounts, including administrators (CVSS 9.1), and an SQL injection open to high-privilege users (CVSS 8.1 in NVD, 7.7 from MITRE). Quantum confirmed an incident at one customer on 10.8.0 where attackers created admin accounts and used the reporting feature to write files to the server, with no confirmed data deletion. Fixed in 10.8.1; Quantum advises taking servers offline until patched.",
+      "note": "KEV 23 Dec · due 26 Dec · fixed in 10.8.1",
+      "added": "2026-12-28"
+    },
+    {
+      "product": "Apple iOS and iPadOS (MobileBackup)",
+      "cve": "CVE-2026-145459",
+      "sev": "high",
+      "status": "Exploited · zero-day",
+      "when": "2026-12-21",
+      "allows": "Processing a malicious SQLite database during backup may lead to code execution (CVSS 7.0). Apple says it may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions before iOS 27.3, and credits researchers at OpenAI and Citizen Lab, whose involvement usually points to targeted spyware, though Apple named no actor. Fixed in iOS and iPadOS 27.3.1 on 21 Dec. Whether older branches received this fix was not confirmed.",
+      "note": "KEV 22 Dec · due 25 Dec · fixed in 27.3.1",
+      "added": "2026-12-28"
     },
     {
       "product": "Fortinet FortiWeb",
@@ -227,16 +267,6 @@
       "added": "2026-12-14"
     },
     {
-      "product": "Palo Alto Networks PAN-OS (SAML authentication)",
-      "cve": "CVE-2026-0342",
-      "allows": "SAML signature validation flaw that allows denial of service or unauthorized internal requests, and repeated attempts can push the firewall into maintenance mode. Applies only where a SAML authentication profile is active. Advisory published 9 Dec.",
-      "sev": "high",
-      "status": "Exploited",
-      "note": "KEV 10 Dec · due 24 Dec · patched",
-      "when": "2026-12-10",
-      "added": "2026-12-14"
-    },
-    {
       "product": "Veeam Service Provider Console",
       "cve": "CVE-2026-58072 · CVE-2026-58073",
       "sev": "crit",
@@ -248,43 +278,13 @@
     },
     {
       "product": "Mitel MiCollab and MiVoice Business",
-      "cve": "CVE-2026-146888 · CVE-2026-146868 · CVE-2026-155111 · CVE-2026-155112 and nine more",
+      "cve": "CVE-2026-146888 · CVE-2026-146868 · CVE-2026-155111 · CVE-2026-155112 and four more",
       "sev": "high",
       "status": "Exploited",
-      "allows": "CISA added eight more MiCollab and MiVoice Business flaws on 18 Dec after Mitel confirmed exploitation in a 17 Dec revision of advisory MISA-2026-0015 (first issued 2 Dec). They include unauthenticated command injection in Audio, Web and Video conferencing that needs a known conference ID (CVSS 9.0), authenticated file upload to code execution (9.9), hard-coded credentials, and SQL injection. Fixed in MiCollab 10.3 HF1 (10.3.0.105) and MiVoice Business SVI R2.1.0.9-6. The five flaws added on 25 Nov are covered by Mitel advisory MISA-2026-0012. Three unauthenticated NuPoint flaws rated 9.8 to 10.0 in the same advisory are not reported exploited.",
-      "note": "KEV 25 Nov (five) and 18 Dec (eight, due 21 Dec)",
+      "allows": "CISA added eight more MiCollab and MiVoice Business flaws on 18 Dec after Mitel confirmed exploitation in a 17 Dec revision of advisory MISA-2026-0015 (first issued 2 Dec). They include unauthenticated command injection in Audio, Web and Video conferencing that needs a known conference ID (CVSS 9.0), authenticated file upload to code execution (9.9), hard-coded credentials, and SQL injection. Fixed in MiCollab 10.3 HF1 (10.3.0.105) and MiVoice Business SVI R2.1.0.9-6. Five earlier MiCollab flaws, added on 25 Nov, are covered by advisory MISA-2026-0012. Three unauthenticated NuPoint flaws rated 9.8 to 10.0 in the same advisory are not reported exploited.",
+      "note": "KEV 18 Dec · due 21 Dec · patched",
       "when": "2026-12-18",
       "added": "2026-12-21"
-    },
-    {
-      "product": "Drupal Core",
-      "cve": "CVE-2026-132165 · CVE-2026-136716 · CVE-2026-154269",
-      "sev": "crit",
-      "status": "Exploited",
-      "allows": "Three exploited core flaws in a month. The installer flaw in SA-CORE-2026-017 (18 Nov) lets a remote attacker under certain conditions call install.php to reinstall the site and run code, fixed in 10.6.22, 11.3.22, and 11.4.13; a second core flaw followed on 27 Nov. On 16 Dec Drupal published SA-CORE-2026-020, an unauthenticated access bypass in the JSON:API module that exposes restricted fields, which the security team says is exploited. It is fixed in 12.0.1, 11.5.1, 11.4.15, and 10.6.24, with no fix for 11.3 and earlier, and sites without JSON:API are not affected.",
-      "note": "KEV 24 Nov, 27 Nov, and 17 Dec (due 20 Dec)",
-      "when": "2026-12-16",
-      "added": "2026-11-30"
-    },
-    {
-      "product": "Acronis Backup plugin for cPanel & WHM and Plesk",
-      "cve": "CVE-2026-87887 · CVE-2026-152070 · CVE-2026-152079",
-      "sev": "high",
-      "status": "Exploited",
-      "when": "2026-12-18",
-      "allows": "Incorrect authorization (CVSS 7.5) that lets an unauthenticated remote attacker view sensitive information, exploited in limited, targeted attacks against cPanel & WHM deployments and fixed in the cPanel plugin 1.9.3 HF4 and the Plesk extension 1.8.12 (advisory SEC-12645). On 18 Dec CISA added two more exploited flaws in the cPanel plugin, local privilege escalations through log collection and command injection (CVSS 8.8 each, advisories SEC-12765 and SEC-12778), fixed in build 1.9.3.1039.",
-      "note": "KEV 3 Dec and 18 Dec (due 1 Jan)",
-      "added": "2026-12-07"
-    },
-    {
-      "product": "Microsoft Azure API Management (Classic tiers)",
-      "cve": "CVE-2026-139934",
-      "sev": "crit",
-      "status": "Exploited",
-      "when": "2026-12-04",
-      "allows": "Incorrect authorization (CVSS 9.8, disclosed by Microsoft on 3 Dec) that, per secondary summaries, lets an unauthenticated attacker send crafted network requests and perform administrative operations on an APIM instance, including secrets management. Reports say the Classic tiers are affected, the v2 and consumption tiers are not, and there is no downloadable patch, so the advice is to rotate credentials and secrets stored in APIM and the Key Vault secrets it references. An earlier APIM flaw fixed in November was reported tied to attacks on energy companies; whether it is the same CVE was not confirmed. Check Microsoft's MSRC entry.",
-      "note": "KEV 4 Dec · due 7 Dec",
-      "added": "2026-12-07"
     }
   ],
   "supply": [
@@ -300,6 +300,24 @@
       "when": "2026-12-14",
       "text": "On 14 Dec an attacker used two Redis engineers' GitHub accounts to push secret-dumping GitHub Actions workflows to nine Redis repositories in about 15 minutes, and two of the workflows reached for the build system that holds the Linux package-signing key. Redis confirmed the attack on 16 Dec: credentials in its internal repositories were exposed, and with a compromised access key the attacker separately retrieved backup data from 26 entry-level customer databases. Redis disabled Actions across 208 repositories, revoked tokens, and replaced the GitHub App keys used for some module releases. It says it has found no tampered packages or container images and advises keeping signature verification on rather than rolling back. Whether the package-signing key itself was exposed was still open in early reporting. A similar attack used two HashiCorp bot accounts on 5 Dec, per one report, and no link has been established.",
       "added": "2026-12-21"
+    },
+    {
+      "label": "Ivanti cloud IT service management credentials, from 17 Dec",
+      "when": "2026-12-23",
+      "text": "Ivanti recorded suspicious activity in one cloud ITSM environment on 17 Dec and in more of them from 20 Dec, suspended the commercial cloud platform, and on 23 Dec said a credential database had been taken in an automated attack using AI tooling including ARTEX, with no zero-day believed involved. The database held the secrets customers had given Ivanti to connect the platform to their email, sign-in systems, and business applications, and Ivanti says hundreds of customers reported attempts to use them. Microsoft, tracking the actor as Storm-3429, says it used the integration secrets to sign in to customers' Entra ID tenants, ran Microsoft Graph reconnaissance, searched mailboxes, and in some tenants took Azure storage keys. Ivanti listed 13 environments in major outage on 23 Dec with no restoration date. Customers should treat every credential they shared with the platform as compromised.",
+      "added": "2026-12-28"
+    },
+    {
+      "label": "pymilvus 3.0.6 on PyPI, 22 Dec",
+      "when": "2026-12-22",
+      "text": "A malicious pymilvus 3.0.6 was published on 22 Dec through the project's own GitHub Actions release workflow and PyPI trusted publishing, after a single malicious commit by an automation account. It was live for about 30 minutes and carried a credential stealer that ran on import and targeted cloud, source control, and AI tool credentials; researchers say a coding bug stopped it sending anything. The safe version is 3.0.5. Reports differ on which account made the commit. Trusted publishing proved where the package was built, not that the code was safe.",
+      "added": "2026-12-28"
+    },
+    {
+      "label": "Yodeck digital signage cloud, 19 Dec",
+      "when": "2026-12-19",
+      "text": "Attackers gained access to Yodeck's cloud infrastructure on 19 Dec and pushed in-browser cryptocurrency mining code to customers' signage screens. Customer names, emails, phone numbers, billing and shipping addresses, and device locations were exposed. Yodeck restored its dashboard on 22 Dec from a 19 Dec backup and has not given a customer count.",
+      "added": "2026-12-28"
     }
   ],
   "breaches": [
@@ -332,7 +350,7 @@
       "scale": "About 5M customers and 335,000 current and former employees (company figures)",
       "records": 5335000,
       "when": "2026-12-08",
-      "cause": "Announced 8 Dec after detection on Friday 4 Dec. The company says customer data is limited to names, addresses, and email addresses, while employee records include phone numbers, birth dates, and salary details. iTnews reports the chief executive said the attackers reached two pre-production test environments, one for API testing and one for payroll remediation, and not core production systems. Services were not affected. The records figure adds the company's approximate customer and staff counts, which may change.",
+      "cause": "Announced 8 Dec after detection on Friday 4 Dec. The company says customer data is limited to names, addresses, and email addresses, while employee records include phone numbers, birth dates, and salary details. iTnews reports the chief executive said the attackers reached two pre-production test environments, one for API testing and one for payroll remediation, and not core production systems. Services were not affected. The records figure adds the company's approximate customer and staff counts, which may change. A 23 Dec customer notice reportedly says the stolen data has been offered for sale online.",
       "added": "2026-12-14"
     },
     {
@@ -350,6 +368,22 @@
       "when": "2026-12-10",
       "cause": "The intrusion dates to September. A 9 Dec letter from the ranking member of the House Judiciary Committee says the FBI told Congress that personal information of at least 100,000 people was compromised and that the total will likely be higher, and that the FBI traced it to a contractor-managed platform that had not been updated, not the zero-day ShinyHunters claimed. The count comes from the letter, not an FBI statement.",
       "added": "2026-12-21"
+    },
+    {
+      "org": "Konami (Konami Style online store)",
+      "scale": "Up to about 2.24M registered customers, plus up to about 6M delivery records",
+      "records": null,
+      "when": "2026-12-17",
+      "cause": "Konami said an intrusion on 16 Dec may have exposed customers who registered from July 2003 to the day of the attack: names, dates of birth, phone numbers, addresses, email addresses, login IDs, and purchase history, but not passwords or card data. Up to about 6 million delivery records may also be affected, and Konami says the two groups overlap. The figures are upper bounds, so no record count is used. The cause has not been disclosed.",
+      "added": "2026-12-28"
+    },
+    {
+      "org": "KFC Japan (third-party analytics provider)",
+      "scale": "Up to 17.45M member records under review",
+      "records": null,
+      "when": "2026-12-23",
+      "cause": "KFC Japan said on 23 Dec that a breach detected on 18 Dec at a third-party cloud analytics service may have exposed member numbers, names, phone numbers, and dates of birth. The 17.45 million figure is the size of the data under review, not a count of affected people, and reports differ on whether email addresses were included.",
+      "added": "2026-12-28"
     },
     {
       "org": "Nestlé",
@@ -392,20 +426,20 @@
       "added": "2026-12-21"
     },
     {
-      "org": "Principal Financial Group",
-      "scale": "Not disclosed",
+      "org": "World Wide Web Consortium (W3C)",
+      "scale": "Account password hashes and staff mailboxes; count not disclosed",
       "records": null,
-      "when": "2026-12-11",
-      "cause": "In an 8-K filed 11 Dec, Principal said it identified suspicious activity in its technology environment on 2 Dec and took systems offline, with a 401(k) plan blackout from 3 to 15 Dec. The company says it does not believe the incident is material, and the filing gives no data count.",
-      "added": "2026-12-21"
+      "when": "2026-12-21",
+      "cause": "W3C said an attacker broke in through its public HTML validator, using a critical flaw in the open-source Nu HTML Checker (GHSA-h42g-x9f9-rgvr, CVSS 9.8, fixed in 26.12.22), and moved through internal systems for 32 hours using SSH keys and passwords found on the way. The attacker copied the directory of hashed account passwords and read or copied several staff and board mailboxes. W3C reset every account password. Anyone running the checker as a web service should upgrade and check for compromise.",
+      "added": "2026-12-28"
     },
     {
-      "org": "Maritz Holdings (Southern California Edison pre-owned EV rebate program)",
-      "scale": "Not disclosed; California filing implies more than 500 residents",
+      "org": "Voya Financial (advisor portals)",
+      "scale": "A significant number of financial advisors; no count given",
       "records": null,
-      "when": "2026-12-04",
-      "cause": "Maritz learned on 20 Oct that a third party had accessed its rebate application system, with access said to run 5 to 12 Oct. Notices were filed with the California Attorney General on 4 Dec, and the copy reviewed gives no count and leaves the data fields blank. Sourcing is law-firm and aggregator pages, not the filing itself.",
-      "added": "2026-12-14"
+      "when": "2026-12-21",
+      "cause": "In an 8-K filed 21 Dec, Voya said it identified on 29 Oct unauthorized access to two online portals and that personal information of a significant number of financial advisors was obtained. Voya says it does not consider the incident material.",
+      "added": "2026-12-28"
     }
   ],
   "unverified": [
@@ -426,12 +460,20 @@
       "why": "Vortex and RedWire leak-site claims. Ochsner confirms only an incident in its Microsoft environment involving employee accounts."
     },
     {
-      "item": "Vanderbilt University and Michigan State University",
-      "why": "BYOD ransomware group claims, including 1.3 million MSU records. Vanderbilt has not confirmed data theft and no MSU confirmation found."
-    },
-    {
       "item": "Nestlé group claims",
       "why": "Emperador claims 51 GB and an US$80 million demand, The CABAL claims 987,400 Entra ID records. Nestlé names neither group."
+    },
+    {
+      "item": "Guitar Center card breach (about 4.37M)",
+      "why": "Count attributed to an Oregon filing in press summaries; the filing was not checked, and one tracker shows 128,000."
+    },
+    {
+      "item": "Vagaro breach (16.9M)",
+      "why": "Single class-action site citing a Delaware filing. Vagaro's own notice gives no total."
+    },
+    {
+      "item": "Orlando Health data theft",
+      "why": "Vortex leak-site listing only. Orlando Health has described a cyber event disrupting systems from 21 Dec, not data theft."
     }
   ],
   "other": [
@@ -460,23 +502,29 @@
       "added": "2026-12-21"
     },
     {
-      "label": "Ransomware negotiator indicted for defrauding victims, 25 Nov",
-      "when": "2026-11-25",
-      "text": "A federal grand jury in Rhode Island indicted Juan Ricardo Palacio Escobar, a Colombian national who co-founded a Florida data recovery company, for defrauding ransomware victims. The indictment alleges the company claimed it never paid or negotiated with ransomware actors and could decrypt data with its own technology, while it secretly paid the attackers and billed customers more. In an FBI undercover operation in June 2026 it allegedly paid about US$6,000 in Bitcoin and charged the undercover company about US$13,260. He was arrested in Las Vegas on 22 Oct and released pretrial on 20 Nov under conditions set by the court. The allegations have not been proven in court.",
-      "added": "2026-11-30"
+      "label": "ShinyHunters and BreachForums founders indicted, 21 Dec",
+      "when": "2026-12-21",
+      "text": "The Justice Department unsealed an indictment in Seattle on 21 Dec against two French nationals, aged 23 and 27, described as ShinyHunters members and founders of the BreachForums marketplace. Prosecutors allege intrusions at more than 60 companies in 2020 and 2021, extortion of at least 30 victims from July 2023 to June 2025 with more than US$6.9 million received, and the sale of a 70 million record customer database in January 2024. Both are in French custody. The case covers the group's earlier activity, not the 2026 FBI breach. The allegations have not been proven in court.",
+      "added": "2026-12-28"
+    },
+    {
+      "label": "Coinbase deposit processing bug exploited, 25 Dec",
+      "when": "2026-12-25",
+      "text": "Coinbase confirmed on 25 Dec that attackers exploited a bug in how it processes deposits to take corporate funds, and says customer funds were not affected and the bug is fixed. Coinbase has not given an amount; blockchain trackers estimate about US$80 million to more than US$86 million in outflows, and Coinbase has not confirmed that all of them are linked. About US$604,000 was reportedly frozen at another exchange.",
+      "added": "2026-12-28"
     }
   ],
   "todo": [
     "NemesIIS: patch .NET Framework and IIS, rotate ASP.NET machine keys and web.config secrets on every server exposed before patching, and hunt for webshells and new accounts.",
-    "Cisco ASA and FTD: if SSL VPN or IKEv2 remote access is enabled, upgrade using Cisco's Software Checker for advisory cisco-sa-asaftd-vpn-rce-r4rHZ4QV and review VPN logs back to November.",
-    "FortiWeb: upgrade to 8.0.6, 7.6.10, 7.4.14, or 7.2.13, keep the GUI off the internet, and delete unknown admin accounts.",
-    "vCenter: install 9.1.2, 9.0.2.0300, or 8.0 U3m, look for new SSO administrators, and rotate the STS signing certificate if exposure is suspected.",
-    "SAP NetWeaver with SAML SSO: confirm Note 3849308 is applied and review logins for SAP* and DDIC.",
-    "Barracuda ESG: confirm build 9.4.0.033 or patch BNSF-40690 is installed; Veeam Service Provider Console: confirm 9.3.0.35057.",
-    "Exchange: keep the Emergency Mitigation Service running until a permanent fix for CVE-2026-145693 ships, and plan the move off Exchange 2016 and 2019.",
-    "Also in KEV this week: ONLYOFFICE Workspace (fixed in 12.9.0), PingAM self-service registration (disable it in the top-level realm until patched), the Vite dev server (never expose it to a network), Claris FileMaker Server, and the Mitel MiCollab flaws due today.",
-    "Redis users: keep package signature verification on and follow Redis's guidance; rotate any secrets your own CI exposed to third-party Actions.",
-    "Federal agencies: KEV deadlines now come from BOD 26-04, whose remediation timelines took effect 180 days after its 10 Jun issuance; check due dates against the new risk-based tables."
+    "Ivanti cloud ITSM customers: rotate every credential and client secret shared with the platform, review Entra ID sign-ins by Ivanti service principals since 17 Dec, and check mailbox access logs.",
+    "ServiceNow self-hosted or partner-managed instances: apply the patch builds in KB3241765 now.",
+    "Movable Type: update to 9.3.3, 9.0.13, or 8.8.9 even if you patched on 1 Dec, and delete mt-wizard.cgi.",
+    "Quantum CatDV: take servers offline until 10.8.1 is installed and remove unknown admin accounts; PaperCut NG/MF: block internet access and install 26.0.8 or 25.0.15 when released.",
+    "Update iPhones and iPads to 27.3.1.",
+    "Cisco ASA and FTD with SSL VPN or IKEv2 remote access, FortiWeb, vCenter, SAP NetWeaver with SAML SSO, and Barracuda ESG: confirm last week's fixes are installed and look for planted admin accounts.",
+    "Exchange: keep the Emergency Mitigation Service running until a permanent fix for CVE-2026-145693 ships.",
+    "Pin Python dependencies and verify hashes; if pymilvus 3.0.6 was installed, rotate the credentials on that machine.",
+    "Still in KEV from earlier this month: PAN-OS SAML (CVE-2026-0342), Drupal JSON:API (SA-CORE-2026-020), Acronis Backup for cPanel (build 1.9.3.1039), and Azure API Management Classic tiers (rotate secrets)."
   ],
   "sources": [
     {
@@ -488,44 +536,12 @@
       "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research"
     },
     {
-      "title": "NCSC: advises urgent action on migration to post-quantum cryptography, 2 Dec",
-      "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography"
-    },
-    {
       "title": "CSO Online: NSA urges immediate post-quantum shift after AI labs report cryptography breakthroughs",
       "url": "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html"
     },
     {
       "title": "IBM Research: what Anthropic's new research means for the security of post-quantum cryptography",
       "url": "https://research.ibm.com/blog/anthropic-pqc-security"
-    },
-    {
-      "title": "CERT-EU 2026-024: Microsoft December updates",
-      "url": "https://cert.europa.eu/publications/security-advisories/2026-024/"
-    },
-    {
-      "title": "CERT-EU 2026-025: F5 BIG-IP APM",
-      "url": "https://cert.europa.eu/publications/security-advisories/2026-025/"
-    },
-    {
-      "title": "CERT-EU 2026-026: Cisco Secure Email Gateway",
-      "url": "https://cert.europa.eu/publications/security-advisories/2026-026/"
-    },
-    {
-      "title": "NCSC: active exploitation affecting .NET Framework ASP.NET",
-      "url": "https://www.ncsc.gov.uk/news/active-exploitation-of-vulnerability-affecting-microsoft-net-framework-aspnet"
-    },
-    {
-      "title": "BleepingComputer: CISA orders feds to mitigate exploited Exchange flaw",
-      "url": "https://bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday"
-    },
-    {
-      "title": "BleepingComputer: Fortinet FortiManager flaw exploited",
-      "url": "https://bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks"
-    },
-    {
-      "title": "BleepingComputer: PAN-OS flaw actively targeted",
-      "url": "https://bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks"
     },
     {
       "title": "BleepingComputer: TeamCity flaw exploited to hijack build agents",
@@ -544,32 +560,12 @@
       "url": "https://bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data"
     },
     {
-      "title": "Sophos: Microsoft Azure API Management CVE-2026-139934",
-      "url": "https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m919khyb15rw9ggf9f8hfdx2"
-    },
-    {
-      "title": "BleepingComputer: Acronis warns of new backup plugin flaw exploited in attacks",
-      "url": "https://bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks"
-    },
-    {
-      "title": "Justice Department: Colombian national indicted in scheme to defraud ransomware victims",
-      "url": "https://www.justice.gov/opa/pr/colombian-national-indicted-scheme-defraud-victims-ransomware-attacks"
-    },
-    {
-      "title": "California Attorney General: data security breach list",
-      "url": "https://oag.ca.gov/privacy/databreach/list"
-    },
-    {
       "title": "CISA: Defending against malicious use of agentic offensive frameworks, 30 Nov",
       "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
     },
     {
       "title": "CISA: critical vulnerabilities impacting ASP.NET and .NET Framework require immediate patching",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching"
-    },
-    {
-      "title": "CISA: adds 22 known exploited vulnerabilities to catalog, 16 Dec",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
     },
     {
       "title": "BleepingComputer: US Justice Department confirms cyberattack amid AI hacking wave",
@@ -596,22 +592,6 @@
       "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
     },
     {
-      "title": "Help Net Security: exploiting the SAP NetWeaver SAML vulnerability CVE-2026-120017",
-      "url": "https://helpnetsecurity.com/2026/12/16/exploiting-cve-2026-120017-sap-netweaver-saml-vulnerability"
-    },
-    {
-      "title": "Help Net Security: Barracuda ESG flaw exploited",
-      "url": "https://helpnetsecurity.com/2026/12/18/barracuda-esg-flaw-exploited-cve-2026-151754"
-    },
-    {
-      "title": "The Hacker News: Drupal warns of actively exploited core flaw",
-      "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html"
-    },
-    {
-      "title": "Canadian Centre for Cyber Security: Mitel security advisory AV26-1227",
-      "url": "https://www.cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1227"
-    },
-    {
       "title": "BleepingComputer: Quest Diagnostics breach exposes health data of 2.45 million patients",
       "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/"
     },
@@ -636,10 +616,6 @@
       "url": "https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/"
     },
     {
-      "title": "SEC: Principal Financial Group Form 8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1126328/000110465926137427/tm2631884d1_8k.htm"
-    },
-    {
       "title": "The Hacker News: two Redis engineers' GitHub accounts hijacked",
       "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
     },
@@ -658,6 +634,78 @@
     {
       "title": "SecurityWeek: Microsoft security scan triggered major Azure outage",
       "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/"
+    },
+    {
+      "title": "CISA: adds two known exploited vulnerabilities to catalog, 22 Dec",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "CISA: adds four known exploited vulnerabilities to catalog, 23 Dec",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "title": "The Hacker News: critical ServiceNow AI Platform bug exploited",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+    },
+    {
+      "title": "The Hacker News: Apple patches iPhone zero-day",
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+    },
+    {
+      "title": "The Hacker News: hackers exploit two Quantum CatDV zero-days",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+    },
+    {
+      "title": "JPCERT/CC: Movable Type vulnerabilities alert",
+      "url": "https://www.jpcert.or.jp/english/at/2026/at260042.html"
+    },
+    {
+      "title": "The Hacker News: PaperCut warns of AI-generated attacks",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+    },
+    {
+      "title": "Help Net Security: AI-driven attack forces Ivanti to shut down its cloud ITSM platform",
+      "url": "https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/"
+    },
+    {
+      "title": "Microsoft Security: Storm-3429 targets Ivanti integration credentials",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+    },
+    {
+      "title": "KCUR: Kansas declares state of emergency over unemployment system cyberattack",
+      "url": "https://www.kcur.org/2026-12-21/gov-kelly-declares-state-of-emergency-in-response-to-kansas-unemployment-system-cyberattack"
+    },
+    {
+      "title": "The Hacker News: hackers abuse pymilvus release pipeline",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+    },
+    {
+      "title": "Help Net Security: Yodeck breach",
+      "url": "https://www.helpnetsecurity.com/2026/12/22/yodeck-breach-customer-data-exposed/"
+    },
+    {
+      "title": "Help Net Security: Konami data breach",
+      "url": "https://www.helpnetsecurity.com/2026/12/21/konami-data-breach-2-24-million-accounts/"
+    },
+    {
+      "title": "BleepingComputer: KFC Japan warns of data breach",
+      "url": "https://bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers"
+    },
+    {
+      "title": "The Hacker News: hacker breaches W3C via critical HTML validator flaw",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+    },
+    {
+      "title": "SEC: Voya Financial Form 8-K, 21 Dec",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001535929/000153592926000202/voya-20261221.htm"
+    },
+    {
+      "title": "Justice Department: two ShinyHunters members and BreachForums founders indicted",
+      "url": "https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted"
+    },
+    {
+      "title": "BleepingComputer: Coinbase confirms Christmas Day exploit",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
     }
   ],
   "outages": [
@@ -671,138 +719,87 @@
     }
   ],
   "changes": {
-    "since": "14 Dec 2026",
-    "run": "21 Dec 2026",
+    "since": "21 Dec 2026",
+    "run": "28 Dec 2026",
     "added": [
       {
-        "cat": "top",
-        "name": "NemesIIS exploited at scale"
-      },
-      {
-        "cat": "top",
-        "name": "AI-driven intrusions reach government and insurers"
+        "cat": "vulns",
+        "name": "ServiceNow AI Platform"
       },
       {
         "cat": "vulns",
-        "name": "Cisco Secure Firewall ASA and FTD (remote-access VPN)"
+        "name": "Six Apart Movable Type (and PowerCMS)"
       },
       {
         "cat": "vulns",
-        "name": "Fortinet FortiWeb"
+        "name": "Quantum CatDV Server"
       },
       {
         "cat": "vulns",
-        "name": "VMware vCenter Server (second directory service flaw)"
-      },
-      {
-        "cat": "vulns",
-        "name": "SAP NetWeaver AS ABAP (SAML single sign-on)"
-      },
-      {
-        "cat": "vulns",
-        "name": "Barracuda Email Security Gateway"
-      },
-      {
-        "cat": "vulns",
-        "name": "Veeam Service Provider Console"
+        "name": "Apple iOS and iPadOS (MobileBackup)"
       },
       {
         "cat": "supply",
-        "name": "Redis build and release systems, 14 Dec"
+        "name": "Ivanti cloud IT service management credentials, from 17 Dec"
+      },
+      {
+        "cat": "supply",
+        "name": "pymilvus 3.0.6 on PyPI, 22 Dec"
+      },
+      {
+        "cat": "supply",
+        "name": "Yodeck digital signage cloud, 19 Dec"
       },
       {
         "cat": "breaches",
-        "name": "Quest Diagnostics"
+        "name": "Konami (Konami Style online store)"
       },
       {
         "cat": "breaches",
-        "name": "Deloitte (US payroll data)"
+        "name": "KFC Japan (third-party analytics provider)"
       },
       {
         "cat": "breaches",
-        "name": "Ryanair, through payment provider APEXX"
+        "name": "World Wide Web Consortium (W3C)"
       },
       {
         "cat": "breaches",
-        "name": "FBI (ShinyHunters, September intrusion)"
-      },
-      {
-        "cat": "breaches",
-        "name": "Redsys (Spanish card payment gateway)"
-      },
-      {
-        "cat": "breaches",
-        "name": "US Department of Justice (legacy notification system)"
-      },
-      {
-        "cat": "breaches",
-        "name": "Trend Micro (partner portal)"
-      },
-      {
-        "cat": "breaches",
-        "name": "Principal Financial Group"
+        "name": "Voya Financial (advisor portals)"
       },
       {
         "cat": "other",
-        "name": "Orlen and Tauron, Poland, 17 Dec"
+        "name": "ShinyHunters and BreachForums founders indicted, 21 Dec"
       },
       {
         "cat": "other",
-        "name": "Czech Interior Ministry network shutdown, 10 Dec"
-      },
-      {
-        "cat": "other",
-        "name": "Allstate attributes weeks of outages to AI-driven attacks, 15 Dec"
-      },
-      {
-        "cat": "other",
-        "name": "Russian national sentenced for oil and gas attacks, 17 Dec"
-      },
-      {
-        "cat": "outages",
-        "name": "Microsoft Azure Storage, 13 to 14 Dec"
+        "name": "Coinbase deposit processing bug exploited, 25 Dec"
       }
     ],
     "updated": [
       {
-        "cat": "vulns",
-        "name": "Microsoft Exchange Server · December Patch Tuesday (8 Dec)",
-        "what": "still no permanent patch as of 20 Dec; mitigation only"
+        "cat": "top",
+        "name": "AI-driven intrusions spread",
+        "what": "Ivanti cloud ITSM attack (Storm-3429) and Kansas disaster declaration added"
+      },
+      {
+        "cat": "top",
+        "name": "NemesIIS exploited at scale",
+        "what": "later Huntress figures over 3,700 servers; JPCERT/CC analysis of AI-agent exploitation, 22 Dec"
       },
       {
         "cat": "vulns",
-        "name": "Microsoft .NET Framework (ASP.NET) and IIS · \"NemesIIS\"",
-        "what": "HTTP.sys leak CVE-2026-145705 added to KEV 16 Dec; campaign scale now in the top item"
+        "name": "Microsoft Exchange Server · December Patch Tuesday (8 Dec)",
+        "what": "still no permanent patch as of 28 Dec"
       },
       {
         "cat": "vulns",
         "name": "Mitel MiCollab and MiVoice Business",
-        "what": "eight more exploited flaws added to KEV 18 Dec under MISA-2026-0015"
-      },
-      {
-        "cat": "vulns",
-        "name": "F5 BIG-IP Access Policy Manager (VDI profile) and iControl REST",
-        "what": "iControl REST flaw CVE-2026-41225 added to KEV 16 Dec"
-      },
-      {
-        "cat": "vulns",
-        "name": "Drupal Core",
-        "what": "new exploited JSON:API flaw, SA-CORE-2026-020, KEV 17 Dec"
-      },
-      {
-        "cat": "vulns",
-        "name": "Acronis Backup plugin for cPanel & WHM and Plesk",
-        "what": "two more exploited cPanel plugin flaws, KEV 18 Dec, fixed in 1.9.3.1039"
+        "what": "earlier 25 Nov batch now outside the window; row covers the 18 Dec additions"
       },
       {
         "cat": "breaches",
         "name": "Australia Post",
-        "what": "count now recorded from company figures; iTnews reports two test environments were reached"
-      },
-      {
-        "cat": "breaches",
-        "name": "Monash IVF (Australia)",
-        "what": "stolen data published online; NSW Supreme Court injunction around 13 Dec"
+        "what": "stolen data reportedly offered for sale, per a 23 Dec customer notice"
       }
     ]
   }

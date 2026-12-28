@@ -1,37 +1,10 @@
 {
- "catalogVersion": "2026.12.18",
- "dateReleased": "2026-12-18T19:46:51.5617Z",
- "totalCount": 1861,
- "fetched": "2026-12-21",
+ "catalogVersion": "2026.12.23",
+ "dateReleased": "2026-12-23T17:48:01.4745Z",
+ "totalCount": 1867,
+ "fetched": "2026-12-28",
  "keepDays": 180,
  "entries": [
-  {
-   "cveID": "CVE-2026-12569",
-   "vendorProject": "PTC",
-   "product": "Windchill and FlexPLM",
-   "vulnerabilityName": "PTC Windchill and FlexPLM Improper Input Validation Vulnerability",
-   "dateAdded": "2026-06-25",
-   "dueDate": "2026-06-28",
-   "knownRansomwareCampaignUse": "Known"
-  },
-  {
-   "cveID": "CVE-2026-20230",
-   "vendorProject": "Cisco",
-   "product": "Unified Communications Manager",
-   "vulnerabilityName": "Cisco Unified Communications Manager Server-Side Request Forgery (SSRF) Vulnerability",
-   "dateAdded": "2026-06-25",
-   "dueDate": "2026-06-28",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
-  {
-   "cveID": "CVE-2026-48558",
-   "vendorProject": "SimpleHelp",
-   "product": "SimpleHelp",
-   "vulnerabilityName": "SimpleHelp Authentication Bypass Vulnerability",
-   "dateAdded": "2026-06-29",
-   "dueDate": "2026-07-02",
-   "knownRansomwareCampaignUse": "Unknown"
-  },
   {
    "cveID": "CVE-2026-45659",
    "vendorProject": "Microsoft",
@@ -2109,6 +2082,60 @@
    "vulnerabilityName": "Mitel MiCollab Untrusted Search Path Vulnerability",
    "dateAdded": "2026-12-18",
    "dueDate": "2026-12-21",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-138442",
+   "vendorProject": "ServiceNow",
+   "product": "ServiceNow AI Platform",
+   "vulnerabilityName": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+   "dateAdded": "2026-12-22",
+   "dueDate": "2026-12-25",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-145459",
+   "vendorProject": "Apple",
+   "product": "iOS and iPadOS",
+   "vulnerabilityName": "Apple iOS and iPadOS SQL Injection Vulnerability",
+   "dateAdded": "2026-12-22",
+   "dueDate": "2026-12-25",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-125615",
+   "vendorProject": "Six Apart",
+   "product": "Movable Type",
+   "vulnerabilityName": "Six Apart Movable Type OS Command Injection Vulnerability",
+   "dateAdded": "2026-12-23",
+   "dueDate": "2026-12-26",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-144980",
+   "vendorProject": "Six Apart",
+   "product": "Movable Type",
+   "vulnerabilityName": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+   "dateAdded": "2026-12-23",
+   "dueDate": "2026-12-26",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-156441",
+   "vendorProject": "Quantum",
+   "product": "CatDV",
+   "vulnerabilityName": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+   "dateAdded": "2026-12-23",
+   "dueDate": "2026-12-26",
+   "knownRansomwareCampaignUse": "Unknown"
+  },
+  {
+   "cveID": "CVE-2026-156442",
+   "vendorProject": "Quantum",
+   "product": "CatDV",
+   "vulnerabilityName": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+   "dateAdded": "2026-12-23",
+   "dueDate": "2026-12-26",
    "knownRansomwareCampaignUse": "Unknown"
   }
  ]

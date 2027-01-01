@@ -1,0 +1,447 @@
+{
+ "month": "2026-12",
+ "label": "December 2026",
+ "period": "1 – 31 Dec 2026",
+ "issued": "1 Jan 2027",
+ "lede": "December 2026 was led by exploitation of a new critical IIS and ASP.NET flaw within a day of Patch Tuesday, an Exchange Server zero-day in Outlook on the web with no patch at disclosure, and a maximum-severity Cisco ASA and FTD flaw that Cisco knew was exploited a month before it said so. Sompo Japan reported up to 27.57 million records exposed through a survey vendor, and Europol announced an action against Akira ransomware infrastructure with one arrest.",
+ "top": [
+  {
+   "title": "NemesIIS: unauthenticated code execution in IIS and ASP.NET, attacked within a day of the 8 Dec patch",
+   "sev": "crit",
+   "status": "Critical · exploited",
+   "body": "Microsoft fixed CVE-2026-142748, nicknamed NemesIIS, in the December Patch Tuesday release on 8 Dec. Dark Reading reports a CVSS of 9.8, low complexity, affecting IIS on Windows Server 2012 through 2025, where crafted characters in an HTTP request path inject code into source that ASP.NET generates during dynamic compilation. GreyNoise saw first attempts at 7 a.m. UTC on 9 Dec, Shadowserver reported large-scale attempts with payloads dropped, and VulnCheck counted at least two million internet-facing hosts running IIS in some form. Dark Reading says it is not yet clear whether any attacks succeeded. Microsoft then shipped an out-of-band fix around 10 Dec for a second flaw found while investigating NemesIIS, CVE-2026-105519 (CVSS 8.1, path equivalence), which Microsoft rates Critical and says is exploited. It needs ASP.NET Forms authentication plus configuration-based access restrictions. BleepingComputer says to check for theft of ASP.NET machine keys, because rotating keys alone does not clean an existing compromise. Both CVEs are in CISA KEV.",
+   "facts": [
+    [
+     "CVE",
+     "CVE-2026-142748 and CVE-2026-105519"
+    ],
+    [
+     "First attempts",
+     "9 Dec 07:00 UTC (GreyNoise)"
+    ],
+    [
+     "Exposure",
+     "2 million+ IIS hosts (VulnCheck)"
+    ],
+    [
+     "KEV",
+     "9 Dec and 10 Dec"
+    ]
+   ],
+   "action": "Install the 8 Dec cumulative update and the out-of-band IIS update on every IIS server, then hunt for webshells and new files under web roots on anything internet-facing since 9 Dec, and rotate ASP.NET machine keys only after the host is confirmed clean."
+  },
+  {
+   "title": "Exchange Server zero-day in Outlook on the web: exploited, no patch at disclosure",
+   "sev": "crit",
+   "status": "Critical · exploited, mitigation only",
+   "body": "On Sunday 6 Dec, per Help Net Security's 7 Dec report, Microsoft warned that CVE-2026-145693 is being exploited. It is a cross-site scripting flaw: an unauthenticated attacker sends a crafted email, and if the user opens it in Outlook on the web, script runs in that session and can read or send mail as the user. It affects Exchange Server Subscription Edition at any update level, and Microsoft says Exchange 2016 and 2019, which are out of support, should be treated as permanently vulnerable. Exchange Online is not affected. Microsoft had no patch or release date as of the 8 Dec update and pointed to the same mitigation used for CVE-2026-42897 in May: the Exchange Emergency Mitigation service, or the EOMT script for servers that cannot use it. Proofpoint's Gregory Lesnewich is credited. The Hacker News gives a CVSS of 9.3 while Help Net Security gives none, and no source names an actor. This brief did not confirm whether a fix shipped later in December.",
+   "facts": [
+    [
+     "CVE",
+     "CVE-2026-145693"
+    ],
+    [
+     "Affected",
+     "Exchange SE; 2016 and 2019 permanently exposed"
+    ],
+    [
+     "Mitigation",
+     "Emergency Mitigation service or EOMT"
+    ],
+    [
+     "Credited",
+     "Gregory Lesnewich, Proofpoint"
+    ]
+   ],
+   "action": "Confirm the Emergency Mitigation service has applied the mitigation (or run EOMT) on every Exchange SE server, check it with the Exchange Health Checker script, plan retirement of Exchange 2016 and 2019, and install the security update the day Microsoft publishes it."
+  },
+  {
+   "title": "Cisco ASA and FTD: CVSS 10.0 VPN flaw exploited since November, disclosed 16 Dec",
+   "sev": "crit",
+   "status": "Critical · exploited",
+   "body": "Cisco published an advisory on 16 Dec for CVE-2026-131524, a flaw in the VPN web server of Secure Firewall ASA and FTD software where crafted HTTP requests with no authentication can crash the device or run code as root. Devices are affected only if IKEv2 remote access VPN or SSL VPN (webvpn) is enabled on an interface, and Secure Firewall Management Center is not. Fixed releases shipped in September 2026 as part of a hardening release, there is no workaround, and Cisco says its PSIRT learned of active exploitation in November. CISA added it to KEV on 16 Dec. Help Net Security notes Censys counts about 132,000 ASA and FTD hosts online and about 88,000 showing the VPN web server, with no way to tell which are patched. Press coverage differs on emphasis: one outlet leads with remote code execution and its URL slug says denial of service, and the advisory describes both outcomes. Attack details are not public.",
+   "facts": [
+    [
+     "CVE",
+     "CVE-2026-131524"
+    ],
+    [
+     "CVSS",
+     "10.0, no authentication"
+    ],
+    [
+     "Fixed",
+     "September 2026 releases; no workaround"
+    ],
+    [
+     "Exposure",
+     "~88,000 hosts show the VPN web server (Censys)"
+    ]
+   ],
+   "action": "Check every ASA and FTD with IKEv2 remote access or SSL VPN enabled against Cisco's Software Checker, upgrade to a fixed release, and treat unpatched internet-facing units as possibly compromised since November: review configs, new accounts and outbound connections, and rotate VPN and local credentials."
+  }
+ ],
+ "vulns": [
+  {
+   "product": "Microsoft IIS and .NET Framework (NemesIIS)",
+   "cve": "CVE-2026-142748",
+   "allows": "Unauthenticated remote code execution through crafted characters in an HTTP request path, IIS on Windows Server 2012 through 2025. CVSS 9.8 per Dark Reading. See the top item.",
+   "sev": "crit",
+   "status": "Exploited",
+   "note": "Patched 8 Dec. KEV added 9 Dec, due 12 Dec.",
+   "when": "2026-12-08"
+  },
+  {
+   "product": "Microsoft IIS (ASP.NET Forms authentication)",
+   "cve": "CVE-2026-105519",
+   "allows": "Improper path-equivalence handling: depending on configuration, bypass of access restrictions, sensitive information disclosure, denial of service or remote code execution. CVSS 8.1, remote and unauthenticated, but only where ASP.NET Forms authentication and configuration-based access restrictions are used. Microsoft says it found this one while investigating NemesIIS.",
+   "sev": "high",
+   "status": "Exploited",
+   "note": "Out-of-band update around 10 Dec. KEV added 10 Dec, due 13 Dec.",
+   "when": "2026-12-10"
+  },
+  {
+   "product": "Microsoft Exchange Server SE (Outlook on the web)",
+   "cve": "CVE-2026-145693",
+   "allows": "Stored script in a crafted email runs in the user's OWA session and can read or send mail as that user. Exchange 2016 and 2019 are out of support and exposed. CVSS 9.3 per The Hacker News; Help Net Security gives no score.",
+   "sev": "crit",
+   "status": "Exploited, no patch at disclosure",
+   "note": "Mitigation through Emergency Mitigation service or EOMT. KEV added 7 to 8 Dec, due 10 Dec.",
+   "when": "2026-12-07"
+  },
+  {
+   "product": "Fortinet FortiWeb",
+   "cve": "CVE-2026-142383",
+   "allows": "Path traversal in the GUI that bypasses authentication and runs requests as an administrator. Attackers created backdoor admin accounts, downloaded the full configuration backup (admin password hashes, directory and backup account passwords, TLS private keys) and signed in to internal web apps. Affected: 8.0.2 to 8.0.5, 7.6.5 to 7.6.9, 7.4.10 to 7.4.13, 7.2.12. Fixed in 8.0.6, 7.6.10, 7.4.14, 7.2.13.",
+   "sev": "crit",
+   "status": "Exploited",
+   "note": "Disclosed 9 Dec (FG-IR-26-280); first exploitation seen 15 Dec on a honeypot; public proofs of concept exist; it bypasses the fix for CVE-2025-64446. KEV added 16 Dec, due 19 Dec.",
+   "when": "2026-12-09"
+  },
+  {
+   "product": "Cisco Secure Firewall ASA and FTD",
+   "cve": "CVE-2026-131524",
+   "allows": "Unauthenticated crash or root code execution through the VPN web server when IKEv2 remote access or SSL VPN is enabled. CVSS 10.0. See the top item.",
+   "sev": "crit",
+   "status": "Exploited",
+   "note": "Fixed since September; advisory 16 Dec; KEV added 16 Dec, due 19 Dec.",
+   "when": "2026-12-16"
+  },
+  {
+   "product": "Palo Alto Networks PAN-OS (SAML authentication)",
+   "cve": "CVE-2026-0342",
+   "allows": "Improper validation of the cryptographic signature in a SAML response. Repeated attempts make the firewall reboot into maintenance mode, and it can also let an attacker make unauthorized requests from the firewall to internal services. CVSS 8.3, unauthenticated, only where a SAML Authentication Profile is active. PA-Series, VM-Series and Panorama are affected.",
+   "sev": "high",
+   "status": "Exploit attempts",
+   "note": "First patches 9 Dec, more hotfixes planned for 16 Dec. Palo Alto says it sees attempts against unpatched devices. KEV added 10 Dec, due 24 Dec.",
+   "when": "2026-12-10"
+  },
+  {
+   "product": "Mitel MiCollab and MiVoice Business SVI",
+   "cve": "CVE-2026-146857 · 146859 · 146868 · 146879 · 146888 · 155111 · 155112 · 155117",
+   "allows": "Eight flaws Mitel confirmed as exploited: SQL injection and command execution, file upload to code execution (CVSS 9.9), hardcoded service account credentials (6.5), unauthenticated command injection that needs an active conference identifier (9.0), and others at 7.2 to 8.8. Fixed in MiCollab 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-6.",
+   "sev": "high",
+   "status": "Exploited",
+   "note": "Mitel first warned of exploitation on 2 Dec without naming flaws and named eight on 17 Dec. KEV added 18 Dec, due 21 Dec. Separate from the five MiCollab CVEs added to KEV in November.",
+   "when": "2026-12-18"
+  },
+  {
+   "product": "VMware vCenter Server",
+   "cve": "CVE-2026-123903",
+   "allows": "Authentication bypass in the VMware Directory Service reachable over LDAP, CVSS 9.8. Hive Pro reports that on 29 Nov an unattributed actor used a public proof of concept against one internet-facing vCenter 8.0.0 appliance in Japan, created an admin account named svcmon, and took the STS SAML signing key and Kerberos master key. Fixed in 8.0 U3m, 9.0.2.0300 and 9.1.2, and VCF 5.x at 5.2.5.",
+   "sev": "crit",
+   "status": "Exploited",
+   "note": "Disclosed in November, before this period; listed here for the 15 Dec KEV addition (due 18 Dec) and Hive Pro's 10 Dec report. Hive Pro's AI-assisted description is its characterization.",
+   "when": "2026-12-15"
+  },
+  {
+   "product": "ServiceNow AI Platform",
+   "cve": "CVE-2026-138442",
+   "allows": "Sandbox escape that lets unauthenticated attackers bypass script sandbox restrictions and run arbitrary code on unpatched instances. ServiceNow says it detected limited exploitation before remediation and notified affected customers. Hosted instances were updated; self-hosted customers must patch. No CVSS or version list on the page read.",
+   "sev": "high",
+   "status": "Exploited",
+   "note": "KEV added 22 Dec, due 25 Dec.",
+   "when": "2026-12-22"
+  },
+  {
+   "product": "Apple iOS and iPadOS (MobileBackup)",
+   "cve": "CVE-2026-145459",
+   "allows": "Code execution through a crafted SQLite database. Apple says it may have been exploited against specific targeted people on releases before iOS 27.3. The Hacker News gives a CVSS of 7.0 and credits Maddie Stone of OpenAI and Bill Marczak of Citizen Lab. Apple's advisory was not read directly.",
+   "sev": "high",
+   "status": "Targeted exploitation",
+   "note": "KEV added 22 Dec, due 25 Dec.",
+   "when": "2026-12-22"
+  },
+  {
+   "product": "Microsoft Patch Tuesday, 8 Dec",
+   "cve": "CVE-2026-139934 · CVE-2026-145693 (Exchange, above) · CVE-2026-135312 · CVE-2026-20961",
+   "allows": "Windows Report lists two exploited and two publicly disclosed: Azure API Management Classic authorization flaw giving admin rights (fix deployed 19 Nov), the Exchange flaw, a Windows Narrator sign-in bypass with physical access, and Microsoft Entra Connect privilege escalation in cloud tenants ('Syncjacking'). Sources disagree on totals: BleepingComputer, Windows Report and ShiftDelete say 1,541 flaws and four zero-days, while several other outlets say 1,329 flaws and two exploited zero-days.",
+   "sev": "high",
+   "status": "Exploited and disclosed",
+   "note": "Counts were not reconciled against Microsoft's own release notes. KEV lists the Azure API Management flaw on 4 Dec.",
+   "when": "2026-12-08"
+  },
+  {
+   "product": "CISA KEV batch of 16 Dec (22 CVEs)",
+   "cve": "14 of 22 are 2022 to 2025 CVEs",
+   "allows": "Older bugs added in one day, including Next.js CVE-2025-29927, Grafana CVE-2025-4123, Apache Tomcat CVE-2023-45648, Zyxel CVE-2022-0342 and Apple CVE-2022-26771 and CVE-2022-32793, alongside current F5 BIG-IP, Veeam Service Provider Console, SAP NetWeaver and Windows entries. The count of 22 is from CISA's alert title; the CVE list is from a secondary catalog tracker, because the CISA page could not be read.",
+   "sev": "med",
+   "status": "Exploited",
+   "note": "Most due 19 Dec; four due 30 Dec.",
+   "when": "2026-12-16"
+  }
+ ],
+ "supply": [
+  {
+   "label": "PyPI DevGating campaign, 3 Dec",
+   "text": "Island researchers Idan Revivo and Ofek Ronen reported eight malicious PyPI packages (mailreader, confext, webreader, pafer, resion, pafex, colook and basic-crypt), part of a campaign active since 25 Sep. The payload stays dormant until it finds a specific module that the requests package loads and uses that module's name as the decryption key, and it is split across two packages from different accounts so scanning either alone misses it. The final stage is a pickle file that sets up a .pth file for persistence and fetches code from npoint.io.",
+   "when": "2026-12-03"
+  },
+  {
+   "label": "AdalFlow on PyPI, 24 Dec",
+   "text": "Releases 1.1.5 through 1.1.13 of the AdalFlow library were published over a two-hour window on 24 Dec directly to PyPI, bypassing the GitHub repository. Aviatrix's write-up says an import-triggered loader steals AI API keys, cloud credentials, SSH keys, Kubernetes and Docker credentials, CI tokens, browser data and wallet data, and persists through a .pth file named zzzz_adlrt.pth that survives uninstall. How the publishing access was obtained is not established: the write-up says stolen credentials, token theft or a maintainer CI/CD compromise are possible. This brief read only the Aviatrix summary, not the StepSecurity or Hacker News accounts it cites.",
+   "when": "2026-12-24"
+  },
+  {
+   "label": "PyHost Cloud, 17 to 24 Dec",
+   "text": "OX Security counted more than 40 malicious PyPI packages, all carrying the same Telegram bot token, published in waves from 17 Dec through a fifth wave on 24 Dec. They target PyHost Cloud, a hosting platform for Telegram bots: the attacker publishes a package and uses the platform's own install step to run it, and the code collects environment variables and bot tokens and sends them out through a Telegram bot. OX found no evidence of direct access to PyHost's servers.",
+   "when": "2026-12-17"
+  },
+  {
+   "label": "Fake MCP servers on GitHub",
+   "text": "The Hacker News recap of 7 Dec, citing Apiiro, describes 36 live GitHub repositories from an actor called MIOU posing as tools for the Lighter and Aster crypto futures exchanges. When a coding agent starts them on Windows they run a stealer called Beretta and a clipboard hijacker.",
+   "when": "2026-12-07"
+  },
+  {
+   "label": "Malicious agent skills, closed 24 Dec",
+   "text": "The Hacker News recap of 28 Dec reports that Vercel removed thousands of malicious AI agent skills from skills.sh that delivered a Windows infostealer: 3,778 fake skills tied to 33 surge.sh sites and 6,247 skills in 488 GitHub repositories, tracked by JFrog as LeaderboardCoup, with the campaign described as over for now on 24 Dec. This is a single secondary account.",
+   "when": "2026-12-24"
+  },
+  {
+   "label": "Coverage gap",
+   "text": "Searches turned up no December npm or GitHub Actions compromise at the scale of the autumn incidents. That is a statement about what was found, not a finding that none occurred."
+  }
+ ],
+ "breaches": [
+  {
+   "org": "Sompo Japan Insurance",
+   "scale": "Up to 27.57 million records",
+   "cause": "Unauthorized access on 4 Dec to servers of third-party provider Scala Communications that host Sompo's i-entry survey system; Sompo announced a possible leak on 7 Dec and says its own systems were not compromised. Sompo's breakdown: 11.62 million records with names, contact details, dates of birth and policy numbers; 2.39 million without dates of birth; 2.28 million insured individuals; 960,000 free-text survey answers that may include health information; 9.7 million records that cannot identify a person without Sompo's database. No bank, card or national ID numbers.",
+   "when": "2026-12-07"
+  },
+  {
+   "org": "KFC Japan",
+   "scale": "Up to 17.45 million customers and employees",
+   "cause": "A third-party cloud data analytics service was accessed without authorization and data was extracted; discovered 18 Dec. The vendor is not named. Membership numbers, names, phone numbers, dates of birth, emails, KFC card numbers, personal ID numbers and account links to outside services. Passwords and card data are said not to be exposed. The affected count is not determined and 17.45 million is the app's approximate user base.",
+   "when": "2026-12-18"
+  },
+  {
+   "org": "Yazio",
+   "scale": "At least 26.5 million users",
+   "cause": "Compromise of an internal data analytics environment on 15 Nov, found 18 Nov and disclosed 2 Dec; how it happened was not stated. Names, emails, dates of birth, weight, height, dietary goals, subscription and invoice data, city and postal code, and data from connected services. Yazio says passwords, full card numbers and bank numbers were not compromised.",
+   "when": "2026-12-02"
+  },
+  {
+   "org": "Nestlé",
+   "scale": "About 1 million accounts (Have I Been Pwned); claims of 987,400 and 987,909 records",
+   "cause": "Two extortion groups, The Cabal and Emperador, both claimed it. Nestlé confirms unauthorized third-party access to some data including employee, consumer and partner data, and says operations were not affected. BleepingComputer verified matching Microsoft Entra ID records in the samples (names, emails, job titles, phone numbers, employers). Emperador's claims of 51 GB, 360,000 files and an $80 million demand are not confirmed by Nestlé. Entry point not stated.",
+   "when": "2026-12-21"
+  },
+  {
+   "org": "Konami (Konami Style store)",
+   "scale": "Up to 2.24 million account records",
+   "cause": "Unauthorized access to data tied to the online store on 16 Dec, per SecurityWeek, with method not described. Names, addresses, phones, emails, dates of birth, purchase history and login IDs; Konami says passwords were not accessed. About 6 million transactions may also be involved. A separate notice covers a discontinued shop, Konami Sports, with about 390,000 records and 2,800 expired card records.",
+   "when": "2026-12-16"
+  },
+  {
+   "org": "Casio (via Yotpo)",
+   "scale": "1,350,867 records potentially affected",
+   "cause": "Breach at Yotpo, an e-commerce marketing platform; Yotpo announced it 10 Dec and Casio's notice is dated 22 Dec. Full names, emails and phone numbers for customers in Japan, the US and the UK. Casio says its own systems were not compromised and it did not share card data with Yotpo. Other retailers using Yotpo are named as affected. It is unclear how many people were actually affected.",
+   "when": "2026-12-22"
+  },
+  {
+   "org": "Coinbase customers (via AU10TIX)",
+   "scale": "17,382 Texans; total not disclosed",
+   "cause": "Identity verification provider AU10TIX found unauthorized access on 25 Nov and said on 5 Dec that attackers exploited a vulnerability in its platform. Names, government ID details and numbers, dates of birth and links to ID images and selfies. Coinbase says it happened entirely on AU10TIX systems and no SSNs, card or bank numbers or passwords were in the data.",
+   "when": "2026-12-05"
+  },
+  {
+   "org": "W3C",
+   "scale": "Not disclosed",
+   "cause": "Intruder on 19 and 20 Dec used a remote code execution flaw in the Nu HTML Checker, then compromised SSH keys and account passwords to move through backup and configuration systems; detected 20 Dec after an alert on an unauthorized access token. Password hashes, member and participant databases, staff and board email, internal documents, support tickets, source code and system credentials. W3C reset all account passwords. The checker is fixed in 26.12.22, and no CVE was given in the page read.",
+   "when": "2026-12-20"
+  },
+  {
+   "org": "itch.io",
+   "scale": "No total given",
+   "cause": "Attacker broke into an older server on 15 Dec and took a copy of the April 2015 database and a 2013 staging copy of the site code; users were emailed 19 Dec. Usernames, emails and password hashes, guest buyer emails and purchase history, and for some accounts IP addresses, names, addresses, partial card numbers, PayPal emails, seller payout data and developer API and Steam keys. About 43,000 accounts had old passwords disabled, and 575 old purchases were claimed to attacker accounts and reversed.",
+   "when": "2026-12-19"
+  },
+  {
+   "org": "US Postal Service",
+   "scale": "No count published",
+   "cause": "USPS says it detected suspicious activity, contained the intrusion and has remediation in place, with no sign of a widespread attack and systems operating through the holidays. It did not confirm The Cabal's claim of stolen customer, employee and payment data, which the group listed on its extortion site that week.",
+   "when": "2026-12-22"
+  }
+ ],
+ "unverified": "Coinbase reported a deposit processing bug used for withdrawals on 25 Dec, and Lookonchain's figure of over $86 million from 40 wallets comes through one Hacker News recap; ScyllaDB Cloud (breach 16 to 19 Dec via a zero-day in an internal build monitoring service), Supré in Australia (a WebRTC skimmer, more than 32,000 customers) and the Stands AdBlocker extension serving the DarkSword iPhone kit rest on that same recap; a Privacy Guides roundup repeats The Cabal's claim of about 5,700 USPS credentials with plaintext passwords, which USPS has not confirmed; AI assistance in the vCenter intrusion is Hive Pro's characterization.",
+ "other": [
+  {
+   "label": "Akira ransomware infrastructure, operation 9 Dec, announced 14 Dec",
+   "text": "Europol and Eurojust coordinated action across 12 countries (Finland, France, Germany, Italy, Japan, the Netherlands, Poland, Romania, Sweden, Switzerland, the UK and the US). Help Net Security reports more than 300 servers and domains seized or disrupted, more than 750 forensic copies of servers, one arrest in Romania of a suspect accused of providing bulletproof hosting to Akira and other groups, over EUR 3 million in cryptocurrency and cash seized, and more than 1,650 victims notified by Germany alone. The Europol page metadata read for this brief showed 9 Dec as its date, which matches the operation date, not the announcement. Help Net Security also mentions four arrests in Ukraine and one in Morocco, which appear tied to other actions, while the Europol title says one arrest. No Akira victim total was published.",
+   "when": "2026-12-14"
+  },
+  {
+   "label": "Certificate authority incidents, 14 to 26 Dec",
+   "text": "A TLS Radar weekly digest, which summarizes Mozilla Bugzilla incident reports that this brief did not open, lists IdenTrust revoking 267,791 certificates that lacked a policy link with 11,871,937 still valid on 17 Dec, SECOM revoking 5,551 certificates issued with predictable serial numbers from a time-seeded generator with 103,483 remaining on 18 Dec, and Actalis revoking 13,253 certificates on short notice. It also reports that the eMudhra compromised-intermediate items from October were past due and unanswered as of 13 Dec.",
+   "when": "2026-12-17"
+  },
+  {
+   "label": "FBI warning on AI intrusion frameworks, early Dec",
+   "text": "The Hacker News recap of 7 Dec reports an FBI warning that actors used ARTEX and other frameworks across several phases of intrusions since at least October, with Huntress seeing ARTEX-linked activity in at least four incidents since 15 Nov and cases where under three hours passed between picking a target and privileged access to cloud systems. The underlying FBI notice was not read.",
+   "when": "2026-12-07"
+  },
+  {
+   "label": "Halo2Shell, 27 Dec",
+   "text": "Researcher Sean Bales published a chain with proof-of-concept code that lets an unauthenticated attacker compromise HaloPSA and potentially take over the underlying Windows server. No CVE is listed in the recap, and no exploitation was observed as of 28 Dec. Halo patched hosted instances and disabled anonymous functionality, and advises self-hosted customers to keep it disabled.",
+   "when": "2026-12-27"
+  },
+  {
+   "label": "FortiWeb bypass research",
+   "text": "Help Net Security says the FortiWeb flaw was found by a Fortinet researcher with help from Claude Mythos, and that one honeypot on a fresh IP address was found and exploited within hours, with one automated actor issuing commands about 1.5 seconds apart. Lava Security's suggestion that this was AI-driven is its own speculation.",
+   "when": "2026-12-16"
+  }
+ ],
+ "todo": [
+  "Patch every IIS server with the 8 Dec update and the out-of-band fix for CVE-2026-105519, hunt for webshells on anything internet-facing since 9 Dec, and rotate ASP.NET machine keys once the host is confirmed clean.",
+  "Verify the Exchange Emergency Mitigation or EOMT for CVE-2026-145693 is applied on every Exchange SE server, check for a Microsoft security update, and put Exchange 2016 and 2019 on a retirement schedule.",
+  "Upgrade Cisco ASA and FTD with IKEv2 remote access or SSL VPN to a fixed release, and review unpatched units for compromise back to November.",
+  "Update FortiWeb to 8.0.6, 7.6.10, 7.4.14 or 7.2.13, remove unknown admin accounts, and rotate the passwords and TLS keys held in configuration backups; patch PAN-OS where SAML authentication is active and check for unexplained reboots.",
+  "Update Mitel MiCollab to 10.3 HF1 and MiVB SVI to R2.1.0.9-6, run the forensic triage CISA asks for, and keep the conferencing service off the internet where possible.",
+  "Patch vCenter to 8.0 U3m, 9.0.2.0300 or 9.1.2, look for an admin account named svcmon, and keep vCenter off any internet-facing interface.",
+  "Patch self-hosted ServiceNow, update iPhones and iPads to the current iOS release, and confirm the December KEV due dates were met.",
+  "Search Python environments for AdalFlow 1.1.5 through 1.1.13 and for zzzz_adlrt.pth, rotate cloud, AI API and CI credentials on any host that imported it, and block installs of unreviewed packages on build hosts."
+ ],
+ "sources": [
+  {
+   "title": "Help Net Security: Exchange Server OWA zero-day exploited, no patch yet (CVE-2026-145693), 7 Dec",
+   "url": "https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/"
+  },
+  {
+   "title": "Dark Reading: Critical Microsoft NemesIIS flaw under active exploitation",
+   "url": "https://darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation"
+  },
+  {
+   "title": "BleepingComputer: Microsoft releases emergency patch for new IIS zero-day exploited in attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/"
+  },
+  {
+   "title": "Windows Report: Microsoft fixed 1,541 vulnerabilities and four zero-days with December 2026 Patch Tuesday",
+   "url": "https://windowsreport.com/microsoft-fixed-1541-vulnerabilities-and-four-zero-days-with-december-2026-patch-tuesday-updates/"
+  },
+  {
+   "title": "Help Net Security: Attackers use FortiWeb flaw to steal configs (CVE-2026-142383), 16 Dec",
+   "url": "https://helpnetsecurity.com/2026/12/16/attackers-use-fortiweb-flaw-cve-2026-142383"
+  },
+  {
+   "title": "Help Net Security: Maximum-severity RCE flaw in Cisco firewalls under active attack (CVE-2026-131524), 17 Dec",
+   "url": "https://helpnetsecurity.com/2026/12/17/cve-2026-131524-cisco-firewalls-dos"
+  },
+  {
+   "title": "SecurityWeek: Palo Alto firewalls targeted via newly patched SAML vulnerability",
+   "url": "https://securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability"
+  },
+  {
+   "title": "SecurityWeek: Mitel details eight exploited MiCollab flaws as CISA sounds alarm",
+   "url": "https://securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm"
+  },
+  {
+   "title": "Cyber Daily: Broadcom discloses pair of critical VMware vCenter vulnerabilities",
+   "url": "https://cyberdaily.au/security/14507-patch-now-broadcom-discloses-pair-of-critical-vmware-vcenter-vulnerabilities"
+  },
+  {
+   "title": "Let's Data Science: Attacker exploits VMware vCenter flaw CVE-2026-123903 (Hive Pro report)",
+   "url": "https://letsdatascience.com/news/attacker-exploits-vmware-vcenter-flaw-cve-2026-123903-in-ai-6fd69486"
+  },
+  {
+   "title": "BleepingComputer: ServiceNow warns of AI Platform zero-day exploited in attacks",
+   "url": "https://bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks"
+  },
+  {
+   "title": "AI Security Times: CISA KEV December 2026 additions list",
+   "url": "https://aisecuritytimes.com/cybersecurity/cisa-kev-december-2026-exploited-vulnerabilities"
+  },
+  {
+   "title": "The Hacker News: weekly recap, 7 Dec 2026",
+   "url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html"
+  },
+  {
+   "title": "The Hacker News: weekly recap, 28 Dec 2026",
+   "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
+  },
+  {
+   "title": "The Hacker News: 8 malicious PyPI packages use Python dependencies as keys",
+   "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html"
+  },
+  {
+   "title": "Aviatrix: nine backdoored AdalFlow releases on PyPI",
+   "url": "https://aviatrix.ai/threat-research-center/nine-backdoored-adalflow-releases-pypi-2026-supply-chain-stealer/"
+  },
+  {
+   "title": "OX Security: PyHost Cloud attack, 40+ malicious PyPI packages",
+   "url": "https://www.ox.security/blog/pyhost-cloud-attack-malicious-pypi-packages/"
+  },
+  {
+   "title": "BleepingComputer: Sompo warns of breach exposing 27.6 million records",
+   "url": "https://bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records"
+  },
+  {
+   "title": "BleepingComputer: KFC Japan warns of data breach affecting up to 17.45 million customers",
+   "url": "https://bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers"
+  },
+  {
+   "title": "BleepingComputer: Yazio data breach exposes personal data of 26.5 million users",
+   "url": "https://bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users"
+  },
+  {
+   "title": "BleepingComputer: Nestlé data breach exposed information of 1 million accounts",
+   "url": "https://bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts"
+  },
+  {
+   "title": "BleepingComputer: W3C resets all account passwords after hackers breach its systems",
+   "url": "https://bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems"
+  },
+  {
+   "title": "BleepingComputer: Casio says Yotpo breach exposed 1.35 million customer records",
+   "url": "https://bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records"
+  },
+  {
+   "title": "BleepingComputer: Coinbase discloses vendor data breach exposing KYC verification info",
+   "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/"
+  },
+  {
+   "title": "SecurityWeek: Konami data breach may affect 2.2 million records",
+   "url": "https://securityweek.com/konami-data-breach-may-affect-2-2-million-records"
+  },
+  {
+   "title": "GamingOnLinux: itch.io revealed a security incident",
+   "url": "https://gamingonlinux.com/2026/12/game-store-itch-io-revealed-a-security-incident"
+  },
+  {
+   "title": "CyberScoop: USPS confirms cyberattack, The Cabal extortion group data theft",
+   "url": "https://cyberscoop.com/usps-confirms-cyberattack-the-cabal-extortion-group-data-theft/"
+  },
+  {
+   "title": "Help Net Security: Police disrupt over 300 servers and domains used by Akira ransomware, 14 Dec",
+   "url": "https://helpnetsecurity.com/2026/12/14/akira-ransomware-takedown-europol"
+  },
+  {
+   "title": "Europol: Ransomware group Akira targeted in global operation",
+   "url": "https://www.europol.europa.eu/media-press/newsroom/news/ransomware-group-akira-targeted-in-global-operation"
+  },
+  {
+   "title": "TLS Radar: CA/PKI weekly digest, 14 to 21 Dec 2026",
+   "url": "https://tlsradar.com/pki-news/2026-W52"
+  }
+ ]
+}
